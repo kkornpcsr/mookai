@@ -337,6 +337,13 @@ select.fld{text-align:left}
 .warnp,.lined td.warnp{color:#C25E00;font-weight:700}
 /* รายจ่าย (v3.22): แถวเตี้ย ชื่อซ้าย ยอดขวา */
 .xsec{display:flex;justify-content:space-between;align-items:baseline;margin:18px 0 4px;font-size:13px;font-weight:700;color:#B54444;letter-spacing:.04em}
+/* ยังไม่ได้โอน (v3.31) */
+.xsec.owe{margin-top:6px}.xsec.owe b{color:var(--text);font-size:16px;letter-spacing:0}
+.xowe{border-color:#E8C98C;background:#FFFBF2}
+.xorow{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:4px 10px}
+.xowe .xitem.paying{background:#EEF4FC}
+.xonote{margin:8px 2px 2px;font-size:13px;color:var(--pencil)}.xonote b{color:var(--text)}
+.aowed{display:block;margin-top:2px;color:#B25E00;font-weight:600}
 .xsec .link{font-size:13px;color:var(--ink);letter-spacing:0}
 .xbox{border-top:1.5px solid var(--ink)}
 .xitem{border-bottom:1px solid var(--hair);padding:6px 0}
@@ -504,7 +511,20 @@ table.fapay{min-width:600px}
 .achip.cash{color:#B25E00}.achip.none{color:#C25E00}
 .aplist{display:grid;max-height:60vh;overflow:auto;border-top:1px solid var(--rule)}
 .aprow{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:52px;padding:4px 6px;border:0;border-bottom:1px solid var(--rule);background:none;font:inherit;color:inherit;text-align:left;cursor:pointer}
-.aprow.on{background:#E9F0FC}.aprow.on b::before{content:"✓ ";color:var(--ink)}
+.aprow.on{background:#E9F0FC}.aprow.on .apn>b::before{content:"✓ ";color:var(--ink)}
+/* แบ่งจ่ายหลายบัญชี (Korn 1 ธ.ค.) */
+.apw{display:block;width:100%}.apw .aprow{width:100%;box-sizing:border-box}.apw.on{background:#E9F0FC}.apw .aprow.on{background:none}.apw.on .apamt{border-bottom:1px solid var(--rule)}
+.apamt{display:grid;grid-template-columns:1fr auto;align-items:center;gap:2px 10px;padding:0 6px 10px}
+.apin{display:flex;align-items:center;justify-content:flex-end;gap:10px;grid-column:1/-1}.apin .fld{width:150px;height:42px;text-align:right;font-size:17px;font-weight:600;color:var(--ink)}
+.apfill{grid-column:1/-1;justify-self:end;min-height:0}.apfill:empty{display:none}
+.apaft{grid-column:1/-1;justify-self:end;font-size:14px;color:var(--text);font-variant-numeric:tabular-nums}.apaft b{font-size:15.5px}.apaft b.neg{color:#B3261E}
+.apfoot{align-items:center}.apfoot #apSum{flex:1;min-width:0;color:var(--pencil)}
+.xm.acc.split{font-weight:700}
+.xsplit{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 16px;width:100%;margin:6px 0 4px;padding:6px 10px;border:1px solid var(--rule);border-radius:8px;background:var(--tint);font:inherit;color:inherit;text-align:left;cursor:pointer;font-size:14px}
+.xsplit .xsn{padding:3px 0;border-bottom:1px solid #DCE5F3;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.xsplit .xsv{padding:3px 0;border-bottom:1px solid #DCE5F3;text-align:right;font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap}
+.xsplit .xst{border-bottom:0;padding-top:5px;color:var(--pencil);font-weight:400}.xsplit .xsv.xst{color:var(--text);font-weight:700}
+.xsplit:active{background:#E3EBF8}
 .apn{display:grid;gap:1px}.apb{font-variant-numeric:tabular-nums;color:var(--ink);font-weight:600;white-space:nowrap}
 .acclist{border-top:1.5px solid var(--margin)}
 .accrow{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;min-height:56px;padding:4px 4px;border:0;border-bottom:1px solid var(--rule);background:none;font:inherit;color:inherit;text-align:left;cursor:pointer}
@@ -525,6 +545,10 @@ table.fapay{min-width:600px}
 .achips .chip.on::before{content:"✓ "}
 .pacc{display:grid;gap:6px}
 .pasplit{display:grid;gap:6px}
+.pasel{display:grid;gap:3px;min-width:0}.pasel select{width:100%;max-width:360px;font-size:16px}.pasel .link{justify-self:start}
+.fld.need{border-color:#C25E00;box-shadow:0 0 0 1px #C25E00}
+/* เลขบัญชีแบบสลิป: x จาง เลขจริงเข้ม (Korn 1 ธ.ค.) */
+.amask{font-variant-numeric:tabular-nums;letter-spacing:.4px;color:#8E95A3;white-space:nowrap}.amask b{color:var(--text)!important;font-weight:600!important;font-size:inherit!important}
 .pas{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) 36px;gap:6px;align-items:center}
 .pav{text-align:right;font-variant-numeric:tabular-nums;font-weight:600;color:var(--ink);padding-right:8px}
 .mvform label{display:grid;gap:3px}
@@ -677,6 +701,7 @@ table.fapay{min-width:600px}
   .acr{grid-template-columns:minmax(0,1.5fr) 1fr 1fr 1fr;grid-template-areas:"n i o v";align-items:center;padding:11px 2px}
   .aci,.aco{text-align:right;font-size:15px}.aci em,.aco em{display:none}
 }
+/* ===== Account v3.30 (Korn 1 ธ.ค.): ยอดรวม + วันนี้ → บัญชี → เงินเข้า/ออกตามช่วง (ตัวเลือกช่วงเล็กที่หัวข้อ) ===== */.ahead{align-items:flex-end}.ahead .big{line-height:1.1}.atoday{margin-top:4px;font-size:14px;font-variant-numeric:tabular-nums;color:var(--text)}.ahr{display:flex;flex-direction:column;align-items:flex-end;gap:6px}.ahr .btn.sm{min-height:36px;padding:0 12px;font-size:14px}.c-out{color:var(--text)}.acm{font-size:12.5px;line-height:1.5}.acn{flex-direction:column;align-items:flex-start;gap:0}.acr{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"n v" "n t";align-items:start;row-gap:1px}.act{grid-area:t;justify-self:end;font-size:12.5px;font-variant-numeric:tabular-nums;white-space:nowrap}.act em{font-style:normal;color:var(--pencil)}.acr .aci,.acr .aco{display:none}.aseq{align-items:center}.aperq{height:34px;font-size:14px;width:auto!important;flex:0 0 auto;max-width:200px;padding:0 6px;color:var(--ink);font-weight:600;letter-spacing:0}.aperr{padding:6px 2px 0;font-size:13.5px}.cfcap{margin:12px 2px 0}@media (min-width:700px){.acr{grid-template-columns:minmax(0,1.5fr) 1fr 1fr 1fr;grid-template-areas:"n i o v";align-items:center}.act{display:none}.acr .aci,.acr .aco{display:block}}
 .mchart{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;margin-top:10px;border-bottom:1px solid #9AA6BC}
 .mcol{display:grid;grid-template-rows:120px auto;padding:4px 0 0;border:0;border-radius:4px 4px 0 0;background:none;font:inherit;cursor:pointer}
 .mcol.on{background:var(--tint)}.mcol.pre{opacity:.45}
@@ -1036,11 +1061,16 @@ function periodTotals(from, to) {
       for (const ty in s.by) { const b = x.by[ty] || (x.by[ty] = { kg: 0, n: 0, amt: 0, meat: 0 }); b.kg += s.by[ty].kg; b.n += s.by[ty].n; b.amt += s.by[ty].amt; b.meat += s.by[ty].meat; }
     }
   }
+  // รายจ่าย (v3.31 ค้างจ่าย): ต้นทุน/กำไร นับตามวันที่บันทึก · เงินที่จ่ายจริง (ตามช่องทาง) นับตามวันที่จ่าย ยังไม่โอนไม่นับ
+  P.exp.owed = 0;
   for (const e of S.expenses) {
-    if (e.date < from || e.date > to) continue;
-    const a = num(e.amount), c = catName(e.cat || "อื่นๆ"), mm = e.method || "โอน";
-    P.exp.total += a; P.exp.cat[c] = (P.exp.cat[c] || 0) + a; P.exp.m[mm] = (P.exp.m[mm] || 0) + a;
+    const a = num(e.amount);
+    if (e.date >= from && e.date <= to) { const c = catName(e.cat || "อื่นๆ"); P.exp.total += a; P.exp.cat[c] = (P.exp.cat[c] || 0) + a; }
+    if (expUnpaid(e)) { if (e.date <= to) P.exp.owed += a; continue; }
+    const pd = expPayDate(e); if (pd < from || pd > to) continue;
+    const mm = e.method || "โอน"; P.exp.m[mm] = (P.exp.m[mm] || 0) + a;
   }
+  P.exp.owed = r2(P.exp.owed);
   // ค่าหมูวันที่ยังอยู่ในหน้าซื้อหมูเดิม นับรวมในรายจ่าย (หัวข้อค่าหมู) ที่เดียว
   const I = pigIn(from, to), pigName = (expItems().find(x => x.kind === "หมู") || { name: "ค่าหมู" }).name;
   if (I.legacyAmt) { P.exp.total += I.legacyAmt; P.exp.cat[pigName] = (P.exp.cat[pigName] || 0) + I.legacyAmt; }
@@ -1197,7 +1227,7 @@ function applyLoad(d) {
   S.days = d.days || {}; for (const k in S.days) { S.days[k].lines = S.days[k].lines || {}; S.days[k].buys = S.days[k].buys || {}; }
   S.expenses = d.expenses || []; S.cuts = d.cuts || {}; S.rev = d.rev; S.sheetUrl = d.sheetUrl || ""; S.pinRequired = !!d.pinRequired;
   // หลังบ้านเวอร์ชันใหม่ (v3.26) ส่ง moves มาด้วย · เวอร์ชันเก่า = ยังใช้บัญชีเงินไม่ได้ (บันทึกตั้งค่าบัญชีไม่ขึ้นชีต)
-  S.moves = Array.isArray(d.moves) ? d.moves : []; S.backendV = Array.isArray(d.moves) ? 26 : 0;
+  S.moves = Array.isArray(d.moves) ? d.moves : []; S.backendV = d.expPaid ? 31 : Array.isArray(d.moves) ? 26 : 0;
   if (!S.set.buyEnabled && S.entryKind === "buy") S.entryKind = "sale";
   reapplyOutbox(); // รายการที่ยังส่งไม่ได้ ต้องไม่หายไปจากจอ
   S.dates = Object.keys(S.days).sort();
@@ -1381,17 +1411,17 @@ function buildDemo() {
   const od = addDays(today, -14), banks = ["kbank-1", "bbl-1", "ttb-1", "ktb-1"];
   const accounts = [{ id: "cash", name: "เงินสด", bank: "", no4: "", open: 15000, od, on: true },
     { id: "kbank-1", name: "KBank บริษัท", bank: "กสิกร", no: "000-0-00001-1", owner: "บริษัท ตัวอย่าง จำกัด", open: 950000, od, on: true },
-    { id: "bbl-1", name: "BBL พ่อ", bank: "กรุงเทพ", no: "000-0-00002-2", owner: "นาย ตัวอย่าง", open: 80000, od, on: true },
-    { id: "ttb-1", name: "ttb พ่อ", bank: "ttb", no: "000-0-00003-3", owner: "นาย ตัวอย่าง", open: 60000, od, on: true },
-    { id: "ktb-1", name: "KTB แม่", bank: "กรุงไทย", no: "000-0-00004-4", owner: "นาง ตัวอย่าง", open: 40000, od, on: true },
-    { id: "kbank-2", name: "KBank แม่", bank: "กสิกร", no: "000-0-00005-5", owner: "นาง ตัวอย่าง", open: 25000, od, on: true },
-    { id: "bbl-2", name: "BBL ลูก", bank: "กรุงเทพ", no: "000-0-00006-6", owner: "นาย ลูก ตัวอย่าง", open: 12000, od, on: true },
-    { id: "ktb-2", name: "KTB พ่อ", bank: "กรุงไทย", no: "000-0-00007-7", owner: "นาย ตัวอย่าง", open: 8000, od, on: true },
-    { id: "bay-1", name: "Krungsri พ่อ", bank: "กรุงศรี", no: "000-0-00008-8", owner: "นาย ตัวอย่าง", open: 31000, od, on: true },
-    { id: "bay-2", name: "Krungsri ลูก", bank: "กรุงศรี", no: "000-0-00009-9", owner: "นาย ลูก ตัวอย่าง", open: 4500, od, on: true },
-    { id: "ttb-2", name: "ttb ลูก", bank: "ttb", no: "000-0-00010-0", owner: "นาย ลูก ตัวอย่าง", open: 15000, od, on: true },
-    { id: "scb-1", name: "SCB พ่อ", bank: "ไทยพาณิชย์", no: "000-000000-1", owner: "นาย ตัวอย่าง", open: 52000, od, on: true },
-    { id: "uob-1", name: "UOB พ่อ", bank: "UOB", no: "000-000-000-2", owner: "นาย ตัวอย่าง", open: 9000, od, on: true }];
+    { id: "bbl-1", name: "BBL สมชาย", bank: "กรุงเทพ", no: "000-0-00002-2", owner: "นาย สมชาย ใจดี", open: 80000, od, on: true },
+    { id: "ttb-1", name: "TTB สมชาย", bank: "TTB", no: "000-0-00003-3", owner: "นาย สมชาย ใจดี", open: 60000, od, on: true },
+    { id: "ktb-1", name: "KTB สมศรี", bank: "กรุงไทย", no: "000-0-00004-4", owner: "นาง สมศรี ใจดี", open: 40000, od, on: true },
+    { id: "kbank-2", name: "KBank สมศรี", bank: "กสิกร", no: "000-0-00005-5", owner: "นาง สมศรี ใจดี", open: 25000, od, on: true },
+    { id: "bbl-2", name: "BBL วิชัย", bank: "กรุงเทพ", no: "000-0-00006-6", owner: "นาย วิชัย ใจดี", open: 12000, od, on: true },
+    { id: "ktb-2", name: "KTB สมชาย", bank: "กรุงไทย", no: "000-0-00007-7", owner: "นาย สมชาย ใจดี", open: 8000, od, on: true },
+    { id: "bay-1", name: "Krungsri สมชาย", bank: "กรุงศรี", no: "000-0-00008-8", owner: "นาย สมชาย ใจดี", open: 31000, od, on: true },
+    { id: "bay-2", name: "Krungsri วิชัย", bank: "กรุงศรี", no: "000-0-00009-9", owner: "นาย วิชัย ใจดี", open: 4500, od, on: true },
+    { id: "ttb-2", name: "TTB วิชัย", bank: "TTB", no: "000-0-00010-0", owner: "นาย วิชัย ใจดี", open: 15000, od, on: true },
+    { id: "scb-1", name: "SCB สมชาย", bank: "ไทยพาณิชย์", no: "000-000000-1", owner: "นาย สมชาย ใจดี", open: 52000, od, on: true },
+    { id: "uob-1", name: "UOB สมชาย", bank: "UOB", no: "000-000-000-2", owner: "นาย สมชาย ใจดี", open: 9000, od, on: true }];
   const custAcct = {};
   customers.forEach((c, i) => { if (i % 3 !== 2) custAcct[c.id] = banks[i % 4]; });
   for (const d of Object.keys(days)) {
@@ -1403,6 +1433,9 @@ function buildDemo() {
     }
   }
   expenses.forEach(e => { if (e.date >= od) e.acct = e.method === "เงินสด" ? "cash" : e.cat === "ค่าแรง" ? "bbl-1" : "kbank-1"; });
+  // ค้างจ่าย (v3.31): ตัวอย่างแบบที่พ่อทำจริง = บันทึกวันนี้ จ่ายของเมื่อวาน · ของเมื่อวานยังไม่ได้โอน (ค่าแรงรายเดือนจ่ายวันเดียวกัน)
+  const yd = addDays(today, -1);
+  expenses.forEach(e => { if (e.date < od || e.cat === "ค่าแรง") return; if (e.date >= yd) { e.method = "ค้างจ่าย"; delete e.acct; } else e.paid = addDays(e.date, 1); });
   const moves = [
     { id: "m1", date: addDays(today, -10), type: "pout", cat: "น้ำไฟเน็ต", desc: "", amount: 3200, from: "bbl-1", to: "" },
     { id: "m2", date: addDays(today, -6), type: "pin", cat: "เงินเดือน", desc: "", amount: 18000, from: "", to: "ktb-1" },
@@ -1844,7 +1877,7 @@ async function saveLine(skipConfirm) {
 async function changeDate(d) {
   if (d === S.date) return;
   if (!(await leaveSaleOk()) || !(await leaveExpOk()) || !(await leavePvOk())) { $("#dateInput").value = S.date; return; }
-  S.date = d; S.dirty = false; S.dx = null; S.expDraft = null;
+  S.date = d; S.dirty = false; S.dx = null; S.expDraft = null; S.payDraft = null;
   if (S.entryKind === "expense") { S.expDraft = null; S.dx = null; fillDateBar(); renderExpenses(); return; }
   if (S.entryKind === "personal") { if (S.pv && !S.pv.id) S.pv = pvNew(S.pv.type); fillDateBar(); renderPersonal(); return; }
   if (S.openId) { S.draft = draftFor(S.entryKind, d, S.openId); S.draftO = snapOf(S.draft); }
@@ -1952,7 +1985,8 @@ function dxBuild() {
       const rows = [], mine = today.filter(e => catIs(it, e.cat) && !used.has(e.id));
       for (const e of mine) { used.add(e.id); const p = pigParse(e.desc); if (p) rows.push({ id: e.id, ...p, m: e.method || "โอน", a: expAcct(e) }); } // แถว "ไม่มีค่าหมู" (ยอด 0) ซ่อนไว้
       if (!mine.length && !X.legacy) { const L = legacyPigs(d); if (L.length) { L.forEach(r => rows.push({ id: null, farm: r.farm, kg: r.kg, n: r.n, p: r.p, m: r.m, a: r.m === "เงินสด" ? "cash" : expDefaultAcc(it.name, r.farm) })); X.legacy = true; } }
-      if (!rows.length) { const f = lastFarm(it.name); rows.push({ id: null, farm: f, kg: "", n: "", p: "", m: lastMethod(it.name), a: expDefaultAcc(it.name, f) }); }
+      // ยังไม่ได้บันทึก (Korn 1 ธ.ค.): ขึ้นทุกประเภทหมูที่ตั้งไว้ใน Settings ทุกวัน ไม่ต้องเลือกเอง · ใส่เฉพาะที่ซื้อ แถวว่างไม่บันทึก · ราคากรอกเอง
+      if (!rows.length) { const types = farmNames(it.name); (types.length ? types : [lastFarm(it.name)]).forEach(f => rows.push({ id: null, farm: f, kg: "", n: "", p: "", m: lastMethod(it.name), a: expDefaultAcc(it.name, f) })); }
       X.pigs[it.name] = rows; continue;
     }
     const ok = x => it.kind === "ยอด" || it.kind === "รอบ" || unitParse(x.desc);
@@ -1960,9 +1994,11 @@ function dxBuild() {
     if (e) { used.add(e.id); X.rows[it.name] = { id: e.id, ...(unitParse(e.desc) || {}), rounds: roundsParse(e.desc, e.amount), amt: String(e.amount), m: e.method || "โอน", a: expAcct(e) }; X.labTouched[it.name] = true; continue; }
     const u = lastUnit(it.name), lr = it.kind === "รอบ" ? lastRounds(it.name) : [];
     // เที่ยว (Korn 19 พ.ย.: 10 ล้อ ไม่อยากกรอกทุกวัน): เติมจำนวนเที่ยวที่ใช้บ่อยสุด (ไม่เคยมี = 1) ให้ทุกวันที่มีขาย และวันนี้ถึงจะยังไม่ได้ลงขาย · แก้ได้
-    const tripFill = it.kind === "เที่ยว" && !saved && d >= lastDay && (work || d === todayISO());
-    const x = X.rows[it.name] = { id: null, amt: "", m: lastMethod(it.name), a: expDefaultAcc(it.name), n: tripFill ? String(usualTrips(it.name)) : "", rate: u ? u.rate : "", rounds: it.kind === "รอบ" ? (fill && lr.length ? lr : [""]) : [] };
-    if ((tripFill && num(x.n)) || (fill && it.kind === "รอบ" && lr.length)) { x.pre = true; X.pre = true; } // ตัวเลขที่เติมให้ = ยังไม่บันทึก
+    // Korn 1 ธ.ค.: เติมทุกวัน (ไม่ต้องรอลงขาย) · รอบกระบะ = จำนวนช่องเท่าครั้งก่อน แต่ยอดแต่ละรอบกรอกเอง (รอบไหนไม่มี เว้นว่าง = 0)
+    const tripFill = it.kind === "เที่ยว" && !saved && d >= lastDay;
+    const slots = it.kind === "รอบ" ? Array.from({ length: Math.max(1, !saved && d >= lastDay ? lr.length : 1) }, () => "") : [];
+    const x = X.rows[it.name] = { id: null, amt: "", m: lastMethod(it.name), a: expDefaultAcc(it.name), n: tripFill ? String(usualTrips(it.name)) : "", rate: u ? u.rate : "", rounds: slots };
+    if (tripFill && num(x.n)) { x.pre = true; X.pre = true; } // ตัวเลขที่เติมให้ = ยังไม่บันทึก
   }
   // รายเดือน: บันทึกในเดือนนี้แล้วหรือยัง (วันไหนก็ได้ในเดือน)
   const [mf, mt] = monthOf(d);
@@ -1990,8 +2026,11 @@ function labHint(X, i) {
   return `<span class="warnp">ขาย ${h.s} · หมูเข้า ${h.b} ตัว</span> ${use(h.s)} ${use(h.b)}`;
 }
 // ปุ่มเล็กท้ายแถว: มีบัญชีแล้ว = ชื่อบัญชีที่จ่าย (แตะเพื่อเลือก) · ยังไม่มี = โอน/เงินสด
-const mBtn = (act, k, m, a) => accOn()
-  ? `<button type="button" class="xm acc${a === "cash" ? " cash" : ""}${a ? "" : " none"}" data-act="${act}" data-k="${esc(k)}" aria-label="จ่ายจาก ${esc(accName(a))} แตะเพื่อเปลี่ยน">${esc(a ? accName(a) : "เลือกบัญชี")}</button>`
+// แบ่งจ่ายหลายบัญชี: ปุ่มบอกทีละบรรทัดว่าบัญชีไหนเท่าไร (Korn 1 ธ.ค.) · total = ยอดของแถวนี้ (บัญชีสุดท้ายได้ที่เหลือ)
+const mBtn = (act, k, m, a, total) => payMode() ? "" : accOn() // ค้างจ่าย (v3.31): ตอนบันทึกไม่ต้องเลือกบัญชี ไปเลือกตอนจ่ายในบล็อก "ยังไม่ได้โอน"
+  ? isSplit(a)
+    ? `<button type="button" class="xm acc split" data-act="${act}" data-k="${esc(k)}" aria-label="แบ่งจ่าย ${esc(accLabel(a))} แตะเพื่อแก้">แบ่ง ${splitList(a).length} บัญชี</button>`
+    : `<button type="button" class="xm acc${a === "cash" ? " cash" : ""}${a ? "" : " none"}" data-act="${act}" data-k="${esc(k)}" aria-label="จ่ายจาก ${esc(accName(a))} แตะเพื่อเปลี่ยน">${esc(a ? accName(a) : "เลือกบัญชี")}</button>`
   : `<button type="button" class="xm${m === "เงินสด" ? " cash" : ""}" data-act="${act}" data-k="${esc(k)}" aria-label="จ่ายเป็น${m} แตะเพื่อเปลี่ยน">${m}</button>`;
 function dxTotal(X) {
   let t = 0;
@@ -2021,38 +2060,38 @@ const withO = o => { if (o) o.o = snapOf(o); return o; };
 const dxChanged = X => !!X && X.dirty && snapOf(X) !== X.o;
 // รายการอื่นๆ: ใหม่ = มียอดถึงนับ (แตะหัวข้อหรือเลือกบัญชีอย่างเดียวไม่นับ) · แก้ของเดิม = ต่างจากเดิม
 const edChanged = E => !!E && (E.id ? snapOf(E) !== E.o : num(E.amount) > 0.004);
-const expDirty = () => !!(dxChanged(S.dx) || edChanged(S.expDraft) || (S.itemsEdit && S.itemsDirty));
+const expDirty = () => !!(dxChanged(S.dx) || edChanged(S.expDraft) || (S.itemsEdit && S.itemsDirty) || (S.payDraft && Object.keys(S.payDraft).length));
 function dxHTML(X) {
   const its = dayItems(), mons = monthItems();
   const pigHTML = (it, i) => { const rows = X.pigs[it.name], tot = rows.reduce((s, p) => s + pigAmt(p), 0); return `<div class="xitem">
       <div class="xn">${esc(it.name)}<b class="xa" id="xa${i}">${tot ? money(tot) : ""}</b></div>
       ${rows.map((p, j) => { const lp = pigLastPrice(it.name, p.farm), k = i + "." + j; return `<div class="xpig">
         <div class="xpt">${p.newFarm ? `<input class="xin xfarm" data-xp="${k}" data-f="farm" value="${esc(p.farm)}" placeholder="ชื่อประเภทใหม่" aria-label="ชื่อประเภทหมูใหม่">`
-          : `<select class="xin xfarm" data-xp="${k}" data-f="farm" aria-label="ประเภทหมู">${p.farm ? "" : `<option value="" selected>เลือกประเภทหมู</option>`}${[...new Set([...farmNames(it.name), ...(p.farm ? [p.farm] : [])])].map(f => `<option ${f === p.farm ? "selected" : ""}>${esc(f)}</option>`).join("")}<option value="__new">＋ ประเภทใหม่</option></select>`}${mBtn("xPm", k, p.m, p.a)}${rows.length > 1 ? `<button type="button" class="xdel" data-act="xPdel" data-k="${k}" aria-label="เอาแถวนี้ออก">✕</button>` : ""}</div>
+          : `<select class="xin xfarm" data-xp="${k}" data-f="farm" aria-label="ประเภทหมู">${p.farm ? "" : `<option value="" selected>เลือกประเภทหมู</option>`}${[...new Set([...farmNames(it.name), ...(p.farm ? [p.farm] : [])])].map(f => `<option ${f === p.farm ? "selected" : ""}>${esc(f)}</option>`).join("")}<option value="__new">＋ ประเภทใหม่</option></select>`}${mBtn("xPm", k, p.m, p.a, pigAmt(p))}${rows.length > 1 ? `<button type="button" class="xdel" data-act="xPdel" data-k="${k}" aria-label="เอาแถวนี้ออก">✕</button>` : ""}</div>
         <div class="xq"><input class="xin s" data-xp="${k}" data-f="n" inputmode="numeric" value="${esc(p.n)}" aria-label="จำนวนตัว"><span>ตัว</span>
           <input class="xin n" data-xp="${k}" data-f="kg" inputmode="decimal" value="${esc(p.kg)}" aria-label="กิโล"><span>กก. ×</span>
           <input class="xin r" data-xp="${k}" data-f="p" inputmode="decimal" value="${esc(p.p)}" placeholder="ราคา" aria-label="บาทต่อกิโล"><span>/กก.</span></div>
-        <div class="xhint xph"><span class="pencil small" id="xav${k.replace(".", "-")}">${pigAvgTxt(p)}</span>${!num(p.p) && lp ? `<button type="button" class="link" data-act="xPrice" data-k="${k}">ใช้ราคา ${fmtN(num(lp))}</button>` : ""}<b class="xpa" id="xpa${k.replace(".", "-")}">${pigAmt(p) ? money(pigAmt(p)) : ""}</b></div></div>`; }).join("")}
+        <div class="xhint xph"><span class="pencil small" id="xav${k.replace(".", "-")}">${pigAvgTxt(p)}</span>${!num(p.p) && lp ? `<button type="button" class="link" data-act="xPrice" data-k="${k}">ใช้ราคา ${fmtN(num(lp))}</button>` : ""}<b class="xpa" id="xpa${k.replace(".", "-")}">${pigAmt(p) ? money(pigAmt(p)) : ""}</b></div>${splitBox(p.a, pigAmt(p), "xPm", k)}</div>`; }).join("")}
       <button type="button" class="link small" data-act="xPadd" data-i="${i}">＋ ประเภทหมู</button>
       ${X.legacy ? `<p class="note">ค่าหมูจากหน้าซื้อหมูเดิม</p>` : ""}</div>`; };
   // หลายรอบ (เหมือนรอบของสำโรง): แต่ละรอบใส่ยอดเอง กด ＋ รอบ เพิ่ม
   const roundHTML = (it, i) => { const x = X.rows[it.name], R = x.rounds.length ? x.rounds : [""]; return `<div class="xitem">
-      <div class="xn">${esc(it.name)}<span class="xr2"><b class="xa" id="xa${i}">${rowAmt(it, x) ? money(rowAmt(it, x)) : ""}</b>${mBtn("xM", i, x.m, x.a)}</span></div>
+      <div class="xn">${esc(it.name)}<span class="xr2"><b class="xa" id="xa${i}">${rowAmt(it, x) ? money(rowAmt(it, x)) : ""}</b>${mBtn("xM", i, x.m, x.a, rowAmt(it, x))}</span></div>
       <div class="xrounds">${R.map((v, j) => `<span class="xrd"><span class="xrl">รอบ ${j + 1}</span><input class="xin r${x.pre ? " pre" : ""}" data-xr="${i}" data-f="r" data-j="${j}" inputmode="decimal" value="${esc(v)}" placeholder="ยอด" aria-label="${esc(it.name)} รอบ ${j + 1}"></span>`).join("")}
-        <button type="button" class="link small" data-act="xRadd" data-i="${i}">＋ รอบ</button></div></div>`; };
+        <button type="button" class="link small" data-act="xRadd" data-i="${i}">＋ รอบ</button></div>${splitBox(x.a, rowAmt(it, x), "xM", i)}</div>`; };
   const rowHTML = (it, i) => { const x = X.rows[it.name]; return `<div class="xitem"><div class="xrow">
       <span class="xn">${esc(it.name)}${it.kind === "ยอด" ? "" : `<b class="xa" id="xa${i}">${rowAmt(it, x) ? money(rowAmt(it, x)) : ""}</b>`}</span>
       ${it.kind === "ยอด" ? `<span class="xq"><input class="xin a" data-xr="${i}" data-f="amt" inputmode="decimal" value="${esc(x.amt)}" placeholder="ยอด" aria-label="${esc(it.name)} บาท"></span>`
         : `<span class="xq"><input class="xin s${x.pre ? " pre" : ""}" data-xr="${i}" data-f="n" inputmode="numeric" value="${esc(x.n)}" aria-label="จำนวน${it.kind}"><span>${it.kind} ×</span><input class="xin r" data-xr="${i}" data-f="rate" inputmode="decimal" value="${esc(x.rate)}" placeholder="ราคา" aria-label="บาทต่อ${it.kind}"></span>`}
-      <span class="xr2">${mBtn("xM", i, x.m, x.a)}</span></div>
-      ${it.kind === "ตัว" ? `<div class="xhint" id="xh${i}">${labHint(X, i)}</div>` : ""}</div>`; };
+      <span class="xr2">${mBtn("xM", i, x.m, x.a, rowAmt(it, x))}</span></div>
+      ${it.kind === "ตัว" ? `<div class="xhint" id="xh${i}">${labHint(X, i)}</div>` : ""}${splitBox(x.a, rowAmt(it, x), "xM", i)}</div>`; };
   // รายเดือน: จ่ายวันอื่นในเดือนนี้แล้ว = บอกวันกับยอด (สีเทา ไม่นับในรวมวันนี้) แตะเพื่อไปแก้วันนั้น · ยังไม่จ่าย = ช่องใส่ยอด
   const monHTML = (it, i) => { const x = X.mon[it.name], o = x.other[x.other.length - 1];
     if (o && !x.id) return `<button type="button" class="xrow xlist" data-act="goDate" data-d="${o.date}"><span class="xn">${esc(it.name)}<span class="xsm">จ่ายแล้ว ${thShort(o.date)}${x.other.length > 1 ? ` (${x.other.length} ครั้ง)` : ""} · แตะเพื่อแก้</span></span><span></span><span class="xr2"><span class="xa grey">${money(x.other.reduce((s, e) => s + num(e.amount), 0))}</span></span></button>`;
     return `<div class="xitem"><div class="xrow">
       <span class="xn">${esc(it.name)}${x.last && !x.amt ? `<span class="xsm">เดือนก่อน ${money(x.last)}</span>` : ""}</span>
       <span class="xq"><input class="xin a" data-xmo="${i}" value="${esc(x.amt)}" inputmode="decimal" placeholder="ยอด" aria-label="${esc(it.name)} บาท"></span>
-      <span class="xr2">${mBtn("xMm", i, x.m, x.a)}</span></div></div>`; };
+      <span class="xr2">${mBtn("xMm", i, x.m, x.a, num(x.amt))}</span></div>${splitBox(x.a, num(x.amt), "xMm", i)}</div>`; };
   return `<div class="xsec"><span>Daily</span><button type="button" class="link small" data-act="itemsEdit">จัดหัวข้อ</button></div>
     <div class="xbox">${its.map((it, i) => it.kind === "หมู" ? pigHTML(it, i) : it.kind === "รอบ" ? roundHTML(it, i) : rowHTML(it, i)).join("") || `<p class="note">ยังไม่มีหัวข้อ กด "จัดหัวข้อ" เพื่อเพิ่ม</p>`}</div>
     ${mons.length ? `<div class="xsec"><span>Monthly · ${thMonth(X.date)}</span></div><div class="xbox">${mons.map(monHTML).join("")}</div>` : ""}`;
@@ -2101,13 +2140,35 @@ async function dxSave() {
   const eCat = String(E.cat || "").replace(/[,|]/g, " ").trim(), eAmt = r2(num(E.amount));
   if (!E.id && (eCat || eAmt) && !(eCat && eAmt)) errs.push(!eCat ? "อื่นๆ ใส่ว่าค่าอะไร" : "อื่นๆ ใส่ยอด");
   if (E.id && !eCat) errs.push("อื่นๆ ใส่ว่าค่าอะไร");
+  // แบ่งจ่ายหลายบัญชี: ยอดที่ใส่แต่ละบัญชีรวมกันต้องเท่ายอดของแถว (Korn 1 ธ.ค.: กรอกเองทุกบัญชี)
+  if (accOn()) {
+    const chk = (lab, a, amt) => { const d = splitGap(a, amt); if (d) errs.push(`${lab} แบ่งจ่ายรวม ${money(r2(amt - d))} ไม่เท่ากับ ${money(amt)} (${d > 0 ? "ขาด" : "เกิน"} ${money(Math.abs(d))})`); };
+    for (const it of its) {
+      if (it.kind === "หมู") X.pigs[it.name].forEach(p => chk(`${it.name}${p.farm ? " · " + p.farm : ""}`, p.a, pigAmt(p)));
+      else chk(it.name, X.rows[it.name].a, rowAmt(it, X.rows[it.name]));
+    }
+    for (const it of monthItems()) chk(it.name, X.mon[it.name].a, r2(num(X.mon[it.name].amt)));
+    if (eAmt) chk(eCat || "อื่นๆ", E.acct, eAmt);
+  }
   if (errs.length) { X.err = [...new Set(errs)].join(" · "); X.dirty = true; renderExpenses(); return; }
   // เตรียมรายการที่จะส่ง (ยังไม่แก้ในเครื่อง จนกว่าพ่อจะยืนยัน)
   const ops = [], notes = [];
   // acct = บัญชีที่จ่าย (v3.26) · ยังไม่ใช้บัญชี = ไม่ส่ง
-  const useAcc = accOn(), put = (id, cat, desc, amount, method, date, acct) => {
-    const old = id && S.expenses.find(y => y.id === id), A = useAcc ? acct || "" : old ? old.acct || "" : "";
-    if (useAcc && A) method = methodOfAcc(A);
+  const useAcc = accOn(), PM = payMode(), put = (id, cat, desc, amount, method, date, acct) => {
+    const old = id && S.expenses.find(y => y.id === id);
+    // ค้างจ่าย (v3.31): รายการใหม่ = ยังไม่ได้โอน · รายการเดิมคงสถานะจ่ายไว้ตามเดิม (จ่ายแล้วแก้ยอด = บัญชีสุดท้ายรับส่วนต่าง)
+    if (PM && amount > 0.004) {
+      const keep = old ? { method: old.method || UNPAID, acct: old.acct || "", paid: old.paid || "" } : { method: UNPAID, acct: "", paid: "" };
+      if (keep.acct && isSplit(keep.acct) && Math.abs(num(old.amount) - amount) > 0.004) { const L = splitList(keep.acct); L[L.length - 1].v = ""; keep.acct = splitStr(splitAmounts(L.map(x => `${x.id}=${x.v}`).join("|"), amount)); }
+      if (old && old.desc === desc && Math.abs(num(old.amount) - amount) < 0.005 && old.cat === cat && (old.acct || "") === keep.acct) return;
+      if (old) notes.push(`${cat}: ${money(old.amount)} → ${money(amount)}`);
+      ops.push({ id: id || uid("e"), date: old ? old.date : date || X.date, cat, desc, amount: r2(amount), method: keep.method, ...(keep.acct ? { acct: keep.acct } : {}), ...(keep.paid ? { paid: keep.paid } : {}) });
+      return;
+    }
+    let A = useAcc ? acct || "" : old ? old.acct || "" : "";
+    // แบ่งจ่าย: คิดยอดจริงของทุกบัญชีจากยอดรวมแถวนี้ · เหลือบัญชีเดียว = เก็บแบบเดิม
+    if (useAcc && isSplit(A)) { const o = splitAmounts(A, amount), ks = Object.keys(o); A = ks.length === 1 ? ks[0] : ks.length ? splitStr(o) : splitList(A)[0].id; }
+    if (useAcc && A) method = isSplit(A) ? methodOfSplit(splitAmounts(A, amount)) : methodOfAcc(A);
     if (amount > 0.004) {
       if (old && old.desc === desc && Math.abs(num(old.amount) - amount) < 0.005 && old.method === method && old.cat === cat && (old.acct || "") === A) return;
       if (old) notes.push(`${cat}: ${money(old.amount)} → ${money(amount)}${(old.acct || "") !== A && A ? ` (${accName(A)})` : ""}`);
@@ -2126,7 +2187,24 @@ async function dxSave() {
   if (E.id) { const old = S.expenses.find(y => y.id === E.id); if (old) put(E.id, eCat, old.cat === eCat ? old.desc || "" : "", eAmt, E.method, null, E.acct); }
   else if (eCat && eAmt) put(null, eCat, "", eAmt, E.method, null, E.acct);
   // มีบัญชีแล้ว ทุกรายการที่บันทึกต้องรู้ว่าจ่ายจากบัญชีไหน
-  if (useAcc) { const miss = ops.filter(o => !o.deleted && o.amount > 0.004 && !o.acct).map(o => o.cat); if (miss.length) { X.err = `เลือกบัญชีที่จ่าย: ${[...new Set(miss)].join(", ")}`; X.dirty = true; renderExpenses(); return; } }
+  // จ่ายรายการที่ค้าง (บล็อก "ยังไม่ได้โอน"): แถวที่เลือกบัญชีแล้ว = จ่ายวันที่ของหน้านี้ · แบ่งหลายบัญชี = ไล่ตัดทีละรายการ วันเก่าก่อน
+  let paidSum = 0;
+  if (PM && S.payDraft) for (const g of oweGroups(X.date)) {
+    const a = S.payDraft[g.key]; if (!a) continue;
+    const rows = g.ids.map(id => { const o = ops.find(y => y.id === id); return o ? (o.deleted ? null : o) : S.expenses.find(e => e.id === id); }).filter(Boolean).sort((x, y) => x.date < y.date ? -1 : 1);
+    const now = r2(rows.reduce((s, e) => s + num(e.amount), 0));
+    if (Math.abs(now - g.total) > 0.004) { X.err = `${g.key}: แก้ยอดอยู่ กดบันทึกก่อน แล้วค่อยเลือกบัญชีจ่าย`; X.dirty = true; renderExpenses(); return; }
+    const pool = Object.entries(isSplit(a) ? splitAmounts(a, g.total) : { [a]: g.total }).map(([k, v]) => ({ k, v }));
+    for (const e of rows) {
+      let need = r2(num(e.amount)); const o = {};
+      for (const p of pool) { if (need <= 0.004) break; const t = r2(Math.min(need, p.v)); if (t > 0.004) { o[p.k] = r2((o[p.k] || 0) + t); p.v = r2(p.v - t); need = r2(need - t); } }
+      const ks = Object.keys(o), acct = ks.length === 1 ? ks[0] : splitStr(o);
+      const rec = { ...e, acct, method: ks.length === 1 ? methodOfAcc(ks[0]) : methodOfSplit(o), paid: X.date }, i = ops.findIndex(y => y.id === e.id);
+      if (i >= 0) ops[i] = rec; else ops.push(rec);
+    }
+    notes.push(`จ่าย ${g.key} ${money(g.total)} (${accLabel(a)})`); paidSum = r2(paidSum + g.total);
+  }
+  if (useAcc && !PM) { const miss = ops.filter(o => !o.deleted && o.amount > 0.004 && !o.acct).map(o => o.cat); if (miss.length) { X.err = `เลือกบัญชีที่จ่าย: ${[...new Set(miss)].join(", ")}`; X.dirty = true; renderExpenses(); return; } }
   // ล้างค่าหมูที่ดึงมาจากหน้าซื้อหมูเดิม: บันทึกแถว "ไม่มีค่าหมู" (ยอด 0) วันนั้นจะได้ไม่ดึงข้อมูลเดิมมานับอีก
   for (const it of its) if (it.kind === "หมู" && X.legacy && !ops.some(o => !o.deleted && o.cat === it.name)) {
     notes.push(`ลบ ${it.name} (ข้อมูลเดิม) ${money(legacyPigs(X.date).reduce((s, r) => s + r.amt, 0))}`);
@@ -2139,8 +2217,8 @@ async function dxSave() {
   }
   for (const e of ops) { const i = S.expenses.findIndex(y => y.id === e.id); if (e.deleted) { if (i >= 0) S.expenses.splice(i, 1); } else if (i >= 0) S.expenses[i] = e; else S.expenses.push(e); }
   if (newFarms.length) { newFarms.forEach(name => S.farms.push({ id: uid("f"), name, opening: 0, active: true })); backend.saveConfig().catch(() => toast("เพิ่มชื่อฟาร์มในตั้งค่าไม่สำเร็จ")); }
-  S.dx = null; S.expDraft = null; renderExpenses();
-  await sendExpenses(ops, `บันทึกแล้ว รวม${dayWord(X.date)} ${money(S.expenses.filter(e => e.date === X.date).reduce((s, e) => s + num(e.amount), 0))}`);
+  S.dx = null; S.expDraft = null; S.payDraft = null; renderExpenses();
+  await sendExpenses(ops, `บันทึกแล้ว รวม${dayWord(X.date)} ${money(S.expenses.filter(e => e.date === X.date).reduce((s, e) => s + num(e.amount), 0))}${paidSum ? ` · จ่ายแล้ว ${money(paidSum)}` : ""}`);
 }
 /* อื่นๆ: พิมพ์ว่าค่าอะไร · ชื่อที่เคยใช้ขึ้นเป็นปุ่มให้แตะ */
 function otherNames() {
@@ -2149,16 +2227,31 @@ function otherNames() {
   return out.slice(0, 8);
 }
 function newExpDraft() { const a = accOn() ? expDefaultAcc("") : ""; return withO({ id: null, cat: "", amount: "", method: a ? methodOfAcc(a) : "โอน", acct: a, err: "", touched: false }); }
+/* บล็อก "ยังไม่ได้โอน" บนสุดของหน้ารายจ่าย (v3.31): ทุกอย่างที่บันทึกแล้วแต่ยังไม่จ่าย ถึงวันที่ดูอยู่
+   แต่ละแถวเลือกบัญชีเองทุกครั้ง (ไม่จำ เพราะบัญชีวนสลับกันจ่าย) แบ่งหลายบัญชีได้ · กดบันทึก = แถวที่เลือกบัญชีแล้วจ่ายวันนี้ แถวที่ไม่เลือกค้างต่อ */
+function oweHTML() {
+  if (!payMode()) return "";
+  const G = oweGroups(S.date); if (!G.length) return "";
+  const D = S.payDraft || {}, tot = r2(G.reduce((s, g) => s + g.total, 0)), pay = r2(G.filter(g => D[g.key]).reduce((s, g) => s + g.total, 0));
+  return `<div class="xsec owe"><span>ยังไม่ได้โอน</span><b class="num">${money(tot)}</b></div>
+    <div class="xbox xowe">${G.map(g => { const a = D[g.key] || "", n = new Set(g.days).size;
+      return `<div class="xitem${a ? " paying" : ""}"><div class="xorow">
+        <span class="xn">${esc(g.key)}<span class="xsm">${daysTxt(g.days)}${n > 1 ? ` · ${n} วัน` : ""}</span></span>
+        <b class="xa num">${money(g.total)}</b>
+        <button type="button" class="xm acc${a ? "" : " none"}${isSplit(a) ? " split" : ""}" data-act="owePick" data-k="${esc(g.key)}" aria-label="จ่าย ${esc(g.key)} จากบัญชีไหน">${a ? (isSplit(a) ? `แบ่ง ${splitList(a).length} บัญชี` : esc(accName(a))) : "เลือกบัญชี"}</button></div>
+        ${splitBox(a, g.total, "owePick", g.key)}</div>`; }).join("")}
+      <p class="xonote">${pay ? `กดบันทึก = จ่ายวันนี้ <b class="num">${money(pay)}</b>${pay < tot ? ` · ที่เหลือค้างต่อ ${money(r2(tot - pay))}` : ""}` : "แถวไหนโอนแล้ว เลือกบัญชี แล้วกดบันทึก"}</p></div>`;
+}
 function otherHTML(list) {
   const E = S.expDraft || (S.expDraft = newExpDraft()), names = otherNames().filter(n => n !== E.cat);
   return `<div class="xsec"><span>Other</span></div>
     <div class="xbox">
-      ${list.map(e => E.id === e.id ? "" : `<button type="button" class="xrow xlist" data-act="expEdit" data-id="${esc(e.id)}"><span class="xn">${esc(e.cat)}${e.desc ? `<span class="xsm">${esc(e.desc)}</span>` : ""}</span><span></span><span class="xr2"><b class="xa">${money(e.amount)}</b>${accOn() ? accChip(expAcct(e)) : `<span class="xm flat${e.method === "เงินสด" ? " cash" : ""}">${esc(e.method)}</span>`}</span></button>`).join("")}
+      ${list.map(e => E.id === e.id ? "" : `<button type="button" class="xrow xlist" data-act="expEdit" data-id="${esc(e.id)}"><span class="xn">${esc(e.cat)}${e.desc ? `<span class="xsm">${esc(e.desc)}</span>` : ""}</span><span></span><span class="xr2"><b class="xa">${money(e.amount)}</b>${accOn() ? (payMode() && expUnpaid(e) ? `<span class="achip none">ยังไม่โอน</span>` : accChip(expAcct(e))) : `<span class="xm flat${e.method === "เงินสด" ? " cash" : ""}">${esc(e.method)}</span>`}</span></button>`).join("")}
       <div class="xrow xadd${E.id ? " sel" : ""}">
         <input class="xin xname" id="eCat" data-ef="cat" value="${esc(E.cat)}" placeholder="ค่าอะไร" aria-label="ค่าอะไร">
         <input class="xin a" id="eAmt" data-ef="amount" inputmode="decimal" value="${esc(E.amount)}" placeholder="ยอด" aria-label="บาท">
-        <span class="xr2">${accOn() ? `<button type="button" class="xm acc${E.acct === "cash" ? " cash" : ""}${E.acct ? "" : " none"}" data-act="emethod" aria-label="จ่ายจาก ${esc(accName(E.acct))} แตะเพื่อเปลี่ยน">${esc(E.acct ? accName(E.acct) : "เลือกบัญชี")}</button>`
-          : `<button type="button" class="xm${E.method === "เงินสด" ? " cash" : ""}" data-act="emethod" aria-label="จ่ายเป็น${E.method} แตะเพื่อเปลี่ยน">${E.method}</button>`}</span></div>
+        <span class="xr2">${accOn() ? mBtn("emethod", "", E.method, E.acct, num(E.amount))
+          : `<button type="button" class="xm${E.method === "เงินสด" ? " cash" : ""}" data-act="emethod" aria-label="จ่ายเป็น${E.method} แตะเพื่อเปลี่ยน">${E.method}</button>`}</span></div>${accOn() ? splitBox(E.acct, num(E.amount), "emethod", "") : ""}
       ${names.length && !E.id ? `<div class="xchips">${names.map(n => `<button type="button" class="chip" data-act="eName" data-n="${esc(n)}">${esc(n)}</button>`).join("")}</div>` : ""}
       ${E.id ? `<div class="xact"><span class="pencil small">กำลังแก้ · กดบันทึกข้างล่าง</span><button class="link" data-act="expCancel">ยกเลิก</button><button class="link" data-act="expDelete" style="color:#A12A2A">ลบ</button></div>` : ""}
     </div>`;
@@ -2194,7 +2287,7 @@ function renderExpenses() {
   if (S.expDraft && S.expDraft.id && !S.expenses.some(e => e.id === S.expDraft.id && e.date === d)) S.expDraft = null;
   const X = S.dx, list = all.filter(e => !X.used.has(e.id));
   const [mf, mt] = monthOf(d), monthTotal = S.expenses.filter(e => e.date >= mf && e.date <= mt).reduce((s, e) => s + num(e.amount), 0) + pigIn(mf, mt).legacyAmt;
-  $("#expArea").innerHTML = `${dxHTML(X)}${otherHTML(list)}
+  $("#expArea").innerHTML = `${oweHTML()}${dxHTML(X)}${otherHTML(list)}
     <div class="err" id="dxErr" ${X.err ? "" : "hidden"}>${esc(X.err)}</div>
     <div class="xfoot"><span>รวม${dayWord(d)} <b id="dxTot">${money(pageTotal())}</b> ${stampHTML(all)}</span><span class="xr2"><button class="btn" data-act="dxCancel" id="dxCancel" ${expDirty() ? "" : "hidden"}>ยกเลิก</button><button class="btn solid" data-act="dxSave">บันทึก</button></span></div>
     <p class="note">ทั้งเดือน ${money(monthTotal)}</p>`;
@@ -2226,6 +2319,9 @@ function renderDebts() {
       <span class="pamt">${ob.count ? money(ob.total) : statusHTML(ob, true)}</span><span class="pgo" aria-hidden="true">รับเงิน ›</span></button>`).join("")}</div>
     ${owing.length ? "" : `<div class="empty with-sticker">${sticker("bone")}<b>ไม่มีใครค้างเลย</b>ทุกคนจ่ายครบแล้ว</div>`}
     <p class="note">แตะชื่อลูกค้า = รับเงิน · ในหน้านั้นกด "บิล" เพื่อรวมบิล/ส่งรูปบิล · ดูประวัติเต็มที่ Summary › Customer</p></div>`;
+  // ช่อง "ค้าง" กว้างเท่าข้อความที่ยาวสุด "จ่ายล่าสุด" จะได้ตรงแนวเดียวกันทุกแถว รวมแถวที่ไม่ค้าง (Korn 1 ธ.ค.)
+  const pl = $(".paylist");
+  if (pl) { let w = 0; pl.querySelectorAll(".pwho .sb .o").forEach(o => { o.style.minWidth = "0"; o.style.width = "max-content"; w = Math.max(w, o.getBoundingClientRect().width); o.style.minWidth = ""; o.style.width = ""; }); if (w) pl.style.setProperty("--ow", Math.ceil(w) + 2 + "px"); }
 }
 // ช่วงวันแบบสั้น: เดือนเดียวกัน = "9–13 พ.ย." · ข้ามเดือน = "31 ต.ค.–9 พ.ย."
 const dRange = (a, b) => a === b ? thShort(a) : a.slice(0, 7) === b.slice(0, 7) ? `${+a.slice(8)}–${thShort(b)}` : `${thShort(a)}–${thShort(b)}`;
@@ -2320,7 +2416,8 @@ function openPay(id, date, edit, sel) {
   if (accOn()) {
     if (edit) {
       const sp = lineAcct(old);
-      if (sp[""] && Object.keys(sp).length === 1) { sp[custDefaultAcc(id)] = sp[""]; delete sp[""]; } // ของเก่าที่ไม่รู้บัญชี: เดาให้ แก้ได้
+      const dk = custDefaultAcc(id);
+      if (dk && sp[""] && Object.keys(sp).length === 1) { sp[dk] = sp[""]; delete sp[""]; } // ของเก่าที่ไม่รู้บัญชี: เดาให้ แก้ได้
       P.split = Object.keys(sp).map(k => ({ a: k, v: sp[k] }));
       if (!P.split.length) P.split = [{ a: custDefaultAcc(id), v: 0 }];
     } else P.acc = custDefaultAcc(id);
@@ -2437,16 +2534,24 @@ const splitRest = P => { const L = P.split || []; return L.length > 1 ? r2(payTo
 // แถว "เข้าบัญชี" ในหน้าต่างรับเงิน: 3 บัญชีที่น่าจะใช่ก่อน (บัญชีหลัก → ที่คนนี้ใช้บ่อย) + อื่นๆ ▾
 function payAccHTML(P) {
   if (P.edit && P.split.length > 1) {
-    const opts = cur => accRecv().concat(cur && !accById(cur) ? [{ id: cur, name: accName(cur) }] : []).map(a => `<option value="${esc(a.id)}" ${a.id === cur ? "selected" : ""}>${esc(a.name)}</option>`).join("");
+    const opts = recvOpts;
     return `<div class="pacc"><span class="lbl">เข้าบัญชี (แยก)</span><div class="pasplit">${P.split.map((s, i) => `<div class="pas"><select class="fld" data-pas="${i}" aria-label="บัญชีที่ ${i + 1}">${opts(s.a)}</select>
       ${i < P.split.length - 1 ? `<input class="fld" data-pav="${i}" inputmode="decimal" value="${inV(num(s.v))}" placeholder="0" aria-label="ยอดเข้าบัญชีนี้">` : `<span class="pav" id="pavLast"></span>`}
       <button type="button" class="xdel" data-act="payAccDel" data-i="${i}" aria-label="เอาบัญชีนี้ออก">✕</button></div>`).join("")}</div>
       <span class="pencil small">บัญชีล่าสุด = ยอดที่เหลือ</span></div>`;
   }
-  const cur = P.edit ? P.split[0].a : P.acc, top = custTop3(P.id);
-  const first = [...new Set([...top, ...(cur ? [cur] : [])])], shown = P.accAll ? [...new Set([...first, ...accRecv().map(a => a.id)])] : first; // กด "อื่นๆ" แล้วอันเดิมอยู่ที่เดิม
-  return `<div class="prow2 pacc"><span class="lbl">เข้าบัญชี</span><div class="achips">${shown.map(k => `<button type="button" class="chip${k === cur ? " on" : ""}" data-act="payAcc" data-a="${esc(k)}" aria-pressed="${k === cur}">${esc(accName(k))}</button>`).join("")}
-    ${!P.accAll && accRecv().length > shown.length ? `<button type="button" class="link" data-act="payAccAll">อื่นๆ ▾</button>` : ""}${P.edit ? `<button type="button" class="link" data-act="payAccSplit">＋ แยกบัญชี</button>` : ""}</div></div>`;
+  // Korn 1 ธ.ค.: dropdown แทนปุ่มติ๊ก · ใต้ช่องบอกชื่อเจ้าของ + เลขแบบสลิปโอน ไว้เทียบกับสลิป · ยังไม่เลือก = บันทึกไม่ได้
+  const cur = P.edit ? P.split[0].a : P.acc, a = accById(cur), need = !a && (P.date >= accStart() || !P.edit);
+  return `<div class="prow2 pacc"><label class="lbl" for="payAccSel">เข้าบัญชี</label><div class="pasel">
+      <select class="fld${need ? " need" : ""}" id="payAccSel" data-pacc="1" aria-label="เงินเข้าบัญชีไหน">${recvOpts(cur)}</select>
+      <span class="small pencil" id="payAccSub">${a ? [a.owner ? esc(a.owner) : "", accSubHTML(a)].filter(Boolean).join(" · ") : need ? `<span class="warnp">เลือกบัญชีที่เงินเข้า</span>` : ""}</span>
+      ${P.edit ? `<button type="button" class="link" data-act="payAccSplit">＋ แยกบัญชี</button>` : ""}</div></div>`;
+}
+// ตัวเลือกบัญชีรับเงิน: ตามลำดับใน Settings · เงินสดไว้ท้ายสุด (ปกติไม่รับเงินสด) · ชื่อ + 4 ตัวท้าย
+function recvOpts(cur) {
+  const L = accRecv(), list = [...L.filter(a => a.id !== "cash"), ...L.filter(a => a.id === "cash")];
+  if (cur && !list.some(a => a.id === cur)) list.push({ id: cur, name: accName(cur) }); // บัญชีที่ปิดใช้ไปแล้วแต่รายการเก่าใช้อยู่
+  return (cur ? "" : `<option value="" selected>เลือกบัญชี</option>`) + list.map(a => `<option value="${esc(a.id)}" ${a.id === cur ? "selected" : ""}>${esc(a.name)}${a.no4 ? ` – ${a.no4}` : ""}</option>`).join("");
 }
 // ป้ายวันที่ที่เลือก: ไม่เกิน 4 วันบอกทีละวัน · มากกว่านั้นบอกเป็นช่วง + จำนวนวัน
 function allocLabel(keys) {
@@ -2614,8 +2719,8 @@ async function savePay(del) {
   if (!del && !P.edit && !T.r && !T.d) { fail(`เลือกวันที่ลูกค้าจ่าย หรือพิมพ์ยอดที่รับ`); return; }
   if (P.extra < 0 || P.exDisc < 0 || Object.values(P.picks).some(x => x.r < 0 || x.dc < 0)) return fail("จำนวนเงินติดลบไม่ได้");
   if (!del && accOn() && T.r > 0.004) {
-    if (!P.edit && !accById(P.acc)) return fail("เลือกว่าเงินเข้าบัญชีไหน");
-    if (P.edit && P.split.some(s => !s.a)) return fail("เลือกบัญชีให้ครบ");
+    if (!P.edit && !accById(P.acc)) { const s = $("#payAccSel"); if (s) { s.classList.add("need"); s.focus(); } return fail("เลือกว่าเงินเข้าบัญชีไหน"); }
+    if (P.edit && P.date >= accStart() && P.split.some(s => !s.a)) return fail("เลือกบัญชีให้ครบ");
     if (P.edit && P.split.length > 1 && splitRest(P) < -0.004) return fail(`แยกบัญชีเกินยอดที่รับ ${money(-splitRest(P))}`);
   }
   // แก้จนเหลือ 0 = ลบ
@@ -3369,7 +3474,7 @@ function profitHTML(from, to) {
     <tr class="tot"><td>กำไร</td><td class="n"><span class="dbl${pr < 0 ? " neg" : ""}">${money(pr)}</span></td></tr>
     ${L ? `<tr><td>ส่วนต่างน้ำหนัก</td><td class="n ink">${fmtN(L.kg, 1)} กก./ตัว · ${fmtN(L.pct, 1)}%</td></tr>` : ""}
   </tbody></table>
-  <p class="note">ยังไม่หักภาษี · ขายนับตามวันที่ขาย รายจ่ายนับตามวันที่จ่าย${L ? `<br>ส่วนต่างน้ำหนัก คิดจาก ${L.days} วันที่จำนวนตัวครบ: หมูเข้าเฉลี่ย ${fmtN(L.inAvg, 1)} เทียบซากเฉลี่ย ${fmtN(L.outAvg, 1)} กก./ตัว` : ""}</p>`;
+  <p class="note">ยังไม่หักภาษี · ขายนับตามวันที่ขาย รายจ่ายนับตามวันที่บันทึก (ค้างจ่ายก็นับ)${L ? `<br>ส่วนต่างน้ำหนัก คิดจาก ${L.days} วันที่จำนวนตัวครบ: หมูเข้าเฉลี่ย ${fmtN(L.inAvg, 1)} เทียบซากเฉลี่ย ${fmtN(L.outAvg, 1)} กก./ตัว` : ""}</p>`;
 }
 function farmHTML(from, to) {
   const I = pigIn(from, to); if (!I.farms.length) return "";
@@ -3675,13 +3780,15 @@ function reportTsv() {
    เงินเข้า/ออกของบัญชีมาจาก: รับเงินลูกค้า (line.acct = { บัญชี: ยอด } วันเดียวรับหลายบัญชีได้) · รายจ่าย (e.acct)
    · เงินบัญชี S.moves: pin เงินเข้าส่วนตัว · pout จ่ายส่วนตัว · xfer โอนระหว่างบัญชี · adj ปรับยอดให้ตรงแอปธนาคาร (0 = เช็กแล้วตรง)
    ยอดคงเหลือ = ยอดยกมา + ทุกรายการตั้งแต่วันที่เริ่มนับของบัญชีนั้น · ส่วนตัวนับในยอดบัญชี แต่ไม่นับในกำไร/รายจ่ายธุรกิจ */
-const BANKS = [["กสิกร", "kbank"], ["กรุงเทพ", "bbl"], ["กรุงไทย", "ktb"], ["ไทยพาณิชย์", "scb"], ["กรุงศรี", "bay"], ["ttb", "ttb"], ["UOB", "uob"], ["ออมสิน", "gsb"], ["ธ.ก.ส.", "baac"], ["อื่นๆ", "acc"]];
+const BANKS = [["กสิกร", "kbank"], ["กรุงเทพ", "bbl"], ["กรุงไทย", "ktb"], ["ไทยพาณิชย์", "scb"], ["กรุงศรี", "bay"], ["TTB", "ttb"], ["UOB", "uob"], ["ออมสิน", "gsb"], ["ธ.ก.ส.", "baac"], ["อื่นๆ", "acc"]];
 function accNorm(list) {
   const out = [];
   for (const a of Array.isArray(list) ? list : []) {
     if (!a || !a.id || out.some(x => x.id === a.id)) continue;
     const no = String(a.no || "").replace(/[^\d-]/g, "").slice(0, 24); // เลขบัญชีเต็ม (Korn 30 พ.ย.: ใช้เลขจริง) · อยู่ในชีตเท่านั้น
-    out.push({ id: String(a.id), name: String(a.name || "").trim() || String(a.id), bank: String(a.bank || ""), no, no4: (no.replace(/\D/g, "") || String(a.no4 || "").replace(/\D/g, "")).slice(-4),
+    // ตัวย่อธนาคารเป็นตัวใหญ่ให้เหมือนกันหมด (Korn 1 ธ.ค.: ทำไม ttb ตัวเล็ก) · ชื่อเก่าในชีต "ttb …" ก็แก้ให้ตอนโหลด
+    const bank = /^ttb$/i.test(String(a.bank || "").trim()) ? "TTB" : String(a.bank || ""), name = (String(a.name || "").trim() || String(a.id)).replace(/^ttb(?=\s|$)/i, "TTB");
+    out.push({ id: String(a.id), name, bank, no, no4: (no.replace(/\D/g, "") || String(a.no4 || "").replace(/\D/g, "")).slice(-4),
       owner: String(a.owner || "").trim(), open: r2(num(a.open)), od: /^\d{4}-\d{2}-\d{2}$/.test(String(a.od || "")) ? a.od : todayISO(), on: a.on !== false });
     // บัตรเครดิต: เก็บแค่เลขท้าย 4 ตัว (เลขบัตรเต็มห้ามเก็บ) · วันตัดบิล / วันครบกำหนดจ่าย (1–31) · ยอดติดลบ = ค้างบัตร
     if (a.type === "card") { const L = out[out.length - 1]; L.type = "card"; L.no = ""; L.no4 = String(a.no4 || "").replace(/\D/g, "").slice(-4); L.cut = Math.min(31, Math.max(0, Math.round(num(a.cut)))); L.due = Math.min(31, Math.max(0, Math.round(num(a.due)))); }
@@ -3703,7 +3810,27 @@ const accActive = () => accList().filter(a => a.on !== false);
 const isCard = a => !!a && a.type === "card"; // บัตรเครดิต (v3.28): ยอดติดลบ = ยอดค้าง · ไม่รวมใน Total balance
 const accRecv = () => accActive().filter(a => !isCard(a)); // รับเงินลูกค้าเข้าได้เฉพาะบัญชีเงินฝาก/เงินสด
 const accName = id => !id ? "ไม่ระบุบัญชี" : (accById(id) || { name: id === "cash" ? "เงินสด" : id }).name;
-const accSub = a => !a || a.id === "cash" ? "" : [isCard(a) ? "บัตร" : "", a.bank && !String(a.name).includes(a.bank) ? a.bank : "", a.no4 ? "···" + a.no4 : ""].filter(Boolean).join(" ");
+/* เลขบัญชีแบบแอปธนาคาร/สลิปโอน (Korn 1 ธ.ค.): ปิดด้วย x ตามจำนวนหลักจริง เห็นแค่ 4 ตัวท้าย "xxx-x-xx751-5"
+   เลขเต็มมีในชีตเท่านั้น · ไม่มีเลขเต็ม (บัตร/บัญชีที่ใส่แค่ 4 ตัว) = "xxxxxx" + 4 ตัวท้าย */
+function accMaskParts(a) {
+  if (!a || a.id === "cash") return null;
+  const no = String(a.no || "");
+  if (/\d/.test(no)) {
+    let k = 0, cut = no.length;
+    for (let i = no.length - 1; i >= 0; i--) if (/\d/.test(no[i]) && ++k === 4) { cut = i; break; }
+    return { hid: no.slice(0, cut).replace(/\d/g, "x"), show: no.slice(cut) };
+  }
+  return a.no4 ? { hid: "xxxxxx", show: a.no4 } : null;
+}
+const accMask = a => { const p = accMaskParts(a); return p ? p.hid + p.show : ""; };
+// x สีจาง ตัวเลขจริงสีเข้ม ตัวเล็ก (ไม่ใช่ ··· แบบเดิม)
+const accMaskHTML = a => { const p = accMaskParts(a); return p ? `<span class="amask">${esc(p.hid)}<b>${esc(p.show)}</b></span>` : ""; };
+// ชื่อบัญชีมีชื่อธนาคารอยู่แล้ว (ไทยหรือตัวย่อ) ไม่ต้องเขียนซ้ำ · ทุกบัญชีจะได้หน้าตาเหมือนกัน
+const BANK_ALIAS = { กสิกร: ["kbank", "กสิกร"], กรุงเทพ: ["bbl", "กรุงเทพ"], กรุงไทย: ["ktb", "กรุงไทย"], ไทยพาณิชย์: ["scb", "ไทยพาณิชย์"], กรุงศรี: ["krungsri", "bay", "กรุงศรี"], TTB: ["ttb", "ทีทีบี"], UOB: ["uob", "ยูโอบี"], ออมสิน: ["gsb", "ออมสิน"], "ธ.ก.ส.": ["baac", "ธ.ก.ส."] };
+const bankInName = a => { const n = String(a.name || "").toLowerCase(); return (BANK_ALIAS[a.bank] || [String(a.bank || "").toLowerCase()]).some(x => x && n.includes(x.toLowerCase())); };
+const accBankTxt = a => !a || a.id === "cash" || !a.bank || a.bank === "อื่นๆ" || bankInName(a) ? "" : a.bank;
+const accSub = a => !a || a.id === "cash" ? "" : [isCard(a) ? "บัตร" : "", accBankTxt(a), accMask(a)].filter(Boolean).join(" ");
+const accSubHTML = a => !a || a.id === "cash" ? "" : [isCard(a) ? "บัตร" : "", esc(accBankTxt(a)), accMaskHTML(a)].filter(Boolean).join(" ");
 const methodOfAcc = id => id === "cash" ? "เงินสด" : "โอน";
 const cleanSplit = o => { const r = {}; for (const k in o || {}) if (k && num(o[k]) > 0.004) r[k] = r2((r[k] || 0) + num(o[k])); return r; };
 const methodOfSplit = o => { const ks = Object.keys(o || {}); return ks.length && ks.every(k => k === "cash") ? "เงินสด" : "โอน"; };
@@ -3717,6 +3844,65 @@ function lineAcct(l) {
   return o;
 }
 const expAcct = e => e.acct || (e.method === "เงินสด" ? "cash" : "");
+/* ค้างจ่าย (v3.31, Korn 1 ธ.ค.: บันทึกวันนี้ จ่ายของเมื่อวาน · เคลียร์ทั้งหมด · แยกตามประเภทหมู · บัญชีที่จ่ายเลือกเองทุกครั้ง ไม่จำ)
+   รายจ่ายใหม่บันทึกเป็นช่องทาง "ค้างจ่าย" ไม่มีบัญชี · จ่ายแล้ว = ช่องทางโอน/เงินสด + บัญชี + paid (จ่ายวันที่, ชีตคอลัมน์ I)
+   ข้อมูลเก่าที่ไม่มี paid = จ่ายวันเดียวกับวันที่รายการ · กำไรนับวันที่บันทึก ยอดบัญชีนับวันที่จ่าย */
+const UNPAID = "ค้างจ่าย";
+const payReady = () => S.demo || S.backendV >= 31; // หลังบ้านเก็บ "จ่ายวันที่" ได้แล้ว (Code.gs v3.31)
+const payMode = () => accOn() && payReady();
+const expUnpaid = e => e.method === UNPAID;
+const expPayDate = e => e.paid || e.date;
+const owedTotal = () => r2(S.expenses.filter(expUnpaid).reduce((s, e) => s + num(e.amount), 0));
+// วันที่ทีละวัน เดือนเดียวกันเขียนเดือนครั้งเดียว "29, 30 พ.ย."
+function daysTxt(ds) {
+  const L = [...new Set(ds)].sort(), G = [];
+  for (const d of L) { const g = G[G.length - 1]; if (g && g.m === d.slice(0, 7)) g.ds.push(d); else G.push({ m: d.slice(0, 7), ds: [d] }); }
+  return G.map(g => g.ds.map((d, i) => i === g.ds.length - 1 ? thShort(d) : String(+d.slice(8))).join(", ")).join(", ");
+}
+// ยังไม่ได้โอน แยกแถวตามหัวข้อ · ค่าหมูแยกตามประเภทหมู · ถึงวันที่ upTo
+function oweGroups(upTo) {
+  const its = expItems(), pigCats = new Set(its.filter(x => x.kind === "หมู").flatMap(x => [x.name, ...x.alias])), G = new Map();
+  const ord = c => { const i = its.findIndex(x => catIs(x, c)); return i < 0 ? 999 : i; }, ford = n => { const i = S.farms.findIndex(f => f.name === n); return i < 0 ? 999 : i; };
+  for (const e of S.expenses) {
+    if (!expUnpaid(e) || e.date > upTo || !(num(e.amount) > 0.004)) continue;
+    const c = catName(e.cat || "อื่นๆ"), p = pigCats.has(e.cat) ? pigParse(e.desc) : null, key = p && p.farm ? `${c} · ${p.farm}` : c;
+    if (!G.has(key)) G.set(key, { key, ids: [], days: [], total: 0, o: ord(e.cat), f: p ? ford(p.farm) : 0 });
+    const g = G.get(key); g.ids.push(e.id); g.days.push(e.date); g.total = r2(g.total + num(e.amount));
+  }
+  return [...G.values()].sort((a, b) => a.o - b.o || a.f - b.f || (a.key < b.key ? -1 : 1));
+}
+/* แบ่งจ่ายหลายบัญชี (Korn 1 ธ.ค.: ค่าหมูก้อนใหญ่โอนจากหลายบัญชี)
+   เก็บในช่องบัญชีเดิมของรายจ่ายเป็น "id=ยอด|id=ยอด" (ชีตเก็บเป็นข้อความอยู่แล้ว ไม่ต้องแก้หลังบ้าน)
+   ตอนกรอก บัญชีสุดท้ายยังไม่มียอด ("id=") = ที่เหลือ · ตอนบันทึกคิดเป็นยอดจริงทุกบัญชี */
+const isSplit = a => String(a || "").includes("=");
+const splitList = a => String(a || "").split("|").map(s => { const [id, v] = s.split("="); return { id: String(id || "").trim(), v: v == null ? "" : String(v).trim() }; }).filter(x => x.id);
+// เป็นยอดจริง: ทุกบัญชีตามที่พ่อใส่เอง (Korn 1 ธ.ค.) · ข้อมูลแบบเก่าที่บัญชีสุดท้ายไม่มียอด ("id=") = ที่เหลือ
+function splitAmounts(a, total) {
+  const L = splitList(a), o = {}; let s = 0;
+  L.forEach((x, i) => { const v = i === L.length - 1 && x.v === "" ? r2(total - s) : r2(Math.max(0, num(x.v))); if (v > 0.004) { o[x.id] = r2((o[x.id] || 0) + v); s = r2(s + v); } });
+  return o;
+}
+// ยอดแบ่งจ่ายรวมยังขาด (+) / เกิน (−) จากยอดของแถวเท่าไร · 0 = ตรง หรือไม่ได้แบ่ง
+function splitGap(a, total) {
+  if (!isSplit(a) || !(num(total) > 0.004)) return 0;
+  const sum = Object.values(splitAmounts(a, num(total))).reduce((s, v) => s + v, 0), d = r2(num(total) - sum);
+  return Math.abs(d) > 0.004 ? d : 0;
+}
+const splitStr = o => Object.keys(o).map(k => `${k}=${r2(o[k])}`).join("|");
+const accLabel = a => isSplit(a) ? splitList(a).map(x => accName(x.id)).join(" + ") : accName(a);
+/* แบ่งจ่ายหลายบัญชี ใต้แถว (Korn 1 ธ.ค.: 4–5 บัญชีต้องเรียบร้อย อ่านง่าย): ตารางเล็ก ชื่อบัญชีซ้าย ยอดชิดขวาตรงกัน
+   ท้ายตาราง = รวม (ไม่ตรงยอดของแถว บอกขาด/เกิน) · แตะ = แก้การแบ่ง */
+function splitBox(a, total, act, k) {
+  if (!isSplit(a) || (payMode() && act !== "owePick")) return "";
+  const o = splitAmounts(a, num(total)), L = splitList(a), sum = r2(Object.values(o).reduce((s, v) => s + v, 0)), gap = splitGap(a, total);
+  return `<button type="button" class="xsplit" data-act="${act}" data-k="${esc(k)}" aria-label="แก้การแบ่งจ่าย">
+    ${L.map(x => `<span class="xsn">${esc(accName(x.id))}</span><span class="xsv">${o[x.id] ? money(o[x.id]) : "–"}</span>`).join("")}
+    <span class="xsn xst">รวม ${L.length} บัญชี${gap ? ` <span class="warnp">${gap > 0 ? "ขาด" : "เกิน"} ${money(Math.abs(gap))}</span>` : ""}</span><span class="xsv xst">${money(sum)}</span></button>`;
+}
+// บรรทัดในปุ่มบัญชี: "KBank บริษัท 300,000" ทีละบัญชี (ยังไม่มียอดรวม = ชื่ออย่างเดียว)
+const splitLines = (a, total) => { const o = splitAmounts(a, num(total)); return splitList(a).map(x => `<span>${esc(accName(x.id))}${o && o[x.id] ? ` <b>${money(o[x.id])}</b>` : ""}</span>`).join(""); };
+// เงินออกของรายจ่ายรายการนี้แยกตามบัญชี { บัญชี: ยอด }
+const expAccMap = e => { const a = r2(num(e.amount)); return isSplit(e.acct) ? splitAmounts(e.acct, a) : { [expAcct(e)]: a }; };
 // รับเงินเข้าบัญชีไหน (ไว้โชว์ในรายการรับเงิน) · ยังไม่ใช้บัญชี = ช่องทาง
 // เงินที่ไม่รู้บัญชี (เช่น รับก่อนเริ่มนับบัญชี) โชว์ช่องทางเดิมแทน "ไม่ระบุบัญชี"
 const payWhere = l => { if (!accOn()) return l.method || ""; const ks = Object.keys(lineAcct(l)).filter(Boolean); return ks.length ? ks.map(accName).join(" + ") : (l.method || ""); };
@@ -3727,7 +3913,8 @@ function accFlows() {
     const ls = (S.days[d] && S.days[d].lines) || {};
     for (const id in ls) { const sp = lineAcct(ls[id]); for (const k in sp) out.push({ d, acc: k, amt: sp[k], kind: "sale", label: `รับเงิน ${cn(id)}`, cid: id }); }
   }
-  for (const e of S.expenses) { const a = r2(num(e.amount)); if (a > 0.004) out.push({ d: e.date, acc: expAcct(e), amt: -a, kind: "exp", label: catName(e.cat || "อื่นๆ"), sub: e.desc || "", eid: e.id }); }
+  for (const e of S.expenses) { const a = r2(num(e.amount)); if (a <= 0.004 || expUnpaid(e)) continue; const M = expAccMap(e), many = Object.keys(M).length > 1;
+    for (const k in M) out.push({ d: expPayDate(e), acc: k, amt: -M[k], kind: "exp", label: catName(e.cat || "อื่นๆ"), sub: [e.desc || "", e.paid && e.paid !== e.date ? `ของวันที่ ${thShort(e.date)}` : "", many ? `แบ่งจ่าย รวม ${money(a)}` : ""].filter(Boolean).join(" · "), eid: e.id }); }
   for (const m of S.moves) {
     const a = r2(num(m.amount)), base = { d: m.date, sub: m.desc || "", mid: m.id, kind: m.type };
     if (m.type === "pin") out.push({ ...base, acc: m.to || "", amt: Math.abs(a), label: `${m.cat || "เงินเข้า"} (ส่วนตัว)` });
@@ -3777,7 +3964,17 @@ function custTop3(id) {
   const top = out.slice(0, 3), main = custMainAcc(id) || top[0], ord = k => accList().findIndex(a => a.id === k);
   return [main, ...top.filter(k => k !== main).sort((a, b) => ord(a) - ord(b))].filter(Boolean);
 }
-const custDefaultAcc = id => custTop3(id)[0] || "cash";
+/* บัญชีที่เลือกให้ตอนเปิดรับเงิน (Korn 1 ธ.ค.: เลือกครั้งเดียว วันถัดไปจำให้ ไม่ต้องกดทุกวัน · ปกติไม่รับเงินสด)
+   บัญชีหลักที่ตั้งไว้ → บัญชีที่คนนี้โอนเข้าครั้งล่าสุด (ไม่นับเงินสด) → ยังไม่เคย = ว่าง ให้เลือกเอง */
+function custLastAcc(id) {
+  for (let i = S.dates.length - 1; i >= 0; i--) {
+    const l = lineOf("sale", S.dates[i], id); if (!l || !num(l.paid) || !l.acct) continue;
+    const k = Object.keys(l.acct).filter(x => x !== "cash" && num(l.acct[x]) > 0.004 && accById(x) && accById(x).on !== false).sort((x, y) => num(l.acct[y]) - num(l.acct[x]))[0];
+    if (k) return k;
+  }
+  return "";
+}
+const custDefaultAcc = id => custMainAcc(id) || custLastAcc(id);
 // รายจ่าย: บัญชีที่จ่ายหัวข้อนี้ (ฟาร์มนี้) ครั้งล่าสุด · ไม่เคย = ตามช่องทางเดิม (เงินสด / บัญชีธนาคารบัญชีแรก)
 function expLastAcc(cat, farm) {
   for (const e of expNewest(cat)) {
@@ -3793,21 +3990,73 @@ function expDefaultAcc(cat, farm) {
   if (last) return last.acct;
   const b = accRecv().find(x => x.id !== "cash"); return b ? b.id : "cash";
 }
-const accChip = a => `<span class="achip${a === "cash" ? " cash" : ""}${a ? "" : " none"}">${esc(accName(a))}</span>`;
+const accChip = a => `<span class="achip${a === "cash" ? " cash" : ""}${a ? "" : " none"}">${esc(accLabel(a))}</span>`;
 /** หน้าต่างเลือกบัญชี (หน้ารายจ่าย / Personal): ทุกบัญชีที่ใช้งาน พร้อมยอดคงเหลือตอนนี้ ไว้ดูว่าจะใช้บัญชีไหนจ่าย */
 function pickAcc(title, cur, onPick, tag) { // tag = { id, label } บอกว่าบัญชีนี้อยู่อีกฝั่ง (หน้าต่างโอน)
   const st = accState(todayISO()), m = $("#modal");
   S.accPick = onPick;
   m.innerHTML = `<div class="modal-card accpick" role="dialog" aria-modal="true" aria-label="${esc(title)}"><p><b>${esc(title)}</b></p>
-    <div class="aplist">${accActive().map(a => `<button type="button" class="aprow${a.id === cur ? " on" : ""}" data-act="accPicked" data-id="${esc(a.id)}"><span class="apn"><b>${esc(a.name)}</b>${accSub(a) || (tag && tag.id === a.id) ? `<span class="small pencil">${esc(accSub(a))}${tag && tag.id === a.id ? `${accSub(a) ? " · " : ""}<span class="warnp">${esc(tag.label)}</span>` : ""}</span>` : ""}</span>${isCard(a) ? `<span class="apb">ยอดบัตร ${money(Math.max(0, -(st.bal[a.id] || 0)))}</span>` : `<span class="apb${(st.bal[a.id] || 0) < 0 ? " neg" : ""}">${money(st.bal[a.id] || 0)}</span>`}</button>`).join("")}</div>
+    <div class="aplist">${accActive().map(a => `<button type="button" class="aprow${a.id === cur ? " on" : ""}" data-act="accPicked" data-id="${esc(a.id)}"><span class="apn"><b>${esc(a.name)}</b>${accSub(a) || (tag && tag.id === a.id) ? `<span class="small pencil">${accSubHTML(a)}${tag && tag.id === a.id ? `${accSub(a) ? " · " : ""}<span class="warnp">${esc(tag.label)}</span>` : ""}</span>` : ""}</span>${isCard(a) ? `<span class="apb">ยอดบัตร ${money(Math.max(0, -(st.bal[a.id] || 0)))}</span>` : `<span class="apb${(st.bal[a.id] || 0) < 0 ? " neg" : ""}">${money(st.bal[a.id] || 0)}</span>`}</button>`).join("")}</div>
     <div class="row"><button class="btn" data-act="accPickCancel">ยกเลิก</button></div></div>`;
   m.hidden = false;
 }
 function closeModal() { const m = $("#modal"); m.hidden = true; m.innerHTML = ""; m.classList.remove("paymodal"); }
+/* เลือกบัญชีที่จ่ายรายจ่าย (Korn 1 ธ.ค.): ติ๊กได้หลายบัญชี ถ้าแบ่งโอน · ติ๊กเกิน 1 บัญชี = กรอกยอดเองทุกบัญชี (ไม่ล็อก "ที่เหลือ")
+   ใต้บัญชีที่ติ๊กบอกชัดๆ ว่าจ่ายแล้วบัญชีนี้เหลือเท่าไร · ช่องว่างมีปุ่ม "ใส่ X" เติมยอดที่ยังขาดให้ · รวมต้องเท่ายอดของแถว
+   ผลที่ส่งกลับ: บัญชีเดียว = id · หลายบัญชี = "id=ยอด|id=ยอด" */
+function pickAccMulti(title, cur, total, onPick, allowNone) { // allowNone = ไม่ติ๊กเลยก็กดตกลงได้ (ยกเลิกการจ่ายแถวนั้น)
+  const t = r2(num(total)), sel = isSplit(cur) ? splitList(cur) : cur ? [{ id: cur, v: "" }] : [];
+  if (sel.length > 1 && t) { const o = splitAmounts(cur, t); sel.forEach(x => { if (x.v === "") x.v = o[x.id] ? String(o[x.id]) : ""; }); } // ข้อมูลแบบเก่า: บัญชีสุดท้าย = ที่เหลือ → เป็นตัวเลขให้แก้ได้
+  S.accPick = onPick; S.accPickBack = null; S.accPickM = { title, total: t, sel, err: "", none: !!allowNone };
+  renderPickM();
+}
+function pickMOn() { const M = S.accPickM, ord = accActive().map(a => a.id); return M.sel.filter(x => ord.includes(x.id)).sort((a, b) => ord.indexOf(a.id) - ord.indexOf(b.id)); }
+const pickMSum = on => r2(on.reduce((s, x) => s + num(x.v), 0));
+// ยอดที่บัญชีนี้จ่าย: บัญชีเดียว = ยอดทั้งแถว · หลายบัญชี = ที่กรอก
+const pickMPay = (on, x) => on.length === 1 ? S.accPickM.total : r2(num(x.v));
+function renderPickM() {
+  const M = S.accPickM; if (!M) return;
+  const st = accState(todayISO()), m = $("#modal"), lst = $("#modal .aplist"), y0 = lst ? lst.scrollTop : 0;
+  const on = pickMOn(), many = on.length > 1;
+  m.innerHTML = `<div class="modal-card accpick" role="dialog" aria-modal="true" aria-label="${esc(M.title)}"><p><b>${esc(M.title)}</b>${M.total ? ` <span class="num">${money(M.total)}</span>` : ""}<br><span class="small pencil">แบ่งโอน = ติ๊กหลายบัญชี</span></p>
+    <div class="aplist">${accActive().map(a => { const x = on.find(s => s.id === a.id), bal = st.bal[a.id] || 0;
+      return `<div class="apw${x ? " on" : ""}"><button type="button" class="aprow${x ? " on" : ""}" data-act="accTog" data-id="${esc(a.id)}" aria-pressed="${!!x}"><span class="apn"><b>${esc(a.name)}</b>${accSubHTML(a) ? `<span class="small pencil">${accSubHTML(a)}</span>` : ""}</span><span class="apb${bal < 0 ? " neg" : ""}"><span class="small pencil">มี</span> ${money(bal)}</span></button>
+        ${x ? `<div class="apamt">${many ? `<label class="apin"><span class="pencil small">จ่ายจากบัญชีนี้</span><input class="fld" data-apv="${esc(a.id)}" inputmode="decimal" value="${esc(x.v)}" placeholder="0" aria-label="ยอดที่จ่ายจาก ${esc(a.name)}"></label><span class="apfill" id="apf-${esc(a.id)}"></span>` : ""}
+          <span class="apaft" id="apa-${esc(a.id)}"></span></div>` : ""}</div>`; }).join("")}</div>
+    <div class="err" id="apErr" ${M.err ? "" : "hidden"}>${esc(M.err)}</div>
+    <div class="row apfoot"><span class="small" id="apSum"></span><button class="btn" data-act="accPickCancel">ยกเลิก</button><button class="btn solid" data-act="accMOk">ตกลง</button></div></div>`;
+  m.hidden = false; const l2 = $("#modal .aplist"); if (l2) l2.scrollTop = y0;
+  updPickM();
+}
+// ระหว่างพิมพ์ยอด: อัปเดตแค่ "เหลือในบัญชี" ปุ่มเติม และบรรทัดสรุป (ช่องที่พิมพ์อยู่ไม่หลุด)
+function updPickM() {
+  const M = S.accPickM; if (!M) return;
+  const st = accState(todayISO()), on = pickMOn(), many = on.length > 1, sum = pickMSum(on), gap = r2(M.total - sum), s = $("#apSum");
+  on.forEach(x => {
+    const pay = pickMPay(on, x), after = r2((st.bal[x.id] || 0) - pay), el = $(`#apa-${CSS.escape(x.id)}`), fb = $(`#apf-${CSS.escape(x.id)}`);
+    if (el) el.innerHTML = pay ? `จ่ายแล้วบัญชีนี้เหลือ <b class="${after < 0 ? "neg" : ""}">${money(after)}</b>` : `<span class="pencil">ยังไม่ได้ใส่ยอด</span>`;
+    if (fb) fb.innerHTML = many && M.total && gap > 0.004 && !num(x.v) ? `<button type="button" class="link small" data-act="apFill" data-id="${esc(x.id)}">ใส่ ${money(gap)}</button>` : "";
+  });
+  if (s) s.innerHTML = !many ? "" : !M.total ? `รวม ${money(sum)}`
+    : Math.abs(gap) <= 0.004 ? `รวม ${money(sum)} <span class="okc">✓ ครบ</span>`
+    : gap > 0 ? `ใส่แล้ว ${money(sum)} · <span class="warnp">ยังขาด ${money(gap)}</span>` : `<span class="warnp">เกิน ${money(-gap)}</span>`;
+}
+function accMOk() {
+  const M = S.accPickM; if (!M) return;
+  const on = pickMOn(), fail = t => { M.err = t; const e = $("#apErr"); if (e) { e.textContent = t; e.hidden = false; } };
+  if (!on.length && !M.none) return fail("เลือกบัญชีที่จ่าย");
+  if (on.length > 1) {
+    if (on.some(x => !(num(x.v) > 0))) return fail("ใส่ยอดที่จ่ายจากทุกบัญชีที่ติ๊ก");
+    const gap = r2(M.total - pickMSum(on));
+    if (M.total && Math.abs(gap) > 0.004) return fail(gap > 0 ? `ยอดรวมยังขาด ${money(gap)} (ต้องได้ ${money(M.total)})` : `ยอดรวมเกิน ${money(-gap)} (ต้องได้ ${money(M.total)})`);
+  }
+  const val = !on.length ? "" : on.length === 1 ? on[0].id : on.map(x => `${x.id}=${r2(num(x.v))}`).join("|");
+  const fn = S.accPick; S.accPick = null; S.accPickM = null; closeModal(); if (fn) fn(val);
+}
 const accReady = () => S.demo || S.backendV >= 26; // หลังบ้านรองรับบัญชีแล้วหรือยัง
 // บัญชีนี้มีรายการอ้างถึงแล้วหรือยัง (มีแล้ว = ลบไม่ได้ ให้ปิดใช้งานแทน ประวัติจะได้ไม่หาย)
 function accUsed(id) {
-  if (S.expenses.some(e => e.acct === id) || S.moves.some(m => m.from === id || m.to === id)) return true;
+  if (S.expenses.some(e => e.acct === id || (isSplit(e.acct) && splitList(e.acct).some(x => x.id === id))) || S.moves.some(m => m.from === id || m.to === id)) return true;
   for (const d of S.dates) { const ls = (S.days[d] && S.days[d].lines) || {}; for (const c in ls) if (ls[c].acct && ls[c].acct[id]) return true; }
   return false;
 }
@@ -3815,7 +4064,7 @@ function accUsed(id) {
 function accSettingsHTML() {
   if (!accReady()) return `<div class="sec">Account</div><p class="note">ต้องอัปเดตหลังบ้านก่อน (วาง Code.gs ใหม่ แล้วกด Deploy เวอร์ชันใหม่) ถึงจะเพิ่มบัญชีได้ · วิธีทำอยู่ใน README หัวข้อ "อัปเดตหลังบ้าน v3.26"</p>`;
   const st = accState(todayISO()), L = accList(), on = L.filter(a => a.on !== false), off = L.filter(a => a.on === false);
-  const row = a => `<button type="button" class="accrow${a.on === false ? " off" : ""}" data-act="accEdit" data-id="${esc(a.id)}"><span class="an"><b>${esc(a.name)}</b><span class="small pencil">${esc(accSub(a) || "เงินสดที่ถืออยู่")} · เริ่มนับ ${thShort(a.od)}</span></span>${isCard(a) ? `<span class="ab">ยอดบัตร ${money(Math.max(0, -(st.bal[a.id] || 0)))}</span>` : `<span class="ab${(st.bal[a.id] || 0) < 0 ? " neg" : ""}">${money(st.bal[a.id] || 0)}</span>`}</button>`;
+  const row = a => `<button type="button" class="accrow${a.on === false ? " off" : ""}" data-act="accEdit" data-id="${esc(a.id)}"><span class="an"><b>${esc(a.name)}</b><span class="small pencil">${accSubHTML(a) || "เงินสดที่ถืออยู่"} · เริ่มนับ ${thShort(a.od)}</span></span>${isCard(a) ? `<span class="ab">ยอดบัตร ${money(Math.max(0, -(st.bal[a.id] || 0)))}</span>` : `<span class="ab${(st.bal[a.id] || 0) < 0 ? " neg" : ""}">${money(st.bal[a.id] || 0)}</span>`}</button>`;
   return `<div class="sec">Account (${on.length})</div>
     ${L.length ? `<div class="acclist">${on.map(row).join("")}</div>` : `<p class="note">ยังไม่มีบัญชี กด "＋ เพิ่มบัญชี" (บัญชีเงินสดจะมีให้เอง)</p>`}
     ${off.length ? `<button class="secbtn" data-act="accOffToggle">ปิดใช้แล้ว (${off.length}) ${S.accOffOpen ? "▴" : "▾"}</button>${S.accOffOpen ? `<div class="acclist">${off.map(row).join("")}</div>` : ""}` : ""}
@@ -3944,21 +4193,26 @@ function cardCycle(a, st, t) {
   return { last: lastISO, due, spent, billed, paid, settled: billed <= 0.004 || paid >= billed - 0.004 };
 }
 const cardDueTxt = c => !c ? "" : c.settled ? "บิลล่าสุดจ่ายแล้ว ✓" : c.due ? `ครบกำหนด ${thShort(c.due)}` : "";
+/* Summary › Account (v3.30, Korn 1 ธ.ค.: ตัวกรองช่วงเวลาไม่ควรเด่นสุด · ใช้ประโยชน์ได้มากกว่านี้)
+   หน้านี้ไว้ตัดสินใจว่าตอนนี้ใช้เงินบัญชีไหน → บนสุด = ยอดรวม + วันนี้เข้า/ออก → รายการบัญชี (ยอด · เลขแบบสลิป · วันนี้เข้า/ออก)
+   → ล่างสุด = ภาพรวมเงินเข้า/ออกตามช่วง (เลือกช่วงเป็น dropdown เล็กๆ ที่หัวข้อ) + กราฟ */
 function acctHTML() {
   if (!accReady() || !accOn()) return `<div class="empty"><b>ยังไม่มีบัญชี</b>${accReady() ? "เพิ่มบัญชีที่ Settings › Account แล้วยอดเงินแต่ละบัญชีจะขึ้นที่นี่" : "ต้องอัปเดตหลังบ้าน (Code.gs) ก่อน แล้วเพิ่มบัญชีที่ Settings › Account"}<div style="margin-top:12px"><button class="btn solid" data-act="tab" data-tab="settings">ไปที่ Settings</button></div></div>`;
-  const t = todayISO(), st = accState(t), P = accP(), [f, to] = accRange(P, t), R = accPeriod(st, f, to);
+  const t = todayISO(), st = accState(t), P = accP(), [f, to] = accRange(P, t), R = accPeriod(st, f, to), D = accPeriod(st, t, t);
   const banks = accActive().filter(a => !isCard(a)), bal = id => st.bal[id] || 0;
   const total = r2(banks.reduce((s, a) => s + bal(a.id), 0));
   const sortBal = accSortMode() === "bal", list = sortBal ? banks.slice().sort((a, b) => bal(b.id) - bal(a.id)) : banks;
   const chk = a => { const c = accLastCheck(a.id), age = c ? daysBetween(c, t) : null; return age !== null && age > 7 ? `<span class="small warnp">ตรวจยอด ${age} วันก่อน</span>` : ""; };
   const never = banks.filter(a => !accLastCheck(a.id)).length;
-  // มือถือ: 2 บรรทัด (ชื่อ + ยอด / In · Out) · iPad ขึ้นไป: ตาราง Account | In | Out | Balance (Korn: จอกว้างเหลือที่ว่างเยอะ)
-  const row = a => { const r = R.by[a.id] || {}; return `<button type="button" class="acr" data-act="accHist" data-id="${esc(a.id)}">
-      <span class="acn"><b>${esc(a.name)}</b>${chk(a)}</span>
-      <span class="aci">${r.i ? `<em>In </em>${money(r2(r.i))}` : `<em>In </em><span class="pencil">–</span>`}</span>
-      <span class="aco">${r.o ? `<em>Out </em>${money(r2(r.o))}` : `<em>Out </em><span class="pencil">–</span>`}</span>
+  const sgn = (v, cls) => v ? `<span class="${cls}">${cls === "c-in" ? "+" : "−"}${money(r2(v))}</span>` : "";
+  // มือถือ: ซ้าย ชื่อ / เลขบัญชี · ขวา ยอด / วันนี้เข้า-ออก · iPad: ตาราง Account | วันนี้เข้า | วันนี้ออก | Balance
+  const row = a => { const r = D.by[a.id] || {}, td = [sgn(r.i, "c-in"), sgn(r.o, "c-out")].filter(Boolean).join(" "); return `<button type="button" class="acr" data-act="accHist" data-id="${esc(a.id)}">
+      <span class="acn"><b>${esc(a.name)}</b>${a.id !== "cash" && accMaskHTML(a) ? `<span class="acm">${accMaskHTML(a)}</span>` : ""}${chk(a)}</span>
+      <span class="act">${td ? `<em>วันนี้ </em>${td}` : ""}</span>
+      <span class="aci">${r.i ? sgn(r.i, "c-in") : `<span class="pencil">–</span>`}</span>
+      <span class="aco">${r.o ? sgn(r.o, "c-out") : `<span class="pencil">–</span>`}</span>
       <span class="acv${bal(a.id) < 0 ? " neg" : ""}">${money(bal(a.id))}</span></button>`; };
-  const unk = st.unk.length ? `<button type="button" class="acr unk" data-act="accHist" data-id=""><span class="acn"><b>ไม่ระบุบัญชี</b><span class="small warnp">${st.unk.length} รายการยังไม่ได้เลือกบัญชี · แตะเพื่อแก้</span></span><span class="aci"></span><span class="aco"></span><span class="acv">${money(r2(st.unk.reduce((s, x) => s + x.amt, 0)))}</span></button>` : "";
+  const unk = st.unk.length ? `<button type="button" class="acr unk" data-act="accHist" data-id=""><span class="acn"><b>ไม่ระบุบัญชี</b><span class="small warnp">${st.unk.length} รายการยังไม่ได้เลือกบัญชี · แตะเพื่อแก้</span></span><span class="act"></span><span class="aci"></span><span class="aco"></span><span class="acv">${money(r2(st.unk.reduce((s, x) => s + x.amt, 0)))}</span></button>` : "";
   // Cash flow
   const { B, monthly } = accBuckets(st, f, to, P.k), maxD = Math.max(1, ...B.map(x => Math.max(x.i, x.o)));
   const sel = Math.min(B.length - 1, Math.max(0, S.accSel == null ? B.length - 1 : S.accSel)), sb = B[sel], step = B.length <= 16 ? 1 : 5;
@@ -3966,21 +4220,23 @@ function acctHTML() {
       <span class="cfu"><i style="height:${x.i ? Math.max(2, x.i / maxD * 100) : 0}%"></i></span><span class="cfl"><i style="height:${x.o ? Math.max(2, x.o / maxD * 100) : 0}%"></i></span><span class="cfx">${monthly || i % step === 0 || i === B.length - 1 ? x.lab : ""}</span></button>`).join("");
   const net = r2(R.T.i - R.T.o), snet = r2(sb.i - sb.o);
   const st0 = accStart(), f2 = f < st0 ? st0 : f, rngTxt = f2 > to ? `ก่อนเริ่มนับ (${thShort(st0)})` : `${dRange(f2, to)}${f < st0 ? ` · เริ่มนับ ${thShort(st0)}` : ""}`;
-  // ช่วงเวลา (research: แบบ Stripe / Google Analytics = ปุ่มเดียวเลือกช่วงสำเร็จรูป + กำหนดเอง และบอกช่วงที่ใช้อยู่ชัดๆ)
   const custom = P.k === "c" ? `<div class="acust"><label><span class="lbl">ตั้งแต่เดือน</span><input type="month" class="fld" data-accm="from" value="${esc(P.from || t.slice(0, 7))}"></label><label><span class="lbl">ถึงเดือน</span><input type="month" class="fld" data-accm="to" value="${esc(P.to || P.from || t.slice(0, 7))}"></label></div>` : "";
-  return `<div class="headline"><div><span class="lbl">Total balance</span><div class="big${total < 0 ? " neg" : ""}">${money(total)}</div></div><div class="small pencil">${banks.length} accounts · ณ ${thShort(t)}</div></div>
-    <div class="aper"><label class="aperl"><span class="lbl">Period</span><select class="fld" data-accp aria-label="ช่วงเวลา">${ACC_P.map(([k, l]) => `<option value="${k}" ${P.k === k ? "selected" : ""}>${l}</option>`).join("")}</select></label><span class="aperr">${rngTxt}</span>${custom}</div>
+  const ti = r2(D.T.i), tout = r2(D.T.o);
+  return `<div class="headline ahead"><div><span class="lbl">Total balance</span><div class="big${total < 0 ? " neg" : ""}">${money(total)}</div>
+      <div class="atoday">วันนี้ ${ti || tout ? `${ti ? `<span class="c-in">เข้า +${money(ti)}</span>` : ""}${ti && tout ? " · " : ""}${tout ? `<span>ออก −${money(tout)}</span>` : ""}` : `<span class="pencil">ยังไม่มีเงินเข้า-ออก</span>`}</div>${payMode() && owedTotal() ? `<button type="button" class="link small aowed" data-act="gotoExp" data-date="${t}">ค้างจ่าย ${money(owedTotal())} ›</button>` : ""}</div>
+      <div class="ahr"><span class="small pencil">${banks.length} บัญชี · ณ ${thShort(t)}</span><button type="button" class="btn sm" data-act="accXfer" data-id="">⇄ Transfer</button></div></div>
+    ${never ? `<p class="anever small">ยังไม่ได้ตรวจยอดกับแอปธนาคาร ${never} บัญชี · แตะบัญชี › ปรับยอด</p>` : ""}
+    <div class="asec"><span>Accounts</span><span class="asort"><button type="button" class="link small" data-act="accSort">${sortBal ? "Sort: Highest balance" : "Sort: My order"} ▾</button>${sortBal ? "" : `<button type="button" class="link small" data-act="reorderOpen" data-pk="acct">Reorder</button>`}</span></div>
+    <div class="aclist"><div class="ach" aria-hidden="true"><span>Account</span><span>วันนี้ เข้า</span><span>วันนี้ ออก</span><span>Balance</span></div>${list.map(row).join("")}${unk}</div>
+    <div class="asec aseq"><span>Money in / out</span><select class="fld aperq" data-accp aria-label="ช่วงเวลา">${ACC_P.map(([k, l]) => `<option value="${k}" ${P.k === k ? "selected" : ""}>${l}</option>`).join("")}</select></div>
+    <div class="aperr">${rngTxt}</div>${custom}
     <div class="astat"><div><span class="lbl"><i class="kin"></i>Money in</span><b>${money(r2(R.T.i))}</b><span class="small pencil">${nTx(R.T.ni)}</span></div>
       <div><span class="lbl"><i class="kout"></i>Money out</span><b>${money(r2(R.T.o))}</b><span class="small pencil">${nTx(R.T.no)}</span></div>
       <div><span class="lbl">Net</span><b class="${net < 0 ? "neg" : ""}">${net < 0 ? "−" : "+"}${money(Math.abs(net))}</b></div></div>
-    <div class="asec"><span>Accounts</span><span class="asort"><button type="button" class="link small" data-act="accSort">${sortBal ? "Sort: Highest balance" : "Sort: My order"} ▾</button>${sortBal ? "" : `<button type="button" class="link small" data-act="reorderOpen" data-pk="acct">Reorder</button>`}</span></div>
-    ${never ? `<p class="anever small">ยังไม่ได้ตรวจยอดกับแอปธนาคาร ${never} บัญชี · แตะบัญชี › ปรับยอด</p>` : ""}
-    <div class="aclist"><div class="ach" aria-hidden="true"><span>Account</span><span>In</span><span>Out</span><span>Balance</span></div>${list.map(row).join("")}${unk}</div>
-    <div class="aact"><button type="button" class="btn" data-act="accXfer" data-id="">⇄ Transfer</button></div>
-    <div class="asec"><span>Cash flow · ${monthly ? "by month" : "by day"}</span>${maxD > 1 ? `<span class="small pencil">Max ${fmtK(maxD)}</span>` : ""}</div>
+    <div class="cfcap small pencil">Cash flow · ${monthly ? "by month" : "by day"}${maxD > 1 ? ` · Max ${fmtK(maxD)}` : ""}</div>
     <div class="cflow"><span class="cfk up">In</span><span class="cfk dn">Out</span><div class="cfg" style="grid-template-columns:repeat(${B.length},minmax(0,1fr))">${cols}</div></div>
     <div class="cfsel"><b>${monthly ? thMonth(sb.f) : `${DOW_S[parseISO(sb.f).getDay()]} ${thShort(sb.f)}`}</b>${sb.i || sb.o ? `${sb.i ? `<span><i class="kin"></i>In ${money(r2(sb.i))}</span>` : ""}${sb.o ? `<span><i class="kout"></i>Out ${money(r2(sb.o))}</span>` : ""}<span class="pencil">Net ${snet < 0 ? "−" : "+"}${money(Math.abs(snet))}</span>` : `<span class="pencil">No activity</span>`}</div>
-    <p class="note">Money in / out ไม่นับโอนระหว่างบัญชีตัวเองและการปรับยอด · แตะบัญชีเพื่อดูรายการ</p>`;
+    <p class="note">เงินเข้า/ออก ไม่นับโอนระหว่างบัญชีตัวเองและการปรับยอด · แตะบัญชีเพื่อดูรายการ</p>`;
 }
 
 /* ---------- รายละเอียดบัญชี (drawer) แบบแอปธนาคาร: ยอดคงเหลือ → สรุปเดือน → กราฟยอดคงเหลือ → รายการแยกวัน (ทีละ 30) ---------- */
@@ -4492,7 +4748,7 @@ async function leaveExpOk() {
   const a = await askLeave(["รายจ่าย", tot ? `รวม ${money(tot)}` : "", thShort(S.date)].filter(Boolean).join(" · "));
   if (a === "back") return false;
   if (a === "save") { await dxSave(); return !expDirty(); }
-  S.dx = null; S.expDraft = null; return true;
+  S.dx = null; S.expDraft = null; S.payDraft = null; return true;
 }
 async function leaveEntryOk() { return S.tab !== "entry" || ((await leaveSaleOk()) && (await leaveExpOk()) && (await leavePvOk())); }
 document.addEventListener("click", async e => {
@@ -4568,7 +4824,7 @@ document.addEventListener("click", async e => {
     case "othClear": S.draft.showOth = false; S.draft.oth = ""; S.dirty = true; renderPanel(); break;
     case "noteShow": S.draft.showNote = true; renderPanel(); { const f = $("#pNote"); if (f) f.focus(); } break;
     case "emethod": if (S.expDraft) { const E = S.expDraft;
-      if (accOn()) { pickAcc(`${E.cat || "อื่นๆ"} จ่ายจากบัญชีไหน`, E.acct, id => { E.acct = id; E.method = methodOfAcc(id); E.touched = true; renderExpenses(); }); break; }
+      if (accOn()) { pickAccMulti(`${E.cat || "อื่นๆ"} จ่ายจากบัญชีไหน`, E.acct, num(E.amount), id => { E.acct = id; E.method = isSplit(id) ? "โอน" : methodOfAcc(id); E.touched = true; renderExpenses(); }); break; }
       E.method = E.method === "โอน" ? "เงินสด" : "โอน"; E.touched = true; b.textContent = E.method; b.classList.toggle("cash", E.method === "เงินสด"); footUpdate(); } break;
     case "eName": if (S.expDraft) { S.expDraft.cat = b.dataset.n; S.expDraft.touched = true; renderExpenses(); const f = $("#eAmt"); if (f) f.focus(); } break;
     case "expSave": case "dxSave": dxSave(); break;
@@ -4577,22 +4833,22 @@ document.addEventListener("click", async e => {
       const [i, j] = String(b.dataset.k || b.dataset.i).split(".").map(Number), x = S.dx.rows[dayItems()[i].name]; if (!x) break;
       if (act === "xRadd") x.rounds = [...(x.rounds.length ? x.rounds : [""]), ""]; else x.rounds.splice(j, 1);
       S.dx.dirty = true; renderExpenses(); if (act === "xRadd") { const f = $$(`[data-xr="${i}"][data-f="r"]`); if (f.length) f[f.length - 1].focus(); } } break;
-    case "dxCancel": if (!(await askConfirm("ล้างตัวเลขที่กรอกไว้ กลับเป็นที่บันทึกไว้?", "ล้าง"))) return; S.dx = null; S.expDraft = null; renderExpenses(); toast("ยกเลิกแล้ว"); break;
+    case "dxCancel": if (!(await askConfirm("ล้างตัวเลขที่กรอกไว้ กลับเป็นที่บันทึกไว้?", "ล้าง"))) return; S.dx = null; S.expDraft = null; S.payDraft = null; renderExpenses(); toast("ยกเลิกแล้ว"); break;
     case "xPadd": if (S.dx) { const it = dayItems()[+b.dataset.i], rows = it && S.dx.pigs[it.name]; if (rows) { rows.push({ id: null, farm: "", kg: "", n: "", p: "", m: rows[0] ? rows[0].m : "โอน", a: rows[0] ? rows[0].a : expDefaultAcc(it.name) }); S.dx.dirty = true; renderExpenses(); const f = $$(`[data-xp^="${b.dataset.i}."][data-f="farm"]`); if (f.length) f[f.length - 1].focus(); } } break;
     case "xPdel": case "xPrice": case "xPm": if (S.dx) {
       const [i, j] = b.dataset.k.split(".").map(Number), it = dayItems()[i], rows = it && S.dx.pigs[it.name], p = rows && rows[j]; if (!p) break;
       if (act === "xPdel") { rows.splice(j, 1); if (p.id) S.dx.removed.push(p.id); dxAutoLab(S.dx); }
       else if (act === "xPrice") p.p = pigLastPrice(it.name, p.farm);
       // มีบัญชีแล้ว: แตะ = เลือกบัญชีที่จ่าย (เห็นยอดคงเหลือแต่ละบัญชี) · ยังไม่มีบัญชี = สลับ โอน/เงินสด แบบเดิม
-      else if (accOn()) { pickAcc(`${it.name}${p.farm ? " · " + p.farm : ""} จ่ายจากบัญชีไหน`, p.a, id => { p.a = id; p.aSet = true; p.m = methodOfAcc(id); S.dx.dirty = true; renderExpenses(); }); break; }
+      else if (accOn()) { pickAccMulti(`${it.name}${p.farm ? " · " + p.farm : ""} จ่ายจากบัญชีไหน`, p.a, pigAmt(p), id => { p.a = id; p.aSet = true; p.m = isSplit(id) ? "โอน" : methodOfAcc(id); S.dx.dirty = true; renderExpenses(); }); break; }
       else p.m = p.m === "โอน" ? "เงินสด" : "โอน";
       S.dx.dirty = true; renderExpenses(); } break;
     case "xM": case "xMm": if (S.dx) { const it = (act === "xM" ? dayItems() : monthItems())[+b.dataset.k], o = it && (act === "xM" ? S.dx.rows : S.dx.mon)[it.name]; if (o) {
-      if (accOn()) { pickAcc(`${it.name} จ่ายจากบัญชีไหน`, o.a, id => { o.a = id; o.m = methodOfAcc(id); S.dx.dirty = true; renderExpenses(); }); break; }
+      if (accOn()) { pickAccMulti(`${it.name} จ่ายจากบัญชีไหน`, o.a, act === "xM" ? rowAmt(it, o) : num(o.amt), id => { o.a = id; o.m = isSplit(id) ? "โอน" : methodOfAcc(id); S.dx.dirty = true; renderExpenses(); }); break; }
       o.m = o.m === "โอน" ? "เงินสด" : "โอน"; S.dx.dirty = true; b.textContent = o.m; b.classList.toggle("cash", o.m === "เงินสด"); footUpdate(); } } break;
     case "itemsEdit":
       if (!(await leaveExpOk())) return;
-      S.dx = null; S.expDraft = null; S.itemsEdit = expItems().map(x => ({ ...x, orig: x.name })); S.itemsDirty = false; renderExpenses(); window.scrollTo(0, 0); break;
+      S.dx = null; S.expDraft = null; S.payDraft = null; S.itemsEdit = expItems().map(x => ({ ...x, orig: x.name })); S.itemsDirty = false; renderExpenses(); window.scrollTo(0, 0); break;
     case "itemAdd": S.itemsEdit.push({ name: "", kind: "ยอด", alias: [] }); S.itemsDirty = true; renderExpenses(); { const f = $$("[data-ie]"); if (f.length) f[f.length - 1].focus(); } break;
     case "itemDel": S.itemsEdit.splice(+b.dataset.i, 1); S.itemsDirty = true; renderExpenses(); break;
     case "itemUp": { const i = +b.dataset.i, L = S.itemsEdit; if (i > 0) [L[i - 1], L[i]] = [L[i], L[i - 1]]; S.itemsDirty = true; renderExpenses(); break; }
@@ -4727,7 +4983,11 @@ document.addEventListener("click", async e => {
     case "mvSave": saveMoveForm(false); break;
     case "mvDel": saveMoveForm(true); break;
     case "accPicked": { const fn = S.accPick; S.accPick = null; S.accPickBack = null; closeModal(); if (fn) fn(b.dataset.id); break; }
-    case "accPickCancel": { const back = S.accPickBack; S.accPick = null; S.accPickBack = null; closeModal(); if (back) back(); break; }
+    case "accPickCancel": { const back = S.accPickBack; S.accPick = null; S.accPickBack = null; S.accPickM = null; closeModal(); if (back) back(); break; }
+    case "accTog": { const M = S.accPickM; if (!M) break; const i = M.sel.findIndex(x => x.id === b.dataset.id); if (i >= 0) M.sel.splice(i, 1); else M.sel.push({ id: b.dataset.id, v: "" }); M.err = ""; renderPickM(); break; }
+    case "accMOk": accMOk(); break;
+    case "owePick": { const g = oweGroups(S.date).find(x => x.key === b.dataset.k); if (!g) break; const D = S.payDraft || (S.payDraft = {}); pickAccMulti(`จ่าย ${g.key} จากบัญชีไหน`, D[g.key] || "", g.total, v => { if (v) D[g.key] = v; else delete D[g.key]; renderExpenses(); }, true); break; }
+    case "apFill": { const M = S.accPickM; if (!M) break; const on = pickMOn(), x = M.sel.find(s => s.id === b.dataset.id); if (x) { x.v = String(r2(M.total - pickMSum(on))); renderPickM(); } break; }
     case "mfPick": mfPick(b.dataset.w); break;
     case "accCopyNo": { const no = b.dataset.no; try { await navigator.clipboard.writeText(no); toast(`คัดลอก ${no} แล้ว ส่งให้ลูกค้าได้`); } catch (err) { toast(no); } break; }
     case "mfSwap": if (S.mf) { const F = S.mf; [F.from, F.to] = [F.to, F.from]; renderMoveForm(); } break;
@@ -4746,7 +5006,7 @@ document.addEventListener("click", async e => {
     case "accDay": S.accDay = +b.dataset.i; render(); break;
     case "gotoExp": {
       if (!(await leaveEntryOk())) return;
-      closeDetail(); S.tab = "entry"; S.entryKind = "expense"; S.date = b.dataset.date || todayISO(); S.openId = null; S.dirty = false; S.dx = null; S.expDraft = null; render(); window.scrollTo(0, 0); break;
+      closeDetail(); S.tab = "entry"; S.entryKind = "expense"; S.date = b.dataset.date || todayISO(); S.openId = null; S.dirty = false; S.dx = null; S.expDraft = null; S.payDraft = null; render(); window.scrollTo(0, 0); break;
     }
     case "pvGo": {
       const m = S.moves.find(x => x.id === b.dataset.mid); if (!m) break;
@@ -4779,8 +5039,6 @@ document.addEventListener("click", async e => {
     case "pcSave": pvCatsSave(); break;
     case "pcCancel": S.pvCats = null; S.pvCatsDirty = false; renderPersonal(); break;
     // หน้าต่างรับเงิน: เข้าบัญชีไหน
-    case "payAcc": { const P = S.pay; if (!P) break; if (P.edit) P.split[0].a = b.dataset.a; else P.acc = b.dataset.a; renderPay(); break; }
-    case "payAccAll": if (S.pay) { S.pay.accAll = true; renderPay(); } break;
     case "payAccSplit": { const P = S.pay; if (!P || !P.edit) break; const cur = P.split[0].a, nx = accRecv().find(a => a.id !== cur); P.split = [{ a: cur, v: payTot(P).r }, { a: nx ? nx.id : "cash", v: 0 }]; renderPay(); break; }
     case "payAccDel": { const P = S.pay; if (!P || !P.edit) break; P.split.splice(+b.dataset.i, 1); if (!P.split.length) P.split = [{ a: custDefaultAcc(P.id), v: 0 }]; renderPay(); break; }
     case "reorderOpen": openReorder(b.dataset.pk); break;
@@ -4838,6 +5096,7 @@ document.addEventListener("keydown", e => {
 });
 document.addEventListener("input", e => {
   const t = e.target;
+  if (t.dataset.apv != null && S.accPickM) { const x = S.accPickM.sel.find(s => s.id === t.dataset.apv); if (x) x.v = t.value; const er = $("#apErr"); if (er) er.hidden = true; updPickM(); return; }
   // บัญชีเงิน (v3.26): ฟอร์มบัญชี · ปรับยอด/โอน · Personal · หัวข้อ Personal · แยกบัญชีในหน้าต่างรับเงิน
   if (t.dataset.ae && S.accEdit) { S.accEdit[t.dataset.ae] = t.type === "checkbox" ? t.checked : t.value; return; }
   if (t.dataset.mf && S.mf) { S.mf[t.dataset.mf] = t.value; mfDiff(); mfPreview(); return; }
@@ -4874,6 +5133,7 @@ document.addEventListener("change", e => {
     saveConfigToast("บันทึกบัญชีหลักแล้ว"); return;
   }
   if (t.dataset.pck != null && S.pvCats) { S.pvCats[+t.dataset.pck].t = t.value; S.pvCatsDirty = true; return; }
+  if (t.dataset.pacc && S.pay) { if (S.pay.edit) S.pay.split[0].a = t.value; else S.pay.acc = t.value; renderPay(); return; }
   if (t.dataset.pas != null && S.pay && S.pay.split) { S.pay.split[+t.dataset.pas].a = t.value; updatePay(); return; }
   if (t.dataset.pav != null && S.pay) { t.value = inV(num(t.value)); return; }
   if (t.id === "cutFrom" || t.id === "cutTo") { updateCutSum(t.dataset.id); return; }
