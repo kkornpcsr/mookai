@@ -46,6 +46,7 @@ a{color:var(--ink)}
 .cover h1,.cover h2{margin:0;font-size:22px;font-weight:700;line-height:1.25;text-wrap:balance}
 .cover .sub{font-size:13.5px;opacity:.88}
 .cover .sync{margin-left:auto;font:inherit;font-size:12px;opacity:.85;white-space:nowrap;background:none;border:0;color:inherit;padding:2px 0;cursor:pointer}
+.cover .sync[data-s="new"]{opacity:1;background:#FFF4D6;color:#6B4A00;border-radius:999px;padding:3px 10px;font-weight:600}
 .cover .sync[data-s="off"]{opacity:1;background:#FCE8E6;color:#9B1C1C;border-radius:999px;padding:3px 10px;font-weight:600}
 .cover .x{margin-left:auto;border:1.5px solid rgb(255 255 255 / .5);background:none;color:#fff;border-radius:5px;width:38px;height:38px;font-size:18px;line-height:1}
 .demo{background:#FFF4C2;color:#6B4B00;padding:7px 18px;font-size:13.5px;font-weight:500}
@@ -1103,7 +1104,7 @@ function lsSet(k, v) { try { if (v == null) localStorage.removeItem(k); else loc
 let cacheT = null;
 function saveCache() {
   if (S.demo) return; S.syncedAt = Date.now(); clearTimeout(cacheT);
-  cacheT = setTimeout(() => lsSet(LS_CACHE, { at: S.syncedAt, d: { customers: S.customers, farms: S.farms, settings: S.set, days: S.days, expenses: S.expenses, cuts: S.cuts, rev: S.rev, sheetUrl: S.sheetUrl, pinRequired: S.pinRequired, ...(S.backendV ? { moves: S.moves } : {}) } }), 400);
+  cacheT = setTimeout(() => lsSet(LS_CACHE, { at: S.syncedAt, full: S.fullAt || 0, d: { customers: S.customers, farms: S.farms, settings: S.set, days: S.days, expenses: S.expenses, cuts: S.cuts, rev: S.rev, sheetUrl: S.sheetUrl, pinRequired: S.pinRequired, ...(S.backendV ? { moves: S.moves } : {}) } }), 400);
 }
 function saveOutbox() {
   // กล่องรอส่งสำคัญกว่าสำเนา ถ้าเครื่องเต็ม ทิ้งสำเนาก่อนแล้วเก็บกล่องรอส่งใหม่
@@ -1244,14 +1245,15 @@ async function loadAll(silent) {
       if (older) { staleLoads = 0; return; } // ลองครบแล้วยังเก่ากว่า ไม่เอามาทับ
     }
     staleLoads = 0;
-    applyLoad(d); saveCache();
-    S.loaded = true; S.needPin = false; S.offline = false; S.loadError = null; S.cachedAt = null;
+    S.fullAt = Date.now(); applyLoad(d); saveCache();
+    S.loaded = true; S.needPin = false; S.offline = false; S.loadError = null; S.cachedAt = null; S.stale = false;
     if (S.pin && !S.demo) setPin(S.pin);
     setSync(); onData();
     if (S.outbox.length) flushOutbox();
   } catch (e) {
     if (isPinErr(e)) { S.pinMsg = S.pin ? "รหัสไม่ถูกต้อง ลองอีกครั้ง" : ""; S.needPin = true; setPin(""); render(); return; }
     S.offline = true;
+    if (S.stale) { S.stale = false; S.cachedAt = S.syncedAt || Date.now(); } // เปิดจากสำเนาแล้วโหลดของใหม่ไม่ได้ = โหมดออฟไลน์ ลองใหม่เองทุก 30 วิ
     // เปิดแอปตอนไม่มีเน็ต: แสดงข้อมูลล่าสุดที่เคยโหลดไว้ในเครื่องแทน
     // ใช้สำเนาได้เฉพาะเครื่องที่จำรหัสไว้ (หรือระบบไม่ได้ตั้งรหัส) กดออกจากระบบแล้วจะเปิดดูไม่ได้
     const c = !S.loaded && !S.demo ? lsGet(LS_CACHE, null) : null;
@@ -1263,6 +1265,33 @@ async function loadAll(silent) {
       render();
     }
   }
+}
+/* เปิดแอปให้ไว (Korn 2 ธ.ค.: เปิดแอปรอนาน 3–10 วิ เพราะดึงข้อมูลทั้งหมดจาก Apps Script ทุกครั้ง)
+   เปิดแอป = โชว์สำเนาในเครื่องทันที แล้วถามชีตสั้นๆ ว่าข้อมูลเปลี่ยนไหม (apiRev ~2 วิ)
+   ไม่เปลี่ยน (ปกติบันทึกจากเครื่องเดียว เครื่องนั้นมีของล่าสุดอยู่แล้ว) = จบ ไม่ต้องโหลดทั้งก้อน · เปลี่ยน = โหลดใหม่เบื้องหลัง
+   Google Sheet ยังเป็นตัวจริงเหมือนเดิม สำเนาในเครื่องมีไว้ให้เปิดไวเท่านั้น */
+function startFromCache() {
+  if (S.demo || S.loaded) return false;
+  const c = lsGet(LS_CACHE, null);
+  if (!c || !c.d || !(S.pin || !c.d.pinRequired)) return false; // ออกจากระบบแล้ว/ยังไม่ใส่รหัส = ห้ามโชว์สำเนา
+  try { applyLoad(c.d); } catch (e) { return false; }
+  S.syncedAt = c.at; S.fullAt = c.full || 0; S.loaded = true; S.stale = true; S.loadError = null;
+  return true;
+}
+async function freshen() {
+  if (S.demo || S.saving || S.needPin) return;
+  if (S.outbox.length) { await flushOutbox(); return loadAll(true); }
+  // กันพลาด: ยังไม่ได้ดึงข้อมูลทั้งหมดเลยวันนี้ = ดึงทั้งหมด (ช้าแค่ครั้งแรกของวัน) ไม่เชื่อเลขนับรอบอย่างเดียว
+  if (!S.fullAt || new Date(S.fullAt).toDateString() !== new Date().toDateString()) return loadAll(true);
+  try {
+    const r = await api("apiRev");
+    if (S.rev != null && String(r) === String(S.rev) && !S.outbox.length && !S.saving) { S.stale = false; S.offline = false; S.cachedAt = null; setSync(); return; }
+  } catch (e) {
+    if (isPinErr(e)) { S.pinMsg = ""; S.needPin = true; setPin(""); render(); return; }
+    if (S.stale) { S.stale = false; S.cachedAt = S.syncedAt || Date.now(); } // เน็ตไม่มา: ใช้สำเนาต่อ ป้ายบอก "ออฟไลน์ · ข้อมูล …" แล้วลองใหม่เองทุก 30 วิ
+    S.offline = true; setSync(); return;
+  }
+  return loadAll(true);
 }
 async function write(fn, ...args) {
   writeSeq++; S.saving++; setSync();
@@ -1297,9 +1326,11 @@ function setSync() {
   else if (S.saving) t = "กำลังบันทึก…";
   else if (S.cachedAt) { s = "off"; t = `ออฟไลน์ · ข้อมูล ${new Date(S.cachedAt).toLocaleTimeString("th-TH", { hour: "2-digit", minute: "2-digit" })} ↻`; }
   else if (S.offline) { s = "off"; t = "เชื่อมต่อไม่ได้ ↻"; }
+  else if (S.loaded && S.stale) t = "กำลังอัปเดต…"; // เปิดจากสำเนาในเครื่อง กำลังเทียบกับชีต (ดู startFromCache)
   else if (S.loaded) { s = "ok"; t = "บันทึกแล้ว ✓"; }
   // ป้ายเล็กมุมขวาบน กดได้: มีรายการรอส่ง = กดเพื่อส่ง
   if (S.outbox.length && !S.saving) { s = "off"; t = `รอส่ง ${S.outbox.length} รายการ${S.cachedAt ? " · ออฟไลน์" : ""} ↻`; }
+  else if (verNew && !S.saving) { s = "new"; t = "มีเวอร์ชันใหม่ ↻"; } // แตะ = โหลดแอปใหม่ (ดู checkVersion)
   $$(".sync").forEach(el => { el.dataset.s = s; el.textContent = t; });
 }
 async function retryNow(manual) {
@@ -1312,15 +1343,66 @@ setInterval(async () => {
   checkNewDay();
   if (S.demo || document.hidden || S.saving || !S.loaded || S.needPin) return;
   if (S.outbox.length || S.cachedAt) return retryNow(false);
+  if (S.stale) return freshen();
   try { const r = await api("apiRev"); S.offline = false; setSync(); if (r !== S.rev) loadAll(true); }
   catch (e) { if (isPinErr(e)) { S.needPin = true; render(); } else { S.offline = true; setSync(); } }
 }, 30000);
 document.addEventListener("visibilitychange", () => {
   if (document.hidden) return;
   checkNewDay();
-  if (!S.demo && S.loaded && !S.saving && !S.needPin) { if (S.outbox.length) flushOutbox().then(() => loadAll(true)); else loadAll(true); }
+  // กลับมาเปิดแอป: ถามชีตก่อนว่าเปลี่ยนไหม (เร็ว) ไม่ต้องดึงทั้งก้อนทุกครั้ง · ออฟไลน์อยู่ = ลองโหลดใหม่เลย
+  if (!S.demo && S.loaded && !S.saving && !S.needPin) { if (S.cachedAt) retryNow(false); else freshen(); }
 });
 window.addEventListener("online", () => { if (S.loaded && !S.demo) retryNow(false); });
+
+/* ---------- แอปอัปเดตตัวเอง (Korn 2 ธ.ค.: iPad เปิดแอปค้างไว้หลายวัน iOS ไม่โหลดหน้าใหม่ เลยไม่ได้เวอร์ชันใหม่) ----------
+   ตอนเปิดแอปจำป้ายของไฟล์ index.html บนเว็บ (ETag) · กลับมาเปิดแอป / ทุก 10 นาที ถามเว็บว่าเปลี่ยนไหม (HEAD ไม่โหลดทั้งไฟล์)
+   เปลี่ยนแล้ว + ไม่มีอะไรค้างบันทึก = โหลดใหม่เอง (ตอนเพิ่งกลับมาเปิด หรือตอนแอปอยู่เบื้องหลัง)
+   มีของที่ยังไม่ได้บันทึก หรือกำลังดูหน้าอยู่ = ป้ายมุมขวาบน "มีเวอร์ชันใหม่ ↻" กดเองเมื่อพร้อม */
+let verTag = null, verNew = false, verAt = 0;
+function unsavedAny() {
+  try {
+    return !!(S.saving || S.outbox.length || isTyping() || !$("#modal").hidden || S.pay || S.dirty || S.itemsEdit || S.pvCats
+      || (typeof expDirty === "function" && expDirty()) || pvChanged(S.pv));
+  } catch (e) { return true; } // ไม่แน่ใจ = ถือว่ามีของค้าง ไม่โหลดเอง
+}
+async function checkVersion(resumed) {
+  if (S.mode !== "api" || !navigator.onLine) return;
+  if (Date.now() - verAt < 20000) return; verAt = Date.now();
+  let t = null;
+  try { const r = await fetch("index.html", { method: "HEAD", cache: "no-store" }); if (r.ok) t = r.headers.get("etag") || r.headers.get("last-modified"); } catch (e) { return; }
+  if (!t) return;
+  if (!verTag) { verTag = t; return; }
+  if (t !== verTag) verNew = true;
+  if (!verNew) return;
+  if ((resumed || document.hidden) && !unsavedAny()) { location.reload(); return; }
+  setSync();
+}
+document.addEventListener("visibilitychange", () => { if (!document.hidden) { verAt = 0; checkVersion(true); } });
+setInterval(() => checkVersion(false), 600000);
+
+/* ---------- จดปัญหาของแอปไว้ตามแก้ (Korn 2 ธ.ค.: อยากให้แอปเสถียรขึ้น พ่อบอกหน้าชอบค้าง) ----------
+   โค้ดพังตรงไหน: เก็บในเครื่อง 20 รายการล่าสุด + ส่งขึ้นแท็บ "ปัญหาแอป" ในชีต (ไม่เกิน 5 ครั้งต่อการเปิดแอป)
+   ไม่ขึ้นอะไรบนจอพ่อ (Korn: ไม่เอาของรก) · เน็ตหลุด/รหัสผิด ไม่นับเป็นปัญหา */
+const LS_ERR = "papa-accounting-errors";
+let errSent = 0;
+function logErr(msg, where) {
+  msg = String(msg || "").slice(0, 400); if (!msg || msg === "Script error.") return;
+  const ctx = `${where} · ${S.tab || ""}/${S.entryKind || ""}`;
+  const list = lsGet(LS_ERR, []) || []; list.push({ at: new Date().toISOString(), msg, ctx }); lsSet(LS_ERR, list.slice(-20));
+  if (S.mode === "api" && errSent < 5) { errSent++; api("apiLogError", { msg, where: ctx, v: verTag || "" }).catch(() => { /* หลังบ้านเก่ายังไม่มีคำสั่งนี้ */ }); }
+}
+window.addEventListener("error", e => logErr(e.message ? `${e.message} @${e.lineno || "?"}:${e.colno || "?"}` : "", "error"));
+window.addEventListener("unhandledrejection", e => { const r = e.reason; if (isNetErr(r) || isPinErr(r)) return; logErr(errText(r) + (r && r.stack ? " | " + String(r.stack).split("\n").slice(0, 2).join(" ") : ""), "promise"); });
+
+/* iPhone/iPad ที่เปิดจากหน้าโฮม: บางทีคีย์บอร์ดหุบแล้วจอไม่กลับที่เดิม แถบเมนูล่างลอยขึ้นมาบังรายการ (รูปจาก Korn 1 ธ.ค.)
+   หลังคีย์บอร์ดหุบ เลื่อนจอ 1px แล้วเลื่อนกลับ ให้ iOS จัดตำแหน่งใหม่ (ยังไม่ได้ลองบนเครื่องจริง) */
+if (/iP(hone|ad|od)|Macintosh/.test(navigator.userAgent) && "ontouchend" in document) {
+  document.addEventListener("focusout", () => setTimeout(() => {
+    const a = document.activeElement; if (a && a.matches("input,select,textarea")) return; // ย้ายไปช่องอื่น คีย์บอร์ดยังอยู่
+    window.scrollBy(0, 1); window.scrollBy(0, -1);
+  }, 120));
+}
 
 /* ---------- demo mode: generated example data, nothing saved ---------- */
 function demoApi(fn, ...a) {
@@ -4759,7 +4841,11 @@ document.addEventListener("click", async e => {
   switch (act) {
     case "tab": if (!(await leaveEntryOk())) return; closeDetail(); S.tab = b.dataset.tab; S.accSel = null; S.openId = null; S.draft = null; render(); window.scrollTo(0, 0); break;
     case "pin": { const v = $("#pinInput").value.trim(); if (!v) return; S.pin = v; S.needPin = false; S.loaded = false; S.loadError = null; render(); loadAll(false); break; }
-    case "flush": if (S.saving || S.demo && !S.outbox.length) return; await retryNow(true); break;
+    case "flush": if (verNew && !S.saving && !S.outbox.length) { // มีเวอร์ชันใหม่: ถามเรื่องของที่ยังไม่บันทึกก่อน แล้วโหลดใหม่
+        if (!(await leaveEntryOk()) || !(await leavePayOk())) return;
+        location.reload(); return;
+      }
+      if (S.saving || S.demo && !S.outbox.length) return; await retryNow(true); break;
     case "reload": S.loadError = null; if (!S.loaded) render(); await loadAll(false); if (S.loaded) toast("โหลดข้อมูลล่าสุดแล้ว"); break;
     case "logout": if (S.outbox.length && !(await askConfirm(`ยังมี ${S.outbox.length} รายการที่ยังไม่ได้ส่งขึ้นชีต ออกจากระบบตอนนี้รายการจะยังอยู่ในเครื่อง แต่จะส่งได้หลังใส่รหัสใหม่ ออกเลยไหม?`, "ออกเลย"))) return;
       setPin(""); lsSet(LS_CACHE, null); S.cachedAt = null; S.pin = ""; S.pinMsg = ""; S.needPin = true; S.loaded = false; render(); break;
@@ -5194,10 +5280,12 @@ function boot() {
   if (!S.demo) S.outbox = (lsGet(LS_OUT, []) || []).filter(x => x && x.key && (x.line || x.exp || x.mov));
   buildTabs(); setSync();
   if (S.demo) { DEMO = buildDemo(); $("#demoBar").hidden = false; }
-  render(); loadAll(false);
+  if (startFromCache()) { setSync(); render(); freshen(); } // มีสำเนาในเครื่อง: โชว์เลย แล้วเทียบกับชีตตามหลัง
+  else { render(); loadAll(false); }
   if (S.mode === "api" && "serviceWorker" in navigator && location.protocol === "https:") {
     navigator.serviceWorker.register("sw.js").catch(() => { /* app still works without offline shell */ });
   }
+  checkVersion(false); // จำป้ายเวอร์ชันตอนเปิดแอป ไว้เทียบทีหลัง
 }
 boot();
 })();
