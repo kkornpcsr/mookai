@@ -530,7 +530,12 @@ table.fapay{min-width:600px}
 .logrow{padding:7px 0 7px 10px;border-bottom:1px solid var(--rule);border-left:3px solid transparent;font-size:14.5px}
 .logrow.edit{border-left-color:#E0A030;background:#FFFBF1}
 .logrow.del{border-left-color:#C0392B;background:#FDF3F2}
-.logrow .ld{color:var(--text);margin-top:2px;overflow-wrap:anywhere}
+.logrow .ld{color:var(--text);margin-top:2px;overflow-wrap:anywhere;font-size:15.5px}
+.logrow .ld.sub{color:var(--pencil);font-size:13.5px;margin-top:1px}
+.logrow .lt{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 6px}
+.logrow .ldev{margin-left:auto;color:var(--pencil);font-size:12.5px}
+.logrow .ltag{font-size:12px;font-weight:600;padding:0 6px;border-radius:4px;background:#F6E2B8;color:#7A4E00}
+.logrow.del .ltag{background:#F5D3CF;color:#A12A2A}
 .billbox{border:1.5px solid var(--rule);border-radius:6px;padding:10px 12px;margin:0 0 14px;background:#fff}
 .billpick{display:grid;gap:2px}
 .pickrow{display:flex;align-items:center;gap:10px;min-height:42px;border-bottom:1px solid var(--rule);cursor:pointer}
@@ -715,12 +720,14 @@ table.fapay{min-width:600px}
 .setnav .it select.fld{text-align:right}
 .setnav .it.out b{color:#B42318}
 .setnav .sec:first-child{margin-top:6px}
-.setwrap.nopg .setpg,.setwrap.haspg .setnav{display:none}
+.setwrap.haspg .setnav{display:none}
+.custlist .accrow .an{flex:1}.custlist .accrow .go{color:var(--pencil);font-size:20px;line-height:1;flex:none}
 .setpg .back{display:inline-block;margin:2px 0 4px;font-size:16px}
 .setpg .pgh{display:none}
 @media (min-width:760px){
   .setwrap{display:grid;grid-template-columns:270px minmax(0,1fr);gap:28px;align-items:start}
-  .setwrap.nopg .setpg,.setwrap.haspg .setnav{display:block}
+  .setwrap.nopg{grid-template-columns:minmax(0,460px)}
+  .setwrap.haspg .setnav{display:block}
   .setpg .back{display:none}
   .setpg .pgh{display:block;margin:10px 0 4px;font-size:22px}
   .setnav .it.on{background:var(--tint);border-radius:6px}
@@ -1234,7 +1241,9 @@ function lsSet(k, v) { try { if (v == null) localStorage.removeItem(k); else loc
 let cacheT = null;
 function saveCache() {
   if (S.demo) return; S.syncedAt = Date.now(); clearTimeout(cacheT);
-  cacheT = setTimeout(() => lsSet(LS_CACHE, { at: S.syncedAt, full: S.fullAt || 0, d: { customers: S.customers, farms: S.farms, settings: S.set, days: S.days, expenses: S.expenses, cuts: S.cuts, rev: S.rev, sheetUrl: S.sheetUrl, pinRequired: S.pinRequired, ...(S.backendV ? { moves: S.moves } : {}) } }), 400);
+  cacheT = setTimeout(() => lsSet(LS_CACHE, { at: S.syncedAt, full: S.fullAt || 0, d: { customers: S.customers, farms: S.farms, settings: S.set, days: S.days, expenses: S.expenses, cuts: S.cuts, rev: S.rev, sheetUrl: S.sheetUrl, pinRequired: S.pinRequired, ...(S.backendV ? { moves: S.moves } : {}),
+    // จำเวอร์ชันหลังบ้านไว้ด้วย: เปิดจากสำเนาแล้วต้องยังเป็นโหมดค้างจ่าย/ค่าทำ (ไม่งั้นกลับไปโหมดเก่า มีปุ่ม "เลือกบัญชี" ทุกแถว)
+    ...(S.backendV >= 31 ? { expPaid: true } : {}), ...(S.backendV >= 34 ? { laborOk: true } : {}) } }), 400);
 }
 function saveOutbox() {
   // กล่องรอส่งสำคัญกว่าสำเนา ถ้าเครื่องเต็ม ทิ้งสำเนาก่อนแล้วเก็บกล่องรอส่งใหม่
@@ -3084,6 +3093,39 @@ function stRange() { return S.stMode === "month" ? monthOf(S.stAnchor) : weekOf(
 function openDetail(k, id) { S.detail = { k, id }; S.stMode = k === "sale" ? "month" : "week"; S.stAnchor = todayISO(); S.billOpen = false; $("#drawer").hidden = false; renderDetail(); $("#drawer").scrollTop = 0; }
 function closeDetail() { S.detail = null; S.billOpen = false; S.log = null; S.accView = null; $("#drawer").hidden = true; $("#drawer").innerHTML = ""; }
 /* ---------- ประวัติการแก้ไข: เปิดจากหน้าตั้งค่า · ใหม่สุดก่อน · ดูได้ว่าแก้อะไร เมื่อไหร่ จากเครื่องไหน ---------- */
+// ข้อความจากหลังบ้าน เช่น "1,798 กก. · ยอด 147,294 · รับ 255,915 (โอน · KTB) · ตัดยอดที่เลือก 1 ธ.ค. 103,485, 2 ธ.ค. 152,430" → แยกเป็นช่อง
+function logParse(s) {
+  s = String(s || ""); const o = {}; let m;
+  if ((m = s.match(/ ?·? ?ตัดยอดที่เลือก (.*)$/))) { o.cuts = m[1].split(", ").map(x => x.replace(/\+/g, " + ")); s = s.slice(0, m.index); }
+  if ((m = s.match(/([\d,.-]+) กก\./))) o.kg = m[1];
+  if ((m = s.match(/(?:^|· )ยอด ([\d,.-]+)/))) o.amt = m[1];
+  if ((m = s.match(/(?:^|· )(รับ|จ่าย) ([\d,.-]+)(?: \((.*?)\))?(?= · |$)/))) { o.payW = m[1]; o.paid = m[2]; o.how = m[3] || ""; }
+  if ((m = s.match(/ส่วนลด ([\d,.-]+)/))) o.disc = m[1];
+  if ((m = s.match(/อื่นๆ ([\d,.-]+)/))) o.oth = m[1];
+  return o;
+}
+/* Korn 3 ธ.ค. (อ่านแล้วงง): บอกเป็นบรรทัดสั้นๆ · แก้ไข = บอกเฉพาะที่เปลี่ยน "เดิม → ใหม่" · รับเงินบอกเข้าบัญชีไหน · วันที่ที่จ่ายหนี้อยู่บรรทัดล่าง */
+function logLines(it, kd, hv) {
+  const d = String(it.detail || ""), out = [], add = (h, sub) => { if (h) out.push({ h, sub }); };
+  if (it.type !== "ขาย" && it.type !== "ซื้อ") { add(esc(d.replace(/^(เพิ่ม|แก้ไข): /, ""))); return out; }
+  const n = v => num(String(v || "0").replace(/,/g, "")), W = it.type;
+  const howT = o => { if (!o.how) return ""; const [mth, ...a] = o.how.split(" · "); return a.length ? `${o.payW === "จ่าย" ? "จาก" : "เข้า"} ${esc(a.join(" · "))}` : esc(mth); };
+  const payT = o => o.paid ? `${o.payW} ${o.paid}${howT(o) ? ` · ${howT(o)}` : ""}` : "";
+  const saleT = o => o.amt != null && (n(o.amt) || n(o.kg)) ? `${W} ${o.kg || 0} กก. · ยอด ${o.amt}` : "";
+  const cutsT = o => o.cuts && o.cuts.length && !(o.cuts.length === 1 && it.date && o.cuts[0].startsWith(thShort(it.date) + " ")) ? `ของวันที่ ${o.cuts.map(esc).join(" · ")}` : "";
+  const extra = o => { add(o.disc ? `ส่วนลด ${o.disc}` : ""); add(o.oth ? `อื่นๆ ${o.oth}` : ""); };
+  if (kd === "del") { const o = logParse((d.match(/^ลบรายการ \(เดิม (.*)\)$/) || ["", ""])[1]); add("ลบทั้งรายการ"); add(`เดิม ${[saleT(o), payT(o)].filter(Boolean).join(" · ") || "ว่าง"}`, true); return out; }
+  if (!hv) { const o = logParse(d.replace(/^(เพิ่ม|แก้ไข): /, "")); add(saleT(o)); add(payT(o)); extra(o); add(cutsT(o), true); if (!out.length) add(esc(d)); return out; }
+  const a = logParse(hv[0]), b = logParse(hv[1]), pw = b.payW || a.payW || (W === "ขาย" ? "รับ" : "จ่าย");
+  if (n(a.kg) !== n(b.kg)) add(`น้ำหนัก ${a.kg || 0} → ${b.kg || 0} กก.`);
+  if (n(a.amt) !== n(b.amt)) add(`ยอด${W} ${a.amt || 0} → ${b.amt || 0}`);
+  if (n(a.paid) !== n(b.paid)) add(!n(a.paid) ? payT(b) : `${pw} ${a.paid} → ${b.paid || 0}${howT(b) ? ` · ${howT(b)}` : ""}`);
+  else if (n(b.paid) && a.how !== b.how) add(`${pw} ${b.paid} · ${howT(a) || "–"} → ${howT(b) || "–"}`);
+  if (n(a.disc) !== n(b.disc)) add(`ส่วนลด ${a.disc || 0} → ${b.disc || 0}`);
+  if (!out.length) add(payT(b) || saleT(b) || "ไม่มีตัวเลขเปลี่ยน");
+  add(cutsT(b), true);
+  return out;
+}
 async function openLog(limit) {
   S.detail = null; S.log = { items: (S.log && S.log.items) || null, limit: limit || 200, only: (S.log && S.log.only) || 0, err: "" };
   $("#drawer").hidden = false; renderLog();
@@ -3105,12 +3147,15 @@ function renderLog() {
   for (const it of items) {
     const d = String(it.at).slice(0, 10), tm = String(it.at).slice(11, 16);
     if (d !== day) { day = d; html += `<div class="logday">${/^\d{4}-\d{2}-\d{2}$/.test(d) ? `${DOW_S[parseISO(d).getDay()]} ${thLong(d)}` : esc(d)}</div>`; }
-    const c = it.type === "ขาย" ? S.customers.find(x => x.name === it.name) : null, ty = typeOf(it);
+    const c = it.type === "ขาย" ? S.customers.find(x => x.name === it.name) : null, kd = kindOf(it), ty = kd === "del" ? it.type : typeOf(it);
     // แตะรายการรับเงิน = เปิดแก้ยอดรับเงินวันนั้น · รายการขาย = เปิดหน้าบันทึกวันนั้น
     const go = !c || !it.date ? "" : ty === "รับเงิน" ? `data-act="payOpen" data-edit="1" data-id="${esc(c.id)}" data-date="${esc(it.date)}"` : `data-act="gotoEntry" data-kind="sale" data-id="${esc(c.id)}" data-date="${esc(it.date)}"`;
-    html += `<div class="logrow ${kindOf(it)} ${go ? "tap" : ""}" ${go}>
-      <div class="lt"><span class="pencil">${esc(tm)}</span> · <b>${esc(ty)}</b>${it.name ? ` · ${esc(it.name)}` : ""}${it.date ? ` <span class="pencil small">(รายการวันที่ ${/^\d{4}-\d{2}-\d{2}$/.test(it.date) ? thShort(it.date) : esc(it.date)})</span>` : ""}</div>
-      <div class="ld">${esc(it.detail)}</div>${it.dev ? `<div class="pencil small">จากเครื่อง: ${esc(it.dev)}</div>` : ""}</div>`;
+    // วันที่ของรายการ บอกเฉพาะตอนไม่ใช่วันเดียวกับที่แก้ (วันเดียวกันดูจากหัววันอยู่แล้ว)
+    const idt = it.date && it.date !== d ? ` <span class="pencil small">รายการวันที่ ${/^\d{4}-\d{2}-\d{2}$/.test(it.date) ? thShort(it.date) : esc(it.date)}</span>` : "";
+    const lines = logLines(it, kd, halves(it));
+    html += `<div class="logrow ${kd} ${go ? "tap" : ""}" ${go}>
+      <div class="lt"><span class="pencil">${esc(tm)}</span><b>${esc(ty)}</b>${it.name ? `<span>· ${esc(it.name)}</span>` : ""}${kd === "edit" ? `<span class="ltag">แก้ไข</span>` : kd === "del" ? `<span class="ltag">ลบ</span>` : ""}${idt}${it.dev ? `<span class="ldev">${esc(it.dev)}</span>` : ""}</div>
+      ${lines.map((x, i) => `<div class="ld${x.sub ? " sub" : ""}">${x.h}</div>`).join("")}</div>`;
   }
   $("#drawer").innerHTML = `<div class="book">
     <header class="cover"><div class="k">Kai Account</div><h2>ประวัติการแก้ไข</h2><button class="x" data-act="closeDetail" aria-label="ปิด">✕</button></header>
@@ -4679,14 +4724,6 @@ async function deleteAcc() {
   if (!accOn()) S.set.accounts = []; // เหลือแต่เงินสด = เลิกใช้ระบบบัญชี
   S.accEdit = null; render(); saveConfigToast("ลบบัญชีแล้ว");
 }
-// Settings › Customer: บัญชีหลักของแต่ละลูกค้า (เลือกให้ก่อนตอนรับเงิน)
-function custAccHTML() {
-  if (!accOn()) return "";
-  const cs = S.customers.filter(c => c.active !== false), set = cs.filter(c => custMainAcc(c.id)).length;
-  return `<button class="secbtn" data-act="custAccToggle">Main account (ตั้งแล้ว ${set}/${cs.length}) ${S.custAccOpen ? "▴" : "▾"}</button>
-    ${S.custAccOpen ? `<div class="custacc">${cs.map(c => `<label class="carow"><span>${esc(c.name)}</span><select class="fld" data-ca="${esc(c.id)}" aria-label="บัญชีหลักของ ${esc(c.name)}"><option value="">ไม่ตั้ง</option>${accRecv().map(a => `<option value="${esc(a.id)}" ${S.set.custAcct[c.id] === a.id ? "selected" : ""}>${esc(a.name)}</option>`).join("")}</select></label>`).join("")}</div>
-      <p class="note">ใช้เป็นบัญชีตั้งต้นตอนรับเงิน</p>` : ""}`;
-}
 
 /* ---------- Summary › Account (v3.28, Korn 30 พ.ย.) ----------
    ไว้ตัดสินใจว่าตอนนี้ควรใช้เงินจากบัญชีไหน · แบบแอปธนาคาร / Xero: Total balance → สรุปช่วง (Money in / out + จำนวนรายการ) → รายการบัญชี 1 แถว/บัญชี → Cash flow
@@ -5075,25 +5112,25 @@ async function leavePvOk() {
    ตั้งค่าเริ่มต้น (วีคเริ่มวัน ฯลฯ) แก้ในรายการได้เลย ไม่ต้องเข้าไปอีกหน้า */
 const SET_PG = { cust: "Customer", pig: "Pig type", acct: "Account", audit: "Data check" };
 function renderSettings() {
-  const pg = SET_PG[S.setPg] ? S.setPg : "", key = pg || "cust";
+  // ไม่ได้เลือกหัวข้อ = โชว์แค่รายการหัวข้อ (iPad ด้วย) · Korn 3 ธ.ค.: ไม่อยากให้เปิดมาแล้วตารางลูกค้าทั้งหมดโผล่เลย
+  const pg = SET_PG[S.setPg] ? S.setPg : "", key = pg;
   setCover(pg ? "Settings" : "Kai Account", pg ? SET_PG[pg] : "Settings", "");
-  // ลูกค้าที่เลิกซื้อแล้ว ย้ายไปอยู่หมวด Inactive ท้ายหน้า (พับไว้) รายชื่อหลักจะได้ไม่รก
-  const rows = k => partiesOf(k).filter(p => k !== "sale" || p.active !== false).map(p => `<tr class="${p.active === false ? "off" : ""}">
+  // ประเภทหมู: ตารางเล็ก แก้ในตารางได้เลย
+  const rows = k => partiesOf(k).map(p => `<tr class="${p.active === false ? "off" : ""}">
     <td><input class="fld l" id="nm-${esc(p.id)}" data-pk="${k}" data-id="${esc(p.id)}" data-cf="name" value="${esc(p.name)}" aria-label="ชื่อ"></td>
-    ${k === "sale" ? `<td class="n"><input class="fld" id="op-${esc(p.id)}" data-pk="${k}" data-id="${esc(p.id)}" data-cf="opening" inputmode="decimal" value="${p.opening || 0}" aria-label="ยกมา"></td>` : ""}
-    ${k === "sale" ? `<td class="n"><input class="fld" id="rd-${esc(p.id)}" data-pk="sale" data-id="${esc(p.id)}" data-cf="rounds" inputmode="numeric" value="${roundsOf("sale", p)}" aria-label="รอบประจำ"></td>` : ""}
-    ${k === "sale" && labReady() ? `<td class="n"><input type="checkbox" data-nolab="${esc(p.id)}" ${(S.set.noLabor || []).includes(p.id) ? "" : "checked"} aria-label="คิดค่าจ้างทำของ ${esc(p.name)}" style="width:26px;height:26px;accent-color:var(--ink)"></td>` : ""}
-    ${k === "buy" ? `<td class="n"><input class="fld" data-pp="${esc(p.name)}" inputmode="decimal" value="${esc(S.set.pigPrice && S.set.pigPrice[p.name] ? S.set.pigPrice[p.name] : "")}" placeholder="–" aria-label="ราคาต่อกิโลของ ${esc(p.name)}"></td>` : ""}
+    <td class="n"><input class="fld" data-pp="${esc(p.name)}" inputmode="decimal" value="${esc(S.set.pigPrice && S.set.pigPrice[p.name] ? S.set.pigPrice[p.name] : "")}" placeholder="–" aria-label="ราคาต่อกิโลของ ${esc(p.name)}"></td>
     <td class="n"><input type="checkbox" id="ac-${esc(p.id)}" data-pk="${k}" data-id="${esc(p.id)}" data-cf="active" ${p.active !== false ? "checked" : ""} aria-label="ใช้งาน" style="width:26px;height:26px;accent-color:var(--ink)"></td></tr>`).join("");
-  const table = k => k === "sale"
-    ? labReady() ? `<table class="lined settbl"><colgroup><col style="width:34%"><col style="width:26%"><col style="width:12%"><col style="width:14%"><col style="width:14%"></colgroup>
-      <thead><tr><th>ชื่อ</th><th class="n">ยกมา</th><th class="n">รอบ</th><th class="n">ค่าทำ</th><th class="n">ใช้งาน</th></tr></thead><tbody>${rows(k)}</tbody></table>`
-    : `<table class="lined settbl"><colgroup><col style="width:38%"><col style="width:30%"><col style="width:14%"><col style="width:18%"></colgroup>
-      <thead><tr><th>ชื่อ</th><th class="n">ยกมา</th><th class="n">รอบ</th><th class="n">ใช้งาน</th></tr></thead><tbody>${rows(k)}</tbody></table>`
-    : `<table class="lined settbl"><colgroup><col style="width:52%"><col style="width:28%"><col style="width:20%"></colgroup>
-      <thead><tr><th>ประเภทหมู</th><th class="n">ราคา/กก.</th><th class="n">ใช้งาน</th></tr></thead><tbody>${rows(k)}</tbody></table>`;
+  const table = k => `<table class="lined settbl"><colgroup><col style="width:52%"><col style="width:28%"><col style="width:20%"></colgroup>
+      <thead><tr><th>ประเภทหมู</th><th class="n">฿/กก.</th><th class="n">ใช้งาน</th></tr></thead><tbody>${rows(k)}</tbody></table>`;
+  // ลูกค้า (Korn 3 ธ.ค.): รายชื่อ 1 แถว/คน แตะชื่อแล้วค่อยแก้ (ชื่อ ยกมา บัญชีหลัก ค่าทำ ใช้งาน) แบบหน้า Account
+  // ไม่มี "รอบ" แล้ว: เพิ่มรอบที่หน้าบันทึกได้เลย · ลูกค้าที่เลิกซื้อ อยู่หมวด Inactive ท้ายหน้า (พับไว้)
+  const custRow = c => { const a = accOn() && custMainAcc(c.id) ? accById(custMainAcc(c.id)) : null, nl = labReady() && (S.set.noLabor || []).includes(c.id);
+    const sub = [a ? esc(a.name) : "", nl ? "ไม่คิดค่าทำ" : ""].filter(Boolean).join(" · ");
+    return `<button type="button" class="accrow" data-act="custEdit" data-id="${esc(c.id)}"><span class="an"><b>${esc(c.name)}</b>${sub ? `<span class="small pencil">${sub}</span>` : ""}</span><span class="pencil small">${num(c.opening) ? `ยกมา ${money(num(c.opening))}` : ""}</span><span class="go" aria-hidden="true">›</span></button>`; };
+  const custList = () => { const on = S.customers.filter(c => c.active !== false);
+    return on.length ? `<div class="acclist custlist">${on.map(custRow).join("")}</div>` : `<p class="note">ยังไม่มีลูกค้า</p>`; };
   const cnt = S.customers.filter(c => c.active !== false).length, pigs = S.farms.filter(f => f.active !== false);
-  const go = (p, label, val = "") => `<button type="button" class="it${key === p ? " on" : ""}" data-act="setPg" data-p="${p}"><b>${label}</b>${val ? `<span class="v">${val}</span>` : ""}<span class="go" aria-hidden="true">›</span></button>`;
+  const go = (p, label, val = "") => `<button type="button" class="it${key === p ? " on" : ""}" data-act="setPg" data-p="${key === p ? "" : p}"><b>${label}</b>${val ? `<span class="v">${val}</span>` : ""}<span class="go" aria-hidden="true">›</span></button>`;
   const nav = `<nav class="setnav" aria-label="Settings">
     <div class="sec">Lists</div>
     ${go("cust", "Customer", `${cnt} ราย`)}
@@ -5113,10 +5150,10 @@ function renderSettings() {
     ${S.demo ? `<p class="note">โหมดตัวอย่าง ไม่ได้เชื่อมกับ Google Sheet</p>` : ""}
   </nav>`;
   const pages = {
-    cust: () => `${table("sale")}
+    cust: () => `${custList()}
       <div class="toolbar" style="margin-top:8px"><input class="fld l" id="newCust" placeholder="ชื่อลูกค้าใหม่" aria-label="ชื่อลูกค้าใหม่" style="max-width:260px"><button class="btn" data-act="addParty" data-pk="sale">เพิ่มลูกค้า</button><button class="btn" data-act="reorderOpen" data-pk="sale">จัดลำดับ</button></div>
-      <p class="note">ยกมา = ยอดค้าง ณ ${thShort(S.set.openingDate)} · รอบ = รอบส่งประจำ</p>
-      ${custAccHTML()}${offHTML()}`,
+      <p class="note">แตะชื่อเพื่อแก้</p>
+      ${offHTML()}`,
     pig: () => `${S.farms.length ? table("buy") : `<p class="note">ยังไม่มีประเภทหมู</p>`}
       <div class="toolbar" style="margin-top:8px"><input class="fld l" id="newFarm" placeholder="ประเภทหมูใหม่" aria-label="ประเภทหมูใหม่" style="max-width:260px"><button class="btn" data-act="addParty" data-pk="buy">เพิ่มประเภท</button>${S.farms.length > 1 ? `<button class="btn" data-act="reorderOpen" data-pk="buy">จัดลำดับ</button>` : ""}</div>
       <p class="note">เว้นว่าง = ใช้ราคาครั้งล่าสุด</p>`,
@@ -5124,7 +5161,41 @@ function renderSettings() {
     audit: () => auditHTML(),
   };
   $("#main").innerHTML = `<div class="page"><div class="setwrap ${pg ? "haspg" : "nopg"}">${nav}
-    <section class="setpg">${pg ? `<button type="button" class="link back" data-act="setPg" data-p="">‹ Settings</button>` : ""}${key === "acct" ? "" : `<h2 class="pgh">${SET_PG[key]}</h2>`}${pages[key]()}</section></div></div>`;
+    ${pg ? `<section class="setpg"><button type="button" class="link back" data-act="setPg" data-p="">‹ Settings</button>${key === "acct" ? "" : `<h2 class="pgh">${SET_PG[key]}</h2>`}${pages[key]()}</section>` : ""}</div></div>`;
+}
+/* ---------- แก้ลูกค้า 1 คน (แตะชื่อใน Settings › Customer) ---------- */
+function openCustEdit(id) {
+  const c = partyById("sale", id); if (!c) return;
+  S.custEdit = { id, name: c.name, opening: num(c.opening) ? String(num(c.opening)) : "", acct: (S.set.custAcct || {})[id] || "", lab: !(S.set.noLabor || []).includes(id), on: c.active !== false };
+  renderCustEdit();
+}
+function renderCustEdit() {
+  const E = S.custEdit, m = $("#modal"); if (!E) return;
+  m.innerHTML = `<div class="modal-card accedit" role="dialog" aria-modal="true" aria-label="ลูกค้า">
+    <p><b>${esc(E.name)}</b></p>
+    <div class="aeg">
+      <label class="wide"><span class="lbl">ชื่อ</span><input class="fld l" data-ce="name" value="${esc(E.name)}"></label>
+      <label class="wide"><span class="lbl">ยกมา (ค้าง ณ ${thShort(S.set.openingDate)})</span><input class="fld" data-ce="opening" inputmode="decimal" value="${esc(E.opening)}" placeholder="0"></label>
+      ${accOn() ? `<label class="wide"><span class="lbl">บัญชีหลัก <span class="pencil small">(เลือกให้ก่อนตอนรับเงิน)</span></span><select class="fld" data-ce="acct"><option value="">ไม่ตั้ง</option>${accRecv().map(a => `<option value="${esc(a.id)}" ${E.acct === a.id ? "selected" : ""}>${esc(a.name)}</option>`).join("")}</select></label>` : ""}
+      ${labReady() ? `<label class="wide chk"><input type="checkbox" data-ce="lab" ${E.lab ? "checked" : ""}> คิดค่าจ้างทำ</label>` : ""}
+      <label class="wide chk"><input type="checkbox" data-ce="on" ${E.on ? "checked" : ""}> ใช้งาน <span class="pencil small">(เอาออก = ย้ายไป Inactive)</span></label>
+    </div>
+    <div class="err" id="ceErr" hidden></div>
+    <div class="row aerow"><span style="flex:1"></span><button class="btn" data-act="custEditCancel">ยกเลิก</button><button class="btn solid" data-act="custEditSave">บันทึก</button></div></div>`;
+  m.hidden = false;
+}
+function saveCustEdit() {
+  const E = S.custEdit; if (!E) return;
+  const c = partyById("sale", E.id); if (!c) { S.custEdit = null; closeModal(); return; }
+  const err = $("#ceErr"), fail = t => { err.textContent = t; err.hidden = false; };
+  const name = String(E.name || "").trim();
+  if (!name) return fail("ใส่ชื่อลูกค้า");
+  if (S.customers.some(x => x.id !== c.id && x.name === name)) return fail(`ชื่อ "${name}" ซ้ำกับลูกค้าคนอื่น`);
+  c.name = name; c.opening = r2(num(E.opening)); c.active = !!E.on;
+  S.set.custAcct = S.set.custAcct || {}; if (E.acct) S.set.custAcct[c.id] = E.acct; else delete S.set.custAcct[c.id];
+  if (labReady()) { const L = (S.set.noLabor || []).filter(x => x !== c.id); if (!E.lab) L.push(c.id); S.set.noLabor = L; if (S.dx && !S.dx.dirty) S.dx = null; }
+  S.custEdit = null; closeModal(); render();
+  saveConfigToast(c.active ? `บันทึก ${name} แล้ว` : `${name} ย้ายไป Inactive แล้ว`);
 }
 /* ---------- จัดลำดับรายชื่อ: จับที่ขีด ≡ แล้วลากขึ้นลง กด "เสร็จ" ถึงบันทึก ---------- */
 function openReorder(pk) {
@@ -5559,11 +5630,13 @@ document.addEventListener("click", async e => {
     case "accEditCancel": S.accEdit = null; closeModal(); break;
     case "aeType": if (S.accEdit) { S.accEdit.type = b.dataset.t; renderAccEdit(); } break;
     case "accEditSave": saveAccEdit(); break;
+    case "custEdit": openCustEdit(b.dataset.id); break;
+    case "custEditCancel": S.custEdit = null; closeModal(); break;
+    case "custEditSave": saveCustEdit(); break;
     case "accDel": deleteAcc(); break;
     case "genToggle": S.genOpen = !S.genOpen; render(); break;
     case "setPg": S.setPg = b.dataset.p || null; render(); window.scrollTo(0, 0); break;
     case "accOffToggle": S.accOffOpen = !S.accOffOpen; render(); break;
-    case "custAccToggle": S.custAccOpen = !S.custAccOpen; render(); break;
     case "accHist": S.accEdit = null; openAccView(b.dataset.id); break;
     case "accPrev": case "accNext": if (S.accView) { const d = parseISO(S.accView.anchor); S.accView.anchor = iso(new Date(d.getFullYear(), d.getMonth() + (act === "accPrev" ? -1 : 1), 1)); S.accView.n = 30; S.accView.sel = null; renderAccView(); } break;
     case "accAdj": openMoveForm("adj", b.dataset.id); break;
@@ -5699,6 +5772,7 @@ document.addEventListener("input", e => {
   if ((t.dataset.xpf || t.dataset.xpd || t.dataset.xpa) && S.xp) { xpInput(t); return; }
   if (t.dataset.apv != null && S.accPickM) { const x = S.accPickM.sel.find(s => s.id === t.dataset.apv); if (x) x.v = t.value; const er = $("#apErr"); if (er) er.hidden = true; updPickM(); return; }
   // บัญชีเงิน (v3.26): ฟอร์มบัญชี · ปรับยอด/โอน · Personal · หัวข้อ Personal · แยกบัญชีในหน้าต่างรับเงิน
+  if (t.dataset.ce && S.custEdit) { S.custEdit[t.dataset.ce] = t.type === "checkbox" ? t.checked : t.value; return; }
   if (t.dataset.ae && S.accEdit) { S.accEdit[t.dataset.ae] = t.type === "checkbox" ? t.checked : t.value; return; }
   if (t.dataset.mf && S.mf) { S.mf[t.dataset.mf] = t.value; mfDiff(); mfPreview(); return; }
   if (t.dataset.pv && S.pv) { S.pv[t.dataset.pv] = t.value; S.pv.touched = true; const er = $("#pvErr"); if (er) er.hidden = true; return; }
@@ -5722,6 +5796,7 @@ document.addEventListener("input", e => {
 });
 document.addEventListener("change", e => {
   const t = e.target;
+  if (t.dataset.ce && S.custEdit) { S.custEdit[t.dataset.ce] = t.type === "checkbox" ? t.checked : t.value; return; }
   if (t.dataset.ae && S.accEdit) { S.accEdit[t.dataset.ae] = t.type === "checkbox" ? t.checked : t.value; return; }
   if (t.dataset.mf && S.mf) {
     S.mf[t.dataset.mf] = t.value;
