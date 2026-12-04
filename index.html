@@ -708,6 +708,44 @@ table.fapay{min-width:600px}
 .seg.k5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));width:100%}
 .seg.k5 button{padding:0 2px;font-size:13px;min-height:36px;white-space:nowrap}
 .periodbar .seg.k5{max-width:440px}
+/* Summary › Account (v3.35): ซ้าย = ยอดรวม + รายชื่อบัญชี · ขวา = ตัวเลขช่วงนี้ + กราฟ (อยู่บน) · แตะบัญชี = ฝั่งขวาเป็นของบัญชีนั้น */
+.ac2{margin-top:4px}
+.a2tot{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:2px 12px;padding:2px 0 8px}
+.a2totb{display:flex;flex-direction:column;align-items:flex-start;border:0;background:none;padding:2px 4px;margin:0 -4px;border-radius:6px;font:inherit;color:inherit;text-align:left;cursor:pointer}
+.a2totb .lbl{font-size:12.5px;color:var(--pencil)}
+.a2totb .big,.a2acc .big{font-size:30px;font-weight:700;color:var(--ink);line-height:1.15;font-variant-numeric:tabular-nums}
+.a2totb .big.neg,.a2acc .big.neg,.a2v.neg{color:#B3261E}
+.a2tots{text-align:left}
+.a2r{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 10px;align-items:baseline;width:100%;padding:5px 4px;border:0;border-bottom:1px solid var(--rule);background:none;font:inherit;color:inherit;text-align:left;cursor:pointer;line-height:1.28}
+.a2r:active,.a2r.on{background:var(--tint)}
+.a2n{font-size:15.5px;font-weight:600;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.a2v{font-size:16px;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+.a2m{font-size:12.5px;color:var(--pencil);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.a2m .acm{font-size:12.5px}
+.a2io{font-size:12.5px;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.a2r.unk .a2v{color:var(--pencil);font-size:15px}
+.a2stat{margin-top:6px}
+.a2pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.a2pills .btn.sm{min-height:36px;padding:0 12px;font-size:14px}
+.aowed2{color:#B25E00;font-weight:600}
+.a2back{display:inline-block;margin:2px 0 6px;font-size:16px}
+.a2acc .lbl{font-size:13px;color:var(--pencil);font-weight:600}
+.ac2.haspg .a2tot,.ac2.haspg .a2list{display:none}
+.a2list .asec{margin-top:18px}
+@media (min-width:760px){
+  .ac2{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);grid-template-rows:auto 1fr;grid-template-areas:"tot main" "list main";column-gap:28px;align-items:start}
+  .a2tot{grid-area:tot}.a2main{grid-area:main;min-width:0}.a2list{grid-area:list;min-width:0}
+  .ac2.haspg .a2tot{display:flex}.ac2.haspg .a2list{display:block}
+  .a2list .asec{margin-top:6px}
+  .ac2 .cfd{grid-template-rows:80px 80px 22px}.ac2 .cfk.dn{top:112px}
+}
+/* iPad แนวนอน (จอเตี้ย): รายชื่อบัญชีอยู่ซ้ายเต็มความสูง บัญชีละบรรทัดเดียว (ชื่อ · เข้า/ออก · ยอด) · ยอดรวมย้ายไปบนสุดฝั่งขวา */
+@media (min-width:1000px){
+  .ac2{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);grid-template-areas:"list tot" "list main"}
+  .a2r{grid-template-columns:minmax(0,1fr) auto auto;grid-template-areas:"n io v";align-items:baseline;padding:6px 4px}
+  .a2n{grid-area:n}.a2io{grid-area:io}.a2v{grid-area:v;min-width:96px}
+  .a2m{display:none}.a2r.unk .a2m{display:block;grid-area:io}.a2r.unk .a2io{display:none}
+}
 /* Settings (v3.35): รายการหัวข้อ · iPad 2 ช่อง */
 .setnav .it{display:flex;align-items:center;gap:10px;width:100%;min-height:54px;padding:6px 4px;border:0;border-bottom:1px solid var(--margin);background:none;font:inherit;font-size:16.5px;color:inherit;text-align:left;text-decoration:none;cursor:pointer;box-sizing:border-box}
 .setnav .it b{font-weight:600;white-space:nowrap}
@@ -3997,21 +4035,22 @@ function renderSummary() {
   if ((S.sumKind === "acct" || S.sumKind === "pv") && !accOn() && !S.sumPicked) S.sumKind = "cust";
   stockMemo = null;
   const [from, to] = sumRange();
-  const acct = S.sumKind === "acct"; // Account = ยอด ณ ตอนนี้ ไม่มีช่วงเวลา
-  setCover("Summary", { cash: "Profit", cust: "Customer", pl: "กำไรขาดทุน", fa: "FlowAccount", acct: "Account", pv: "Personal" }[S.sumKind], acct ? "ยอด ณ " + thLong(todayISO()) : sumLabel(from, to));
+  const acct = S.sumKind === "acct"; // Account ใช้แถบช่วงเวลาเดียวกับหน้าอื่น (v3.35)
+  setCover("Summary", { cash: "Profit", cust: "Customer", pl: "กำไรขาดทุน", fa: "FlowAccount", acct: "Account", pv: "Personal" }[S.sumKind], sumLabel(from, to));
   const kinds = [["acct", "Account"], ["cust", "Customer"], ["cash", "Profit"], ["pv", "Personal"], ...(S.set.buyEnabled ? [["pl", "กำไรขาดทุน"]] : [])];
   const head = `<div class="toolbar"><div class="seg${kinds.length > 3 ? " k4" : ""}" role="group" aria-label="รายงาน">${kinds.map(([v, t]) => `<button data-act="skind" data-k="${v}" aria-pressed="${S.sumKind === v}">${t}</button>`).join("")}</div>
       <span class="napper" aria-hidden="true"><img src="stickers/beagle-sleep-noz.png" alt="" onerror="this.parentNode.remove()"><i>z</i><i>z</i><i>Z</i></span>
       ${acct ? "" : `<button class="link" data-act="copyReport">คัดลอกตาราง</button>`}${S.sumKind === "fa" || acct ? "" : `<button class="link" data-act="skind" data-k="fa">FlowAccount ›</button>`}</div>`;
-  if (acct) { $("#main").innerHTML = `<div class="page">${head}${acctHTML()}</div>`; return; }
-  $("#main").innerHTML = `<div class="page sumpg">
-    ${head}
-    <div class="periodbar">
+  const pbar = `<div class="periodbar">
       <div class="seg sm k5" role="group" aria-label="ช่วงเวลา">${[["day", "Day"], ["week", "Week"], ["month", "Month"], ["year", "Year"], ["custom", "Custom"]].map(([m, t]) => `<button data-act="sumMode" data-m="${m}" aria-pressed="${S.sumMode === m}">${t}</button>`).join("")}</div>
       ${S.sumMode === "custom"
         ? `<div class="custom"><label for="sumFrom"><span class="lbl">ตั้งแต่</span><input type="date" class="fld" id="sumFrom" value="${S.sumFrom}"></label><label for="sumTo"><span class="lbl">ถึง</span><input type="date" class="fld" id="sumTo" value="${S.sumTo}"></label></div>`
         : `<div class="rangenav"><button class="icon" data-act="sumPrev" aria-label="ก่อนหน้า">‹</button><span class="lbl2">${sumLabel(from, to)}</span><button class="icon" data-act="sumNext" aria-label="ถัดไป">›</button><button class="link" data-act="sumNow">${{ day: "วันนี้", week: "วีคนี้", month: "เดือนนี้", year: "ปีนี้" }[S.sumMode]}</button></div>`}
-    </div>
+    </div>`;
+  if (acct) { $("#main").innerHTML = `<div class="page accpg">${head}${pbar}${acctHTML(from, to)}</div>`; return; }
+  $("#main").innerHTML = `<div class="page sumpg">
+    ${head}
+    ${pbar}
     <div id="copyBox" hidden><textarea class="billtext" id="copyText" readonly aria-label="ตารางสำหรับคัดลอก"></textarea></div>
     ${S.sumKind === "cash" ? profitHTML(from, to) + pigHTML(from, to) + cashHTML(from, to) + farmHTML(from, to) : S.sumKind === "cust" ? custHTML(from, to) : S.sumKind === "fa" ? faHTML(from, to) : S.sumKind === "pv" ? pvSumHTML(from, to) : plHTML(from, to)}
   </div>`;
@@ -4728,15 +4767,6 @@ async function deleteAcc() {
 /* ---------- Summary › Account (v3.28, Korn 30 พ.ย.) ----------
    ไว้ตัดสินใจว่าตอนนี้ควรใช้เงินจากบัญชีไหน · แบบแอปธนาคาร / Xero: Total balance → สรุปช่วง (Money in / out + จำนวนรายการ) → รายการบัญชี 1 แถว/บัญชี → Cash flow
    Money in/out ไม่นับโอนระหว่างบัญชีตัวเองและการปรับยอด (แบบ Xero) · บัตรเครดิตไม่รวมใน Total balance แยกเป็น Credit cards (ยอดค้าง) */
-const ACC_P = [["d", "วันนี้"], ["w", "7 วันล่าสุด"], ["m", "เดือนนี้"], ["lm", "เดือนที่แล้ว"], ["c", "กำหนดเอง (เลือกเดือน)"]];
-const accP = () => S.accP || (S.accP = { k: "m", from: "", to: "" });
-function accRange(P, t) {
-  if (P.k === "d") return [t, t];
-  if (P.k === "w") return [addDays(t, -6), t];
-  if (P.k === "lm") return monthOf(addDays(monthOf(t)[0], -1));
-  if (P.k === "c") { let a = P.from || t.slice(0, 7), b = P.to || a; if (a > b) [a, b] = [b, a]; const e = monthOf(b + "-01")[1]; return [a + "-01", e < t ? e : t]; }
-  return [monthOf(t)[0], t];
-}
 const fmtK = v => { const a = Math.abs(v); return a >= 1e6 ? fmtN(v / 1e6, 1) + "M" : a >= 1e4 ? fmtN(v / 1e3, 0) + "k" : fmtN(v, 0); };
 const monS = d => thShort(d).split(" ").slice(1).join(" ");
 const LS_ACCSORT = "kaiAccSort";
@@ -4753,15 +4783,15 @@ function accPeriod(st, f, t) {
   }
   return { by, T };
 }
-/** แท่ง Cash flow: วันนี้/7 วัน = 14 วันล่าสุด · ช่วงไม่เกิน 45 วัน = รายวัน · ยาวกว่า = รายเดือน */
-function accBuckets(st, f, t, k) {
-  const a = k === "d" || k === "w" ? addDays(t, -13) : f, monthly = daysBetween(a, t) + 1 > 45, B = [];
-  if (monthly) { let m = a.slice(0, 8) + "01"; while (m <= t) { const [mf, mt] = monthOf(m); B.push({ f: mf < a ? a : mf, t: mt > t ? t : mt, i: 0, o: 0, lab: monS(mf) }); m = addDays(mt, 1); } }
-  else for (let d = a; d <= t; d = addDays(d, 1)) B.push({ f: d, t: d, i: 0, o: 0, lab: String(parseISO(d).getDate()) });
+/** แท่ง Cash flow ช่วง [a, b] (v3.35): ไม่เกิน 45 วัน = รายวัน · ยาวกว่า = รายเดือน · id = เฉพาะบัญชีนั้น (ว่าง = ทุกบัญชี) */
+function accBuckets(st, a, b, id) {
+  const monthly = daysBetween(a, b) + 1 > 45, B = [];
+  if (monthly) { let m = a.slice(0, 8) + "01"; while (m <= b) { const [mf, mt] = monthOf(m); B.push({ f: mf < a ? a : mf, t: mt > b ? b : mt, i: 0, o: 0, lab: monS(mf) }); m = addDays(mt, 1); } }
+  else for (let d = a; d <= b; d = addDays(d, 1)) B.push({ f: d, t: d, i: 0, o: 0, lab: String(parseISO(d).getDate()) });
   for (const x of st.flows) {
-    if (x.kind === "xfer" || x.kind === "adj") continue;
-    const ac = accById(x.acc); if (!ac || x.d < ac.od || x.d < a || x.d > t) continue;
-    const b = B.find(y => x.d >= y.f && x.d <= y.t); if (b) { if (x.amt > 0) b.i += x.amt; else b.o -= x.amt; }
+    if (x.kind === "xfer" || x.kind === "adj" || (id && x.acc !== id)) continue;
+    const ac = accById(x.acc); if (!ac || x.d < ac.od || x.d < a || x.d > b) continue;
+    const k = B.find(y => x.d >= y.f && x.d <= y.t); if (k) { if (x.amt > 0) k.i += x.amt; else k.o -= x.amt; }
   }
   return { B, monthly };
 }
@@ -4780,52 +4810,86 @@ function cardCycle(a, st, t) {
   return { last: lastISO, due, spent, billed, paid, settled: billed <= 0.004 || paid >= billed - 0.004 };
 }
 const cardDueTxt = c => !c ? "" : c.settled ? "บิลล่าสุดจ่ายแล้ว ✓" : c.due ? `ครบกำหนด ${thShort(c.due)}` : "";
-/* Summary › Account (v3.30, Korn 1 ธ.ค.: ตัวกรองช่วงเวลาไม่ควรเด่นสุด · ใช้ประโยชน์ได้มากกว่านี้)
-   หน้านี้ไว้ตัดสินใจว่าตอนนี้ใช้เงินบัญชีไหน → บนสุด = ยอดรวม + วันนี้เข้า/ออก → รายการบัญชี (ยอด · เลขแบบสลิป · วันนี้เข้า/ออก)
-   → ล่างสุด = ภาพรวมเงินเข้า/ออกตามช่วง (เลือกช่วงเป็น dropdown เล็กๆ ที่หัวข้อ) + กราฟ */
-function acctHTML() {
+/* Summary › Account (v3.35, Korn 3 ธ.ค.): แถบช่วงเวลาเดียวกับ Summary (Day/Week/Month/Year/Custom) คุมทั้งหน้า
+   iPad (≥760): ซ้าย = Total balance + รายชื่อบัญชี (2 บรรทัด: ชื่อ·ยอด / เลข·เข้า-ออกของช่วง) · ขวา = Money in/out + กราฟ (อยู่บน)
+   แตะบัญชี = ฝั่งขวาเป็นของบัญชีนั้น (ตัวเลข กราฟ รายการของช่วงที่เลือก) · มือถือ = ยอดรวม → กราฟ → รายชื่อ แตะบัญชีแล้วเปิดในที่เดียวกัน มี "‹ ทุกบัญชี"
+   ยอดคงเหลือ = ณ วันสุดท้ายของช่วง (ช่วงนี้ = วันนี้) เหมือน statement */
+// แตะรายการในบัญชี = ไปแก้ที่ต้นทาง (ใช้ทั้งหน้านี้และหน้าบัญชีแบบเดิม)
+const accTxGo = x => x.kind === "sale" ? `data-act="payOpen" data-edit="1" data-id="${esc(x.cid)}" data-date="${x.d}"` : x.kind === "exp" ? `data-act="gotoExp" data-date="${x.d}"`
+  : x.kind === "pin" || x.kind === "pout" ? `data-act="pvGo" data-mid="${esc(x.mid)}"` : `data-act="mvEdit" data-mid="${esc(x.mid)}"`;
+// รายการของบัญชีในช่วง [f, t] ใหม่สุดก่อน พร้อมยอดคงเหลือหลังแต่ละรายการ
+function accTxRows(a, st, f, t) {
+  const mine = st.flows.filter(x => x.acc === a.id && x.d >= a.od && x.d <= t).sort((x, y) => x.d < y.d ? -1 : x.d > y.d ? 1 : 0);
+  let bal = a.open; const out = [];
+  for (const x of mine) { bal = r2(bal + x.amt); if (x.d >= f) out.push({ ...x, bal }); }
+  return out.reverse();
+}
+function acctHTML(from, to) {
   if (!accReady() || !accOn()) return `<div class="empty"><b>ยังไม่มีบัญชี</b>${accReady() ? "เพิ่มบัญชีที่ Settings › Account แล้วยอดเงินแต่ละบัญชีจะขึ้นที่นี่" : "ต้องอัปเดตหลังบ้าน (Code.gs) ก่อน แล้วเพิ่มบัญชีที่ Settings › Account"}<div style="margin-top:12px"><button class="btn solid" data-act="tab" data-tab="settings">ไปที่ Settings</button></div></div>`;
-  const t = todayISO(), st = accState(t), P = accP(), [f, to] = accRange(P, t), R = accPeriod(st, f, to), D = accPeriod(st, t, t);
+  const t = todayISO(), end = to < t ? to : t, st = accState(end), R = accPeriod(st, from, end);
   const banks = accActive().filter(a => !isCard(a)), bal = id => st.bal[id] || 0;
+  if (S.accId && !banks.some(a => a.id === S.accId)) S.accId = null;
+  const sa = S.accId ? accById(S.accId) : null, id = sa ? sa.id : "";
   const total = r2(banks.reduce((s, a) => s + bal(a.id), 0));
   const sortBal = accSortMode() === "bal", list = sortBal ? banks.slice().sort((a, b) => bal(b.id) - bal(a.id)) : banks;
-  const chk = a => { const c = accLastCheck(a.id), age = c ? daysBetween(c, t) : null; return age !== null && age > 7 ? `<span class="small warnp">ตรวจยอด ${age} วันก่อน</span>` : ""; };
+  const chk = a => { const c = accLastCheck(a.id), age = c ? daysBetween(c, t) : null; return age !== null && age > 7 ? ` <span class="warnp">ตรวจยอด ${age} วันก่อน</span>` : ""; };
   const never = banks.filter(a => !accLastCheck(a.id)).length;
-  const sgn = (v, cls) => v ? `<span class="${cls}">${cls === "c-in" ? "+" : "−"}${money(r2(v))}</span>` : "";
-  // มือถือ: ซ้าย ชื่อ / เลขบัญชี · ขวา ยอด / วันนี้เข้า-ออก · iPad: ตาราง Account | วันนี้เข้า | วันนี้ออก | Balance
-  const row = a => { const r = D.by[a.id] || {}, td = [sgn(r.i, "c-in"), sgn(r.o, "c-out")].filter(Boolean).join(" "); return `<button type="button" class="acr" data-act="accHist" data-id="${esc(a.id)}">
-      <span class="acn"><b>${esc(a.name)}</b>${a.id !== "cash" && accMaskHTML(a) ? `<span class="acm">${accMaskHTML(a)}</span>` : ""}${chk(a)}</span>
-      <span class="act">${td ? `<em>วันนี้ </em>${td}` : ""}</span>
-      <span class="aci">${r.i ? sgn(r.i, "c-in") : `<span class="pencil">–</span>`}</span>
-      <span class="aco">${r.o ? sgn(r.o, "c-out") : `<span class="pencil">–</span>`}</span>
-      <span class="acv${bal(a.id) < 0 ? " neg" : ""}">${money(bal(a.id))}</span></button>`; };
-  const unk = st.unk.length ? `<button type="button" class="acr unk" data-act="accHist" data-id=""><span class="acn"><b>ไม่ระบุบัญชี</b><span class="small warnp">${st.unk.length} รายการยังไม่ได้เลือกบัญชี · แตะเพื่อแก้</span></span><span class="act"></span><span class="aci"></span><span class="aco"></span><span class="acv">${money(r2(st.unk.reduce((s, x) => s + x.amt, 0)))}</span></button>` : "";
-  // Cash flow
-  const { B, monthly } = accBuckets(st, f, to, P.k), maxD = Math.max(1, ...B.map(x => Math.max(x.i, x.o)));
-  const sel = Math.min(B.length - 1, Math.max(0, S.accSel == null ? B.length - 1 : S.accSel)), sb = B[sel], step = B.length <= 16 ? 1 : 5;
+  const io = r => [r.i ? `<span class="c-in">เข้า +${money(r2(r.i))}</span>` : "", r.o ? `<span class="c-out">ออก −${money(r2(r.o))}</span>` : ""].filter(Boolean).join(" ");
+  const row = a => `<button type="button" class="a2r${a.id === id ? " on" : ""}" data-act="accPick" data-id="${esc(a.id)}" aria-pressed="${a.id === id}">
+      <b class="a2n">${esc(a.name)}</b><b class="a2v${bal(a.id) < 0 ? " neg" : ""}">${money(bal(a.id))}</b>
+      <span class="a2m">${a.id !== "cash" && accMaskHTML(a) ? `<span class="acm">${accMaskHTML(a)}</span>` : ""}${chk(a)}</span><span class="a2io">${io(R.by[a.id] || {})}</span></button>`;
+  const unk = st.unk.length ? `<button type="button" class="a2r unk" data-act="accHist" data-id=""><b class="a2n">ไม่ระบุบัญชี</b><b class="a2v">${money(r2(st.unk.reduce((s, x) => s + x.amt, 0)))}</b><span class="a2m warnp">${st.unk.length} รายการยังไม่ได้เลือกบัญชี</span><span class="a2io"></span></button>` : "";
+  // ตัวเลขช่วงนี้ (ทุกบัญชี หรือบัญชีที่เลือก) · ไม่นับโอนระหว่างบัญชีและปรับยอด
+  const T = sa ? (R.by[sa.id] || { i: 0, o: 0, ni: 0, no: 0, ti: 0, to: 0 }) : R.T, net = r2(T.i - T.o);
+  // กราฟ: Day = 14 วันล่าสุด (จบที่วันที่เลือก) · Week/Month = รายวันทั้งช่วง · Year/ช่วงยาว = รายเดือน
+  const day = S.sumMode === "day", { B, monthly } = accBuckets(st, day ? addDays(end, -13) : from, day ? end : to, id), maxD = Math.max(1, ...B.map(x => Math.max(x.i, x.o)));
+  const key = `${from}|${to}|${id}`; if (S.accSelK !== key) { S.accSelK = key; S.accSel = null; S.accN = 30; }
+  const di = B.findIndex(x => end >= x.f && end <= x.t), sel = Math.min(B.length - 1, Math.max(0, S.accSel == null ? (di >= 0 ? di : B.length - 1) : S.accSel)), sb = B[sel];
+  const step = B.length <= 16 ? 1 : 5, wk = !monthly && B.length <= 7;
   const cols = B.map((x, i) => `<button type="button" class="cfd${i === sel ? " on" : ""}${!monthly && parseISO(x.f).getDay() === 0 ? " sun" : ""}" data-act="accSel" data-i="${i}" aria-label="${monthly ? monS(x.f) : thShort(x.f)} in ${money(r2(x.i))} out ${money(r2(x.o))}">
-      <span class="cfu"><i style="height:${x.i ? Math.max(2, x.i / maxD * 100) : 0}%"></i></span><span class="cfl"><i style="height:${x.o ? Math.max(2, x.o / maxD * 100) : 0}%"></i></span><span class="cfx">${monthly || i % step === 0 || i === B.length - 1 ? x.lab : ""}</span></button>`).join("");
-  const net = r2(R.T.i - R.T.o), snet = r2(sb.i - sb.o);
-  const st0 = accStart(), f2 = f < st0 ? st0 : f, rngTxt = f2 > to ? `ก่อนเริ่มนับ (${thShort(st0)})` : `${dRange(f2, to)}${f < st0 ? ` · เริ่มนับ ${thShort(st0)}` : ""}`;
-  const custom = P.k === "c" ? `<div class="acust"><label><span class="lbl">ตั้งแต่เดือน</span><input type="month" class="fld" data-accm="from" value="${esc(P.from || t.slice(0, 7))}"></label><label><span class="lbl">ถึงเดือน</span><input type="month" class="fld" data-accm="to" value="${esc(P.to || P.from || t.slice(0, 7))}"></label></div>` : "";
-  const ti = r2(D.T.i), tout = r2(D.T.o);
-  return `<div class="headline ahead"><div><span class="lbl">Total balance</span><div class="big${total < 0 ? " neg" : ""}">${money(total)}</div>
-      <div class="atoday">วันนี้ ${ti || tout ? `${ti ? `<span class="c-in">เข้า +${money(ti)}</span>` : ""}${ti && tout ? " · " : ""}${tout ? `<span>ออก −${money(tout)}</span>` : ""}` : `<span class="pencil">ยังไม่มีเงินเข้า-ออก</span>`}</div>${payMode() && owedTotal() ? `<button type="button" class="link small aowed" data-act="gotoExp" data-date="${t}">ค้างจ่าย ${money(owedTotal())} ›</button>` : ""}</div>
-      <div class="ahr"><span class="small pencil">${banks.length} บัญชี · ณ ${thShort(t)}</span><button type="button" class="btn sm" data-act="accXfer" data-id="">⇄ Transfer</button></div></div>
-    ${never ? `<p class="anever small">ยังไม่ได้ตรวจยอดกับแอปธนาคาร ${never} บัญชี · แตะบัญชี › ปรับยอด</p>` : ""}
-    <div class="asec"><span>Accounts</span><span class="asort"><button type="button" class="link small" data-act="accSort">${sortBal ? "เรียง: ยอดมากสุด" : "เรียง: ตามลำดับที่ตั้ง"} ▾</button>${sortBal ? "" : `<button type="button" class="link small" data-act="reorderOpen" data-pk="acct">จัดลำดับ</button>`}</span></div>
-    <div class="aclist"><div class="ach" aria-hidden="true"><span>Account</span><span>วันนี้ เข้า</span><span>วันนี้ ออก</span><span>Balance</span></div>${list.map(row).join("")}${unk}</div>
-    <div class="asec aseq"><span>Money in / out</span><select class="fld aperq" data-accp aria-label="ช่วงเวลา">${ACC_P.map(([k, l]) => `<option value="${k}" ${P.k === k ? "selected" : ""}>${l}</option>`).join("")}</select></div>
-    <div class="aperr">${rngTxt}</div>${custom}
-    <div class="astat"><div><span class="lbl"><i class="kin"></i>Money in</span><b>${money(r2(R.T.i))}</b><span class="small pencil">${nTx(R.T.ni)}</span></div>
-      <div><span class="lbl"><i class="kout"></i>Money out</span><b>${money(r2(R.T.o))}</b><span class="small pencil">${nTx(R.T.no)}</span></div>
+      <span class="cfu"><i style="height:${x.i ? Math.max(2, x.i / maxD * 100) : 0}%"></i></span><span class="cfl"><i style="height:${x.o ? Math.max(2, x.o / maxD * 100) : 0}%"></i></span><span class="cfx">${wk ? `${DOW_S[parseISO(x.f).getDay()]} ${x.lab}` : monthly || i % step === 0 || i === B.length - 1 ? x.lab : ""}</span></button>`).join("");
+  const snet = r2(sb.i - sb.o), st0 = sa ? sa.od : accStart();
+  const stat = `<div class="astat a2stat"><div><span class="lbl"><i class="kin"></i>Money in</span><b class="c-in">${money(r2(T.i))}</b><span class="small pencil">${nTx(T.ni)}</span></div>
+      <div><span class="lbl"><i class="kout"></i>Money out</span><b>${money(r2(T.o))}</b><span class="small pencil">${nTx(T.no)}</span></div>
       <div><span class="lbl">Net</span><b class="${net < 0 ? "neg" : ""}">${net < 0 ? "−" : "+"}${money(Math.abs(net))}</b></div></div>
-    <div class="cfcap small pencil">Cash flow · ${monthly ? "รายเดือน" : "รายวัน"}${maxD > 1 ? ` · สูงสุด ${fmtK(maxD)}` : ""}</div>
+    ${sa && (T.ti || T.to) ? `<p class="small pencil" style="margin:6px 0 0">โอนระหว่างบัญชี (ไม่นับข้างบน): ${[T.ti ? `รับโอน ${money(r2(T.ti))}` : "", T.to ? `โอนออก ${money(r2(T.to))}` : ""].filter(Boolean).join(" · ")}</p>` : ""}`;
+  const chart = `<div class="cfcap small pencil">Cash flow · ${monthly ? "รายเดือน" : "รายวัน"}${maxD > 1 ? ` · สูงสุด ${fmtK(maxD)}` : ""}${from < st0 ? ` · เริ่มนับ ${thShort(st0)}` : ""}</div>
     <div class="cflow"><span class="cfk up">In</span><span class="cfk dn">Out</span><div class="cfg" style="grid-template-columns:repeat(${B.length},minmax(0,1fr))">${cols}</div></div>
-    <div class="cfsel"><b>${monthly ? thMonth(sb.f) : `${DOW_S[parseISO(sb.f).getDay()]} ${thShort(sb.f)}`}</b>${sb.i || sb.o ? `${sb.i ? `<span><i class="kin"></i>In ${money(r2(sb.i))}</span>` : ""}${sb.o ? `<span><i class="kout"></i>Out ${money(r2(sb.o))}</span>` : ""}<span class="pencil">Net ${snet < 0 ? "−" : "+"}${money(Math.abs(snet))}</span>` : `<span class="pencil">No activity</span>`}</div>
-    <p class="note">ไม่รวมการโอนระหว่างบัญชีและการปรับยอด</p>`;
+    <div class="cfsel"><b>${monthly ? thMonth(sb.f) : `${DOW_S[parseISO(sb.f).getDay()]} ${thShort(sb.f)}`}</b>${sb.i || sb.o ? `${sb.i ? `<span><i class="kin"></i>In ${money(r2(sb.i))}</span>` : ""}${sb.o ? `<span><i class="kout"></i>Out ${money(r2(sb.o))}</span>` : ""}<span class="pencil">Net ${snet < 0 ? "−" : "+"}${money(Math.abs(snet))}</span>` : `<span class="pencil">ไม่มีเงินเข้า-ออก</span>`}</div>`;
+  let main;
+  if (sa) {
+    // บัญชีที่เลือก: ยอด · เลขบัญชี · ปุ่ม → ตัวเลขช่วงนี้ → กราฟ → รายการของช่วงนี้ (ใหม่สุดก่อน)
+    const cash = sa.id === "cash", c = accLastCheck(sa.id), txs = accTxRows(sa, st, from, end), shown = txs.slice(0, S.accN || 30), cache = {};
+    let html = "", lastD = "";
+    for (const x of shown) {
+      if (x.d !== lastD) { html += `<div class="ahd">${DOW_S[parseISO(x.d).getDay()]} ${thShort(x.d)}</div>`; lastD = x.d; }
+      const sub = x.kind === "sale" ? accCutTxt(x.cid, x.d, cache) : x.kind === "xfer" ? "โอนระหว่างบัญชี" : x.kind === "adj" ? "ปรับยอด" : x.sub;
+      html += `<button type="button" class="atx" ${accTxGo(x)}><span class="atn">${esc(x.label)}${sub ? `<span class="small pencil">${esc(sub)}</span>` : ""}</span>
+        <span class="atv"><b class="${x.kind === "adj" ? "pencil" : x.amt > 0 ? "c-in" : ""}">${x.amt > 0 ? "+" : "−"}${money(Math.abs(x.amt))}</b><span class="small pencil">${money(x.bal)}</span></span></button>`;
+    }
+    main = `<button type="button" class="link a2back" data-act="accPick" data-id="">‹ ทุกบัญชี</button>
+      <div class="a2acc"><div><span class="lbl">${esc(sa.name)}</span><div class="big${bal(sa.id) < 0 ? " neg" : ""}">${money(bal(sa.id))}</div>
+        <span class="small pencil">ณ ${thShort(end)} · ${c ? `${cash ? "นับเงิน" : "ตรวจยอด"}ล่าสุด ${thShort(c)}` : "ยังไม่ได้ตรวจยอด"}</span></div></div>
+      ${sa.no ? `<div class="accno"><span>${esc(sa.bank)} <b>${esc(sa.no)}</b>${sa.owner ? `<span class="small pencil">${esc(sa.owner)}</span>` : ""}</span><button class="btn sm" data-act="accCopyNo" data-no="${esc(sa.no)}">คัดลอกเลข</button></div>` : ""}
+      <div class="aact"><button class="btn" data-act="accXfer" data-id="${esc(sa.id)}">⇄ Transfer</button><button class="btn" data-act="accAdj" data-id="${esc(sa.id)}">${cash ? "ปรับยอดให้ตรงเงินที่นับ" : "ปรับยอดให้ตรงแอปธนาคาร"}</button></div>
+      ${stat}${chart}
+      <div class="asec"><span>รายการ</span><span class="small pencil" style="font-weight:400;letter-spacing:0">${nTx(txs.length)}</span></div>
+      <div class="atxl">${html || `<p class="note">ไม่มีรายการในช่วงนี้</p>`}</div>
+      ${txs.length > shown.length ? `<button type="button" class="btn amore" data-act="accMore2">Show more (${txs.length - shown.length})</button>` : ""}
+      ${html ? `<p class="note">ตัวเลขเล็ก = ยอดคงเหลือหลังรายการ</p>` : ""}`;
+  } else {
+    main = `${stat}${chart}
+      <div class="a2pills">${payMode() && owedTotal() ? `<button type="button" class="btn sm aowed2" data-act="gotoExp" data-date="${t}">ค้างจ่าย ${money(owedTotal())} ›</button>` : ""}<button type="button" class="btn sm" data-act="accXfer" data-id="">⇄ Transfer</button></div>
+      <p class="note">ไม่รวมการโอนระหว่างบัญชีและการปรับยอด</p>`;
+  }
+  return `<div class="ac2 ${sa ? "haspg" : "nopg"}">
+    <div class="a2tot"><button type="button" class="a2totb${sa ? "" : " on"}" data-act="accPick" data-id=""><span class="lbl">Total balance</span><span class="big${total < 0 ? " neg" : ""}">${money(total)}</span></button>
+      <span class="small pencil a2tots">${banks.length} บัญชี · ณ ${thShort(end)}${never ? `<br>ยังไม่ได้ตรวจยอด ${never} บัญชี` : ""}</span></div>
+    <section class="a2main">${main}</section>
+    <div class="a2list"><div class="asec"><span>Accounts</span><span class="asort"><button type="button" class="link small" data-act="accSort">${sortBal ? "เรียง: ยอดมากสุด" : "เรียง: ตามลำดับที่ตั้ง"} ▾</button>${sortBal ? "" : `<button type="button" class="link small" data-act="reorderOpen" data-pk="acct">จัดลำดับ</button>`}</span></div>
+      ${list.map(row).join("")}${unk}</div>
+  </div>`;
 }
-
 /* ---------- รายละเอียดบัญชี (drawer) แบบแอปธนาคาร: ยอดคงเหลือ → สรุปเดือน → กราฟยอดคงเหลือ → รายการแยกวัน (ทีละ 30) ---------- */
 function openAccView(id) { S.detail = null; S.log = null; S.accView = { id, anchor: todayISO(), f: "all", n: 30, sel: null }; closeModal(); $("#drawer").hidden = false; renderAccView(); $("#drawer").scrollTop = 0; }
 // เงินรับลูกค้าวันนั้นตัดยอดวันไหน ("ตัด 23–28 พ.ย.")
@@ -4852,8 +4916,7 @@ function renderAccView() {
   const chart = unk || !months.length ? "" : `<div class="mchart" style="grid-template-columns:repeat(${Math.max(3, months.length)},minmax(0,1fr))">${months.map(x => `<button type="button" class="mcol${x.f === mf ? " on" : ""}${x.f < monthOf(start)[0] ? " pre" : ""}" data-act="accMon" data-m="${x.f}" aria-label="${thMonth(x.f)} in ${money(r2(x.i))} out ${money(r2(x.o))}">
       <span class="mbars"><i class="mi" style="height:${x.i ? Math.max(2, x.i / maxM * 100) : 0}%"></i><i class="mo" style="height:${x.o ? Math.max(2, x.o / maxM * 100) : 0}%"></i></span><span class="mlab">${monS(x.f)}</span></button>`).join("")}</div>
     <div class="mlgd"><span><i class="kin"></i>Money in</span><span><i class="kout"></i>Money out</span><span class="pencil">แตะแท่งเพื่อดูเดือนนั้น · Max ${fmtK(maxM)}</span></div>`;
-  const go = x => x.kind === "sale" ? `data-act="payOpen" data-edit="1" data-id="${esc(x.cid)}" data-date="${x.d}"` : x.kind === "exp" ? `data-act="gotoExp" data-date="${x.d}"`
-    : x.kind === "pin" || x.kind === "pout" ? `data-act="pvGo" data-mid="${esc(x.mid)}"` : `data-act="mvEdit" data-mid="${esc(x.mid)}"`;
+  const go = accTxGo;
   const fl = V.f === "in" ? rows.filter(x => x.amt > 0) : V.f === "out" ? rows.filter(x => x.amt < 0) : rows;
   const list = fl.slice().reverse(), shown = list.slice(0, V.n), cache = {};
   let html = "", lastD = "";
@@ -5395,7 +5458,7 @@ document.addEventListener("click", async e => {
   if (Date.now() - ldNoClick < 600 && b.closest("#plist")) return; // เพิ่งปล่อยจากการลากย้ายชื่อ ไม่ต้องเปิด
   const act = b.dataset.act;
   switch (act) {
-    case "tab": if (!(await leaveEntryOk())) return; closeDetail(); if (b.dataset.tab === "entry" && S.tab !== "entry") S.entryKind = "sale"; if (b.dataset.tab === "settings") S.setPg = null; S.tab = b.dataset.tab; S.accSel = null; S.openId = null; S.draft = null; render(); window.scrollTo(0, 0); break;
+    case "tab": if (!(await leaveEntryOk())) return; closeDetail(); if (b.dataset.tab === "entry" && S.tab !== "entry") S.entryKind = "sale"; if (b.dataset.tab === "settings") S.setPg = null; S.tab = b.dataset.tab; S.accSel = null; S.accId = null; S.openId = null; S.draft = null; render(); window.scrollTo(0, 0); break;
     case "pin": { const v = $("#pinInput").value.trim(); if (!v) return; S.pin = v; S.needPin = false; S.loaded = false; S.loadError = null; render(); loadAll(false); break; }
     case "flush": if (verNew && !S.saving && !S.outbox.length) { // มีเวอร์ชันใหม่: ถามเรื่องของที่ยังไม่บันทึกก่อน แล้วโหลดใหม่
         if (!(await leaveEntryOk()) || !(await leavePayOk()) || !(await leaveXPayOk())) return;
@@ -5664,8 +5727,9 @@ document.addEventListener("click", async e => {
     case "mfPick": mfPick(b.dataset.w); break;
     case "accCopyNo": { const no = b.dataset.no; try { await navigator.clipboard.writeText(no); toast(`คัดลอก ${no} แล้ว ส่งให้ลูกค้าได้`); } catch (err) { toast(no); } break; }
     case "mfSwap": if (S.mf) { const F = S.mf; [F.from, F.to] = [F.to, F.from]; renderMoveForm(); } break;
-    case "accPer": S.accPer = b.dataset.p; render(); break;
-    case "accP": { const P = accP(); P.k = b.dataset.k; if (P.k === "c" && !P.from) { P.from = addDays(monthOf(todayISO())[0], -1).slice(0, 7); P.to = todayISO().slice(0, 7); } S.accSel = null; render(); break; }
+    // Summary › Account: แตะบัญชี = ฝั่งขวา (มือถือ = ทั้งหน้า) เป็นของบัญชีนั้น · ว่าง = ทุกบัญชี
+    case "accPick": { S.accId = b.dataset.id || null; render(); const m = $(".a2main"); if (innerWidth < 760) window.scrollTo(0, 0); else if (m && m.getBoundingClientRect().top < 0) m.scrollIntoView(); break; }
+    case "accMore2": S.accN = (S.accN || 30) + 30; render(); break;
     case "accSel": S.accSel = +b.dataset.i; render(); break;
     case "accSort": { const m = accSortMode() === "bal" ? "mine" : "bal"; try { localStorage.setItem(LS_ACCSORT, m); } catch (err) { /* storage blocked */ } render(); break; }
     case "accMon": if (S.accView) { S.accView.anchor = b.dataset.m; S.accView.n = 30; renderAccView(); } break;
@@ -5817,8 +5881,6 @@ document.addEventListener("change", e => {
   if (t.dataset.nolab != null) { const id = t.dataset.nolab, c = partyById("sale", id), L = (S.set.noLabor || []).filter(x => x !== id); if (!t.checked) L.push(id); S.set.noLabor = L; if (S.dx && !S.dx.dirty) S.dx = null;
     saveConfigToast(`${c ? c.name : ""} ${t.checked ? "คิดค่าจ้างทำ" : "ไม่คิดค่าจ้างทำ"}แล้ว`); return; }
   if (t.dataset.pp != null) { const v = r2(num(t.value)), P = S.set.pigPrice = Object.assign({}, S.set.pigPrice); if (v > 0) P[t.dataset.pp] = v; else delete P[t.dataset.pp]; saveConfigToast(v > 0 ? `ราคา ${t.dataset.pp} ${fmtN(v)} บาท/กก. แล้ว` : "เอาราคาตั้งต้นออกแล้ว"); return; }
-  if (t.dataset.accp != null) { const P = accP(); P.k = t.value; if (P.k === "c" && !P.from) { P.from = addDays(monthOf(todayISO())[0], -1).slice(0, 7); P.to = todayISO().slice(0, 7); } S.accSel = null; render(); return; }
-  if (t.dataset.accm) { const P = accP(); if (/^\d{4}-\d{2}$/.test(t.value)) P[t.dataset.accm] = t.value; S.accSel = null; render(); return; }
   if (t.id === "xpDate" && S.xp) { if (t.value && t.value <= todayISO()) { S.xp.date = t.value; renderXPay(); } else t.value = S.xp.date; return; }
   if (S.xp && (t.dataset.xpf || t.dataset.xpd || t.dataset.xpa)) { S.xp.snap = null; t.value = inV(num(t.value)); return; }
   if (t.id === "payDate" && S.pay) { if (t.value) { S.pay.date = t.value; renderPay(); } else t.value = S.pay.date; return; }
