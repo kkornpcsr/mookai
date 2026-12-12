@@ -445,7 +445,7 @@ table.xt{width:100%;border-collapse:collapse;table-layout:fixed;border-top:1.5px
 .xt select.xin,.xt .xin.xl{text-align:left;font-size:15px}
 .xt .xpf{display:flex;flex-direction:column}
 .xt select.xin.xsrc{font-size:13px;font-weight:500;color:var(--pencil);height:26px;margin-top:0;border-bottom:0;padding-left:0}
-.xt select.xin.xsrc.none{color:#B4581B}
+.xt select.xin.xsrc.none{color:#A8B0BE} /* ไม่บังคับเลือกฟาร์ม (Korn 12 ธ.ค.) ไม่เลือก = รอจ่ายรวมตามประเภทหมู */
 .xt .xq2{display:flex;align-items:baseline;gap:2px}
 .xt .xq2 .xin{flex:1}
 .xt .u{font-size:12px;color:var(--pencil);flex:none}
@@ -2710,7 +2710,6 @@ async function dxSave() {
       // รีวิว 11 ธ.ค.: มีราคาแต่ไม่มี กก. เคยหายเงียบ หรือกลายเป็น Order ยอด 0
       if (num(p.p) && !num(p.kg)) errs.push(`${String(p.farm).trim() || it.name} ใส่ กก.`);
       if ((pigAmt(p) || num(p.n)) && !String(p.farm).trim()) errs.push(`${it.name} เลือกประเภทหมู`);
-      if ((pigAmt(p) || num(p.n)) && !p.id && !cleanFarm(p.src)) errs.push(`${String(p.farm).trim() || it.name} เลือกฟาร์ม`); // แถวเก่าที่บันทึกก่อนมีฟาร์ม ไม่บังคับ
       const pk = num(p.n) ? num(p.kg) / num(p.n) : 0; // หมูตัวละ 40–250 กก. นอกนี้น่าจะพิมพ์ผิดช่อง
       if (num(p.kg) && num(p.n) && (pk < 40 || pk > 250)) odd.push(`${String(p.farm).trim() || it.name} ${fmtN(num(p.n), 0)} ตัว ${fmtN(num(p.kg), 0)} กก. = ตัวละ ${fmtN(pk, 1)} กก.`);
     });
@@ -2901,6 +2900,7 @@ function accPayPick(acc) {
     <div class="payhead"><div class="pht"><b>จ่าย / โอน · ${esc(accName(acc))}</b></div>
       <button class="xbtn" data-act="accPayClose" aria-label="ปิด">✕</button></div>
     <div class="paybody">${G.length ? oweListHTML(G, t, acc) : `<p class="note">ไม่มีรายการรอจ่าย</p>`}
+      ${accById(EXP_ACC) && !isExp(accById(acc)) ? `<button type="button" class="xowel xxfer" data-act="accPayExp" data-id="${esc(acc)}"><span>ค่าใช้จ่ายส่วนตัว<span class="small pencil" style="display:block;font-weight:400">บัตรเครดิต เงินเดือน ฯลฯ</span></span><span class="go">จ่าย ›</span></button>` : ""}
       <button type="button" class="xowel xxfer" data-act="accPayXfer" data-id="${esc(acc)}"><span>⇄ โอนเข้าบัญชีอื่น</span><span class="go">โอน ›</span></button></div></div>`;
   m.hidden = false;
 }
@@ -4780,6 +4780,7 @@ function reportTsv() {
    · เงินบัญชี S.moves: pin เงินเข้าส่วนตัว · pout จ่ายส่วนตัว · xfer โอนระหว่างบัญชี · adj ปรับยอดให้ตรงแอปธนาคาร (0 = เช็กแล้วตรง)
    ยอดคงเหลือ = ยอดยกมา + ทุกรายการตั้งแต่วันที่เริ่มนับของบัญชีนั้น · ส่วนตัวนับในยอดบัญชี แต่ไม่นับในกำไร/รายจ่ายธุรกิจ */
 const BANKS = [["กสิกร", "kbank"], ["กรุงเทพ", "bbl"], ["กรุงไทย", "ktb"], ["ไทยพาณิชย์", "scb"], ["กรุงศรี", "bay"], ["TTB", "ttb"], ["UOB", "uob"], ["ออมสิน", "gsb"], ["ธ.ก.ส.", "baac"], ["อื่นๆ", "acc"]];
+const EXP_ACC = "exp";
 function accNorm(list) {
   const out = [];
   for (const a of Array.isArray(list) ? list : []) {
@@ -4790,11 +4791,15 @@ function accNorm(list) {
     out.push({ id: String(a.id), name, bank, no, no4: (no.replace(/\D/g, "") || String(a.no4 || "").replace(/\D/g, "")).slice(-4),
       owner: String(a.owner || "").trim(), open: r2(num(a.open)), od: /^\d{4}-\d{2}-\d{2}$/.test(String(a.od || "")) ? a.od : todayISO(), on: a.on !== false });
     // บัตรเครดิต: เก็บแค่เลขท้าย 4 ตัว (เลขบัตรเต็มห้ามเก็บ) · วันตัดบิล / วันครบกำหนดจ่าย (1–31) · ยอดติดลบ = ค้างบัตร
+    if (a.type === "exp") out[out.length - 1].type = "exp";
     if (a.type === "card") { const L = out[out.length - 1]; L.type = "card"; L.no = ""; L.no4 = String(a.no4 || "").replace(/\D/g, "").slice(-4); L.cut = Math.min(31, Math.max(0, Math.round(num(a.cut)))); L.due = Math.min(31, Math.max(0, Math.round(num(a.due)))); }
   }
   // มีบัญชีธนาคารแล้วต้องมีเงินสดด้วยเสมอ
   if (out.some(a => a.id !== "cash") && !out.some(a => a.id === "cash")) out.unshift({ id: "cash", name: "เงินสด", bank: "", no: "", no4: "", owner: "", open: 0, od: out.reduce((m, a) => a.od < m ? a.od : m, "9999-12-31"), on: true });
   const c = out.find(a => a.id === "cash"); if (c) { c.bank = ""; c.no = ""; c.no4 = ""; c.owner = ""; c.on = true; }
+  // บัญชี "ค่าใช้จ่าย" (Korn 12 ธ.ค. แก้ขัดก่อนทำหน้า Personal): โอนจากบัญชีจริงมาที่นี่ = จ่ายค่าใช้จ่ายส่วนตัว (บัตรเครดิต เงินเดือนแม่ เงินเดือนลูก) · หมายเหตุ = ค่าอะไร · ไม่รวมใน Total balance · ไม่นับในกำไร (เป็นการโอน)
+  if (out.some(a => a.id !== "cash" && a.id !== EXP_ACC) && !out.some(a => a.id === EXP_ACC)) out.push({ id: EXP_ACC, name: "ค่าใช้จ่าย", bank: "", no: "", no4: "", owner: "", open: 0, od: out.reduce((m, a) => a.od < m ? a.od : m, "9999-12-31"), on: true });
+  const x = out.find(a => a.id === EXP_ACC); if (x) Object.assign(x, { type: "exp", bank: "", no: "", no4: "", owner: "", open: 0, on: true });
   return out;
 }
 // หัวข้อส่วนตัว "ชื่อ|out" (จ่าย) / "ชื่อ|in" (เงินเข้า)
@@ -4803,11 +4808,13 @@ function personalNorm(list) {
   return L.length ? L : DEFAULT_SET.personalCats.slice();
 }
 const accList = () => S.set.accounts || [];
-const accOn = () => accList().some(a => a.id !== "cash"); // มีบัญชีธนาคารแล้ว = ใช้ระบบบัญชี (ยังไม่มี = โอน/เงินสด แบบเดิม)
+const accOn = () => accList().some(a => a.id !== "cash" && a.id !== EXP_ACC); // มีบัญชีธนาคารแล้ว = ใช้ระบบบัญชี (ยังไม่มี = โอน/เงินสด แบบเดิม)
 const accById = id => accList().find(a => a.id === id);
 const accActive = () => accList().filter(a => a.on !== false);
 const isCard = a => !!a && a.type === "card"; // บัตรเครดิต (v3.28): ยอดติดลบ = ยอดค้าง · ไม่รวมใน Total balance
-const accRecv = () => accActive().filter(a => !isCard(a)); // รับเงินลูกค้าเข้าได้เฉพาะบัญชีเงินฝาก/เงินสด
+const isExp = a => !!a && a.type === "exp"; // บัญชีค่าใช้จ่าย: รับโอนอย่างเดียว ไม่รวมใน Total balance
+const accPayable = () => accActive().filter(a => !isExp(a)); // จ่ายรายจ่ายธุรกิจได้จากบัญชีไหน (ไม่รวมบัญชีค่าใช้จ่าย)
+const accRecv = () => accActive().filter(a => !isCard(a) && !isExp(a)); // รับเงินลูกค้าเข้าได้เฉพาะบัญชีเงินฝาก/เงินสด
 const accName = id => !id ? "ไม่ระบุบัญชี" : (accById(id) || { name: id === "cash" ? "เงินสด" : id }).name;
 /* เลขบัญชีแบบแอปธนาคาร/สลิปโอน (Korn 1 ธ.ค.): ปิดด้วย x ตามจำนวนหลักจริง เห็นแค่ 4 ตัวท้าย "xxx-x-xx751-5"
    เลขเต็มมีในชีตเท่านั้น · ไม่มีเลขเต็ม (บัตร/บัญชีที่ใส่แค่ 4 ตัว) = "xxxxxx" + 4 ตัวท้าย */
@@ -4974,7 +4981,7 @@ function expDetail(e) {
   if (p) return [[p.src ? p.farm : "", num(p.n) ? `${fmtN(num(p.n), 0)} ตัว` : ""].filter(Boolean).join(" "), num(p.kg) ? `${fmtN(num(p.kg), 1)} กก. × ${fmtN(num(p.p))}` : "", num(p.disc) ? `ลด ${money(num(p.disc))}` : ""].filter(Boolean).join(" · ");
   return String(e.desc || "").replace(/ บาท/g, "");
 }
-function xpAccOn(P) { const ord = accActive().map(a => a.id); return P.acc.filter(x => ord.includes(x.id)).sort((a, b) => ord.indexOf(a.id) - ord.indexOf(b.id)); }
+function xpAccOn(P) { const ord = accPayable().map(a => a.id); return P.acc.filter(x => ord.includes(x.id)).sort((a, b) => ord.indexOf(a.id) - ord.indexOf(b.id)); }
 const xpTot = P => r2(xpAccOn(P).reduce((s, x) => s + num(x.v), 0));
 const xpFixed = P => P.tot != null;
 const xpOrder = P => [...P.days.filter(y => P.pri.includes(y.k)), ...P.days.filter(y => !P.pri.includes(y.k))];
@@ -4985,7 +4992,7 @@ const xpDiscOf = (P, x) => { const u = xpDiscU(P); return u && u.k === x.k ? Mat
 function xpTop3(key, first) {
   const ids = new Set(S.expenses.filter(e => oweKeyOf(e) === key).map(e => e.id)), F = accFlows().filter(x => x.kind === "exp" && x.amt < 0);
   const rank = L => { const c = {}, last = {}; L.sort((a, b) => a.d < b.d ? 1 : a.d > b.d ? -1 : 0).slice(0, 40).forEach(x => { c[x.acc] = (c[x.acc] || 0) + 1; if (!last[x.acc]) last[x.acc] = x.d; }); return Object.keys(c).sort((a, b) => c[b] - c[a] || (last[b] > last[a] ? 1 : -1)); };
-  const act = accActive().map(a => a.id), out = [], add = k => { if (act.includes(k) && !out.includes(k) && out.length < 3) out.push(k); };
+  const act = accPayable().map(a => a.id), out = [], add = k => { if (act.includes(k) && !out.includes(k) && out.length < 3) out.push(k); };
   rank(F.filter(x => ids.has(x.eid))).forEach(add); rank(F).forEach(add); act.forEach(add);
   out.sort((a, b) => act.indexOf(a) - act.indexOf(b));
   return first && act.includes(first) ? [first, ...out.filter(k => k !== first)] : out;
@@ -5029,7 +5036,7 @@ function renderXPay() {
       ${P.pig ? P.showDisc ? `<div class="prow2 xpdisc"><label class="lbl" for="xpDisc">ส่วนลดจากฟาร์ม</label><input class="fld" id="xpDisc" data-xpd="disc" inputmode="decimal" placeholder="0" value="${inV(num(P.disc))}"><button type="button" class="link small" data-act="xpDiscOff">เอาออก</button></div><div class="small pencil" id="xpDiscNote"></div>`
         : `<button type="button" class="link small" data-act="xpDiscOn" style="justify-self:start">＋ ส่วนลดจากฟาร์ม</button>` : ""}
       <div class="pph"><b>Pay from</b><span class="small pencil">ติ๊กบัญชี แล้วพิมพ์ยอด</span></div>
-      ${(() => { const A = accActive(), top = P.top.map(k => A.find(a => a.id === k)).filter(Boolean), rest = A.filter(a => !P.top.includes(a.id));
+      ${(() => { const A = accPayable(), top = P.top.map(k => A.find(a => a.id === k)).filter(Boolean), rest = A.filter(a => !P.top.includes(a.id));
         return `<div class="pplist">${[...top, ...rest].map(a => xpAccHTML(P, a, st.bal[a.id] || 0)).join("")}</div>`; })()}
       <div class="err" id="xpErr" ${P.err ? "" : "hidden"}>${esc(P.err)}</div>
     </div>
@@ -5169,6 +5176,7 @@ function accFlows() {
     const a = r2(num(m.amount)), base = { d: m.date, sub: m.desc || "", mid: m.id, kind: m.type };
     if (m.type === "pin") out.push({ ...base, acc: m.to || "", amt: Math.abs(a), label: `${m.cat || "เงินเข้า"} (ส่วนตัว)` });
     else if (m.type === "pout") out.push({ ...base, acc: m.from || "", amt: -Math.abs(a), label: `${m.cat || "จ่าย"} (ส่วนตัว)` });
+    else if (m.type === "xfer" && isExp(accById(m.to))) { const w = m.desc || "ค่าใช้จ่าย"; out.push({ ...base, acc: m.from || "", amt: -Math.abs(a), label: w, sub: accName(m.to), pexp: true }); out.push({ ...base, acc: m.to || "", amt: Math.abs(a), label: w, sub: `จาก ${accName(m.from)}`, pexp: true }); }
     else if (m.type === "xfer") { out.push({ ...base, acc: m.from || "", amt: -Math.abs(a), label: `โอนไป ${accName(m.to)}` }); out.push({ ...base, acc: m.to || "", amt: Math.abs(a), label: `โอนจาก ${accName(m.from)}` }); }
     else if (m.type === "adj") out.push({ ...base, acc: m.to || "", amt: a, label: m.to === "cash" ? "ปรับยอดให้ตรงเงินที่นับ" : "ปรับยอดให้ตรงแอปธนาคาร" });
   }
@@ -5271,7 +5279,7 @@ function pickAccMulti(title, cur, total, onPick, allowNone) { // allowNone = ไ
   S.accPick = onPick; S.accPickBack = null; S.accPickM = { title, total: t, sel, err: "", none: !!allowNone };
   renderPickM();
 }
-function pickMOn() { const M = S.accPickM, ord = accActive().map(a => a.id); return M.sel.filter(x => ord.includes(x.id)).sort((a, b) => ord.indexOf(a.id) - ord.indexOf(b.id)); }
+function pickMOn() { const M = S.accPickM, ord = accPayable().map(a => a.id); return M.sel.filter(x => ord.includes(x.id)).sort((a, b) => ord.indexOf(a.id) - ord.indexOf(b.id)); }
 const pickMSum = on => r2(on.reduce((s, x) => s + num(x.v), 0));
 // ยอดที่บัญชีนี้จ่าย: บัญชีเดียว = ยอดทั้งแถว · หลายบัญชี = ที่กรอก
 const pickMPay = (on, x) => on.length === 1 ? S.accPickM.total : r2(num(x.v));
@@ -5280,7 +5288,7 @@ function renderPickM() {
   const st = accState(todayISO()), m = $("#modal"), lst = $("#modal .aplist"), y0 = lst ? lst.scrollTop : 0;
   const on = pickMOn(), many = on.length > 1;
   m.innerHTML = `<div class="modal-card accpick" role="dialog" aria-modal="true" aria-label="${esc(M.title)}"><p><b>${esc(M.title)}</b>${M.total ? ` <span class="num">${money(M.total)}</span>` : ""}<br><span class="small pencil">แบ่งโอน = ติ๊กหลายบัญชี</span></p>
-    <div class="aplist">${accActive().map(a => { const x = on.find(s => s.id === a.id), bal = st.bal[a.id] || 0;
+    <div class="aplist">${accPayable().map(a => { const x = on.find(s => s.id === a.id), bal = st.bal[a.id] || 0;
       return `<div class="apw${x ? " on" : ""}"><button type="button" class="aprow${x ? " on" : ""}" data-act="accTog" data-id="${esc(a.id)}" aria-pressed="${!!x}"><span class="apn"><b>${esc(a.name)}</b>${accSubHTML(a) ? `<span class="small pencil">${accSubHTML(a)}</span>` : ""}</span><span class="apb${bal < 0 ? " neg" : ""}"><span class="small pencil">มี</span> ${money(bal)}</span></button>
         ${x ? `<div class="apamt">${many ? `<label class="apin"><span class="pencil small">จ่ายจากบัญชีนี้</span><input class="fld" data-apv="${esc(a.id)}" inputmode="decimal" value="${esc(x.v)}" placeholder="0" aria-label="ยอดที่จ่ายจาก ${esc(a.name)}"></label><span class="apfill" id="apf-${esc(a.id)}"></span>` : ""}
           <span class="apaft" id="apa-${esc(a.id)}"></span></div>` : ""}</div>`; }).join("")}</div>
@@ -5326,7 +5334,7 @@ function accUsed(id) {
 /* ---------- Settings › Account ---------- */
 function accSettingsHTML() {
   if (!accReady()) return `<div class="sec">Account</div><p class="note">ต้องอัปเดตหลังบ้านก่อน (วาง Code.gs ใหม่ แล้วกด Deploy เวอร์ชันใหม่) ถึงจะเพิ่มบัญชีได้ · วิธีทำอยู่ใน README หัวข้อ "อัปเดตหลังบ้าน v3.26"</p>`;
-  const st = accState(todayISO()), L = accList(), on = L.filter(a => a.on !== false), off = L.filter(a => a.on === false);
+  const st = accState(todayISO()), L = accList().filter(a => !isExp(a)), on = L.filter(a => a.on !== false), off = L.filter(a => a.on === false);
   const row = a => `<button type="button" class="accrow${a.on === false ? " off" : ""}" data-act="accEdit" data-id="${esc(a.id)}"><span class="an"><b>${esc(a.name)}</b><span class="small pencil">${accSubHTML(a) || "เงินสดที่ถืออยู่"} · เริ่มนับ ${thShort(a.od)}</span></span>${isCard(a) ? `<span class="ab">ยอดบัตร ${money(Math.max(0, -(st.bal[a.id] || 0)))}</span>` : `<span class="ab${(st.bal[a.id] || 0) < 0 ? " neg" : ""}">${money(st.bal[a.id] || 0)}</span>`}</button>`;
   return `<div class="sec">Account (${on.length})</div>
     ${L.length ? `<div class="acclist">${on.map(row).join("")}</div>` : `<p class="note">ยังไม่มีบัญชี</p>`}
@@ -5456,8 +5464,8 @@ function accTxRows(a, st, f, t) {
 function acctHTML(from, to) {
   if (!accReady() || !accOn()) return `<div class="empty"><b>ยังไม่มีบัญชี</b>${accReady() ? "เพิ่มบัญชีที่ Settings › Account แล้วยอดเงินแต่ละบัญชีจะขึ้นที่นี่" : "ต้องอัปเดตหลังบ้าน (Code.gs) ก่อน แล้วเพิ่มบัญชีที่ Settings › Account"}<div style="margin-top:12px"><button class="btn solid" data-act="tab" data-tab="settings">ไปที่ Settings</button></div></div>`;
   const t = todayISO(), end = to < t ? to : t, st = accState(end), R = accPeriod(st, from, end);
-  const banks = accActive().filter(a => !isCard(a)), bal = id => st.bal[id] || 0;
-  if (S.accId && !banks.some(a => a.id === S.accId)) S.accId = null;
+  const banks = accActive().filter(a => !isCard(a) && !isExp(a)), exps = accActive().filter(isExp), bal = id => st.bal[id] || 0;
+  if (S.accId && ![...banks, ...exps].some(a => a.id === S.accId)) S.accId = null;
   const sa = S.accId ? accById(S.accId) : null, id = sa ? sa.id : "";
   const total = r2(banks.reduce((s, a) => s + bal(a.id), 0));
   const sortBal = false, list = sortBal ? banks.slice().sort((a, b) => bal(b.id) - bal(a.id)) : banks;
@@ -5488,7 +5496,7 @@ function acctHTML(from, to) {
   const txList = (L, many) => { let html = "", lastD = "";
     for (const x of L) {
       if (x.d !== lastD) { html += `<div class="ahd">${dowS(parseISO(x.d).getDay())} ${thShort(x.d)}</div>`; lastD = x.d; }
-      const sub = [many ? accName(x.acc) : "", x.kind === "sale" ? [x.t ? hmTxt(x.t) : "", x.w ? `ตัด ${x.w}` : accCutTxt(x.cid, x.d, cache)].filter(Boolean).join(" · ") : x.kind === "xfer" ? "Transfer" : x.kind === "adj" ? "Adjust" : x.kind === "exp" ? [x.t ? hmTxt(x.t) : "", x.ed ? `ของ ${thShort(x.ed)}` : x.sub].filter(Boolean).join(" · ") : x.sub].filter(Boolean).join(" · ");
+      const sub = [many ? accName(x.acc) : "", x.kind === "sale" ? [x.t ? hmTxt(x.t) : "", x.w ? `ตัด ${x.w}` : accCutTxt(x.cid, x.d, cache)].filter(Boolean).join(" · ") : x.kind === "xfer" ? (x.pexp ? x.sub : "Transfer") : x.kind === "adj" ? "Adjust" : x.kind === "exp" ? [x.t ? hmTxt(x.t) : "", x.ed ? `ของ ${thShort(x.ed)}` : x.sub].filter(Boolean).join(" · ") : x.sub].filter(Boolean).join(" · ");
       html += `<button type="button" class="atx" ${accTxGo(x)}><span class="atn">${esc(x.label)}${sub ? `<span class="small pencil">${esc(sub)}</span>` : ""}</span>
         <span class="atv"><b class="${x.amt > 0 ? "c-in" : "c-out"}">${money(Math.abs(x.amt))}</b>${x.bal != null ? `<span class="small pencil">${money(x.bal)}</span>` : ""}</span></button>`;
     }
@@ -5500,7 +5508,7 @@ function acctHTML(from, to) {
     main = `<button type="button" class="link a2back" data-act="accPick" data-id="">‹ All accounts</button>
       <div class="a2acc"><div><span class="lbl">${esc(sa.name)}</span><div class="big${bal(sa.id) < 0 ? " neg" : ""}">${money(bal(sa.id))}</div></div></div>
       ${sa.no ? `<div class="accno"><span>${esc(sa.bank)} <b>${esc(sa.no)}</b>${sa.owner ? `<span class="small pencil">${esc(sa.owner)}</span>` : ""}</span><button class="btn sm" data-act="accCopyNo" data-no="${esc(sa.no)}">Copy</button></div>` : ""}
-      <div class="aact">${accPayBtn(sa)}<button class="link small aadj" data-act="accAdj" data-id="${esc(sa.id)}">Adjust balance</button></div>
+      <div class="aact">${isExp(sa) ? `<span class="small pencil">ยอดนี้ = ค่าใช้จ่ายส่วนตัวที่โอนออกไปแล้วรวมกัน · ไม่รวมใน Total balance</span>` : `${accPayBtn(sa)}<button class="link small aadj" data-act="accAdj" data-id="${esc(sa.id)}">Adjust balance</button>`}</div>
       ${stat}
       <div class="asec"><span>Recent transactions</span><span class="small pencil" style="font-weight:400;letter-spacing:0">${txs.length}</span></div>
       <div class="atxl">${html || `<p class="note">No transactions</p>`}</div>
@@ -5508,7 +5516,7 @@ function acctHTML(from, to) {
       ${html ? `<p class="note">Small number = balance after</p>` : ""}`;
   } else {
     // ทุกบัญชี: รายการล่าสุดของทุกบัญชีรวมกัน (ไม่นับปรับยอด 0 ที่กดว่าเช็กแล้ว)
-    const all = st.flows.filter(x => { const a = accById(x.acc); return a && !isCard(a) && x.d >= a.od && x.d <= t && !(x.kind === "adj" && Math.abs(x.amt) < 0.005); })
+    const all = st.flows.filter(x => { const a = accById(x.acc); return a && !isCard(a) && !isExp(a) && x.d >= a.od && x.d <= t && !(x.kind === "adj" && Math.abs(x.amt) < 0.005); })
       .sort((x, y) => x.d < y.d ? 1 : x.d > y.d ? -1 : (x.t || "") < (y.t || "") ? 1 : (x.t || "") > (y.t || "") ? -1 : 0);
     const shown = all.slice(0, S.accN || 30), html = txList(shown, true);
     main = `${stat}${chart}
@@ -5523,7 +5531,7 @@ function acctHTML(from, to) {
       <span class="small pencil a2tots">${banks.length} accounts</span></div>
     <section class="a2main">${main}</section>
     <div class="a2list"><div class="asec"><span>Accounts</span></div>
-      ${list.map(row).join("")}${unk}</div>
+      ${list.map(row).join("")}${unk}${exps.length ? `<div class="asec"><span>Not in total</span></div>${exps.map(row).join("")}` : ""}</div>
   </div>`;
 }
 /* ---------- รายละเอียดบัญชี (drawer) แบบแอปธนาคาร: ยอดคงเหลือ → สรุปเดือน → กราฟยอดคงเหลือ → รายการแยกวัน (ทีละ 30) ---------- */
@@ -5558,7 +5566,7 @@ function renderAccView() {
   let html = "", lastD = "";
   for (const x of shown) {
     if (x.d !== lastD) { html += `<div class="ahd">${dowS(parseISO(x.d).getDay())} ${thShort(x.d)}</div>`; lastD = x.d; }
-    const sub = x.kind === "sale" ? [x.t ? hmTxt(x.t) : "", x.w ? `ตัด ${x.w}` : accCutTxt(x.cid, x.d, cache)].filter(Boolean).join(" · ") : x.kind === "xfer" ? "โอนระหว่างบัญชี" : x.kind === "adj" ? "ปรับยอด" : x.kind === "exp" && x.ed ? `ของ ${thShort(x.ed)}` : x.sub;
+    const sub = x.kind === "sale" ? [x.t ? hmTxt(x.t) : "", x.w ? `ตัด ${x.w}` : accCutTxt(x.cid, x.d, cache)].filter(Boolean).join(" · ") : x.kind === "xfer" ? (x.pexp ? x.sub : "โอนระหว่างบัญชี") : x.kind === "adj" ? "ปรับยอด" : x.kind === "exp" && x.ed ? `ของ ${thShort(x.ed)}` : x.sub;
     // แบบแอปธนาคาร: +เงินเข้า (เขียว) / −เงินออก
     html += `<button type="button" class="atx" ${go(x)}><span class="atn">${esc(x.label)}${sub ? `<span class="small pencil">${esc(sub)}</span>` : ""}${unk ? `<span class="small warnp">ยังไม่ได้เลือกบัญชี</span>` : ""}</span>
       <span class="atv"><b class="${x.amt > 0 ? "c-in" : "c-out"}">${money(Math.abs(x.amt))}</b>${unk ? "" : `<span class="small pencil">${money(x.bal)}</span>`}</span></button>`;
@@ -5639,18 +5647,18 @@ function openMoveForm(type, accId, mid) {
   renderMoveForm();
 }
 function renderMoveForm() {
-  const F = S.mf, m = $("#modal"), adj = F.type === "adj";
+  const F = S.mf, m = $("#modal"), adj = F.type === "adj", toExp = !adj && isExp(accById(F.to));
   m.classList.remove("paymodal");
   // โอน (Korn 30 พ.ย.: ต้องเห็นชัดว่าออกจากบัญชีไหน เข้าบัญชีไหน ไม่ใช่แค่ฟอร์ม): 2 ช่องบัญชี จาก → เข้า แตะเพื่อเปลี่ยน · ยอดก่อน/หลังโอนขึ้นทันที
   const tile = w => { const id = F[w], a = accById(id); return `<button type="button" class="xft ${w}" data-act="mfPick" data-w="${w}"><span class="xfl">${w === "from" ? "ออกจาก" : "เข้า"}</span><b>${a ? esc(a.name) : "เลือกบัญชี"}</b><span class="xfb" id="mfB-${w}"></span><span class="xfa" id="mfA-${w}"></span><span class="xfc">เปลี่ยน ▾</span></button>`; };
   m.innerHTML = `<div class="modal-card mvform" role="dialog" aria-modal="true" aria-label="${adj ? "ปรับยอด" : "โอนระหว่างบัญชี"}">
-    <p><b>${adj ? `ปรับยอด · ${esc(accName(F.to))}` : isCard(accById(F.to)) ? "จ่ายบิลบัตร" : F.edit ? "แก้รายการโอน" : "โอนระหว่างบัญชี"}</b></p>
+    <p><b>${adj ? `ปรับยอด · ${esc(accName(F.to))}` : toExp ? (F.edit ? "แก้ค่าใช้จ่ายส่วนตัว" : "จ่ายค่าใช้จ่ายส่วนตัว") : isCard(accById(F.to)) ? "จ่ายบิลบัตร" : F.edit ? "แก้รายการโอน" : "โอนระหว่างบัญชี"}</b></p>
     ${adj ? `<label><span class="lbl">${F.to === "cash" ? "เงินสดที่นับได้จริง (บาท)" : isCard(accById(F.to)) ? "ยอดค้างในแอปบัตร (บาท)" : "ยอดในแอปธนาคาร (บาท)"}</span><input class="fld" data-mf="actual" inputmode="decimal" value="${esc(F.actual)}" placeholder="0"></label>
       <div class="ps2" id="mfDiff"></div>`
     : `<div class="xfrow">${tile("from")}<button type="button" class="xfsw" data-act="mfSwap" aria-label="สลับต้นทางกับปลายทาง">⇄<span>สลับ</span></button>${tile("to")}</div>
-      <label><span class="lbl">จำนวนที่โอน (บาท)</span><input class="fld xfamt" data-mf="amount" inputmode="decimal" value="${esc(F.amount)}" placeholder="0"></label>`}
+      <label><span class="lbl">${toExp ? "จำนวนเงิน (บาท)" : "จำนวนที่โอน (บาท)"}</span><input class="fld xfamt" data-mf="amount" inputmode="decimal" value="${esc(F.amount)}" placeholder="0"></label>`}
     <label><span class="lbl">วันที่</span><input class="fld" type="date" data-mf="date" value="${esc(F.date)}"></label>
-    <label><span class="lbl">หมายเหตุ</span><input class="fld l" data-mf="desc" value="${esc(F.desc)}" placeholder="${adj ? "เช่น ค่าธรรมเนียม ดอกเบี้ย" : "เช่น ถอนเงินสด"}"></label>
+    <label><span class="lbl">${toExp ? "ค่าอะไร" : "หมายเหตุ"}</span><input class="fld l" data-mf="desc" value="${esc(F.desc)}" placeholder="${adj ? "เช่น ค่าธรรมเนียม ดอกเบี้ย" : toExp ? "เช่น บัตรเครดิต KBank · เงินเดือนแม่" : "เช่น ถอนเงินสด"}"></label>
     <div class="err" id="mfErr" hidden></div>
     <div class="row">${F.edit ? `<button class="link" data-act="mvDel" style="color:#A12A2A">ลบ</button>` : ""}<span style="flex:1"></span><button class="btn" data-act="mvCancel">ยกเลิก</button><button class="btn solid" data-act="mvSave">บันทึก</button></div></div>`;
   m.hidden = false; mfDiff(); mfPreview();
@@ -5663,6 +5671,7 @@ function mfPreview() {
     const b = $(`#mfB-${w}`), a = $(`#mfA-${w}`); if (!b || !a) continue;
     if (!accById(F[w])) { b.textContent = ""; a.textContent = ""; continue; }
     const now = accBalAt(F[w], t, F.id), after = r2(now + (w === "from" ? -amt : amt));
+    if (isExp(accById(F[w]))) { b.textContent = `จ่ายไปแล้วรวม ${money(now)}`; a.textContent = ""; continue; }
     const cd = isCard(accById(F[w])); // บัตร: โชว์เป็นยอดบัตร (บวก) ไม่ใช่ติดลบ
     b.textContent = cd ? `ยอดบัตร ${money(-now)}` : `Balance ${money(now)}`;
     a.textContent = amt && live ? (cd ? `เหลือ ${money(Math.max(0, -after))}` : `${w === "from" ? "เหลือ" : "เป็น"} ${money(after)}`) : "";
@@ -5698,7 +5707,8 @@ async function saveMoveForm(del) {
     rec = { id: F.id || uid("m"), date: F.date, type: "adj", cat: "", desc: String(F.desc || "").trim(), amount: r2((isCard(accById(F.to)) ? -num(F.actual) : num(F.actual)) - accBalAt(F.to, F.date, F.id)), from: "", to: F.to };
   } else {
     const amt = r2(num(F.amount));
-    if (!F.from || !F.to) return fail("เลือกบัญชี"); if (F.from === F.to) return fail("บัญชีต้นทางกับปลายทางต้องไม่ใช่บัญชีเดียวกัน"); if (amt <= 0) return fail("ใส่จำนวนเงิน");
+    if (!F.from || !F.to) return fail("เลือกบัญชี"); if (F.from === F.to) return fail("บัญชีต้นทางกับปลายทางต้องไม่ใช่บัญชีเดียวกัน");
+    if (isExp(accById(F.to)) && !String(F.desc || "").trim()) return fail("ใส่ว่าค่าอะไร เช่น บัตรเครดิต เงินเดือนแม่"); if (amt <= 0) return fail("ใส่จำนวนเงิน");
     // โอนเกินเงินที่มี = น่าจะพิมพ์ผิด ถามก่อน 1 ครั้ง
     const after = r2(accBalAt(F.from, F.date > todayISO() ? F.date : todayISO(), F.id) - amt);
     if (after < -0.004 && !(await askConfirm(`${accName(F.from)} จะติดลบ ${money(-after)} ถูกไหม?`, "ถูก บันทึก"))) { renderMoveForm(); return; }
@@ -6449,6 +6459,7 @@ document.addEventListener("click", async e => {
     case "payInfo": await payInfo(b.dataset.eid, b.dataset.d, b.dataset.t || ""); break;
     case "poHistMore": S.poHistN = (S.poHistN || 15) + 30; render(); break;
     case "accPayXfer": closeXPay(); openMoveForm("xfer", b.dataset.id); break;
+    case "accPayExp": closeXPay(); openMoveForm("xfer", b.dataset.id); S.mf.to = EXP_ACC; renderMoveForm(); setTimeout(() => { const f = $('[data-mf="desc"]'); if (f) f.focus(); }, 60); break;
     case "ioView": S.ioView = b.dataset.v; render(); window.scrollTo(0, 0); break;
     case "goPayOut": if (!(await leaveExpOk())) return; S.tab = "debts"; S.ioView = "out"; render(); window.scrollTo(0, 0); break;
     case "xpPick": if (S.xp) { const P = S.xp, k = b.dataset.k; P.err = "";
