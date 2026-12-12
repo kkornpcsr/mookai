@@ -444,15 +444,20 @@ table.xt{width:100%;border-collapse:collapse;table-layout:fixed;border-top:1.5px
 .xt td.half .xin{width:62%}
 .xt select.xin,.xt .xin.xl{text-align:left;font-size:15px}
 .xt .xpf{display:flex;flex-direction:column}
-.xt select.xin.xsrc{font-size:13px;font-weight:500;color:var(--pencil);height:28px;margin-top:1px}
+.xt select.xin.xsrc{font-size:13px;font-weight:500;color:var(--pencil);height:26px;margin-top:0;border-bottom:0;padding-left:0}
 .xt select.xin.xsrc.none{color:#B4581B}
-.xt .xq2{display:flex;align-items:center;gap:2px}
+.xt .xq2{display:flex;align-items:baseline;gap:2px}
 .xt .xq2 .xin{flex:1}
 .xt .u{font-size:12px;color:var(--pencil);flex:none}
 .xt .xnm{font-weight:600}
 .xt .muted{color:var(--pencil);font-size:13.5px}
 .xt .sm{font-size:12px;color:var(--pencil)}
 .xt .xm{display:block;margin-top:2px;min-height:28px}
+/* แถว 2 บรรทัด (ค่าหมู · ค่ารถ · ค่าทำ) Korn 12 ธ.ค.: ช่องกรอกทุกช่องอยู่บรรทัดแรกระดับเดียวกับชื่อ · บรรทัด 2 = ฟาร์ม / ใช้ราคาเดิม / สถานะจ่าย */
+.xt tr.xr td{vertical-align:top}
+.xt tr.xr td.amt{line-height:34px}
+.xt tr.xr .xnm{display:inline-block;line-height:34px}
+.xt tr.xr .xlab{padding:0;min-height:34px;line-height:34px}
 .xt .xuse{display:block;margin:0 0 -5px auto;padding:3px 2px 5px 10px;border:0;background:none;font:inherit;font-size:12px;font-weight:600;line-height:14px;color:var(--ink);text-decoration:underline;text-underline-offset:2px;white-space:nowrap}
 .xt .xuse.in{display:inline-block;float:right;margin:0 0 0 6px;padding:4px 2px 4px 10px}
 .xlab{border:0;background:none;font:inherit;font-weight:600;color:inherit;padding:6px 0;text-align:left;cursor:pointer;min-height:36px}
@@ -2568,7 +2573,7 @@ function xSumHTML(X) {
 // แถวบัญชีแบ่งจ่าย (เฉพาะตอนหลังบ้านยังไม่มีค้างจ่าย) ใต้แถวนั้น
 // ฟาร์มที่ซื้อ (Korn 11 ธ.ค.): เลือกใต้ประเภทหมู · ครั้งหน้าขึ้นฟาร์มเดิมของประเภทนั้นให้ · "＋ ฟาร์มใหม่" เพิ่มเข้า Settings › Farm ให้เลย
 const srcSel = (p, k) => { const L = [...new Set([...farmSrc(), ...(p.src ? [p.src] : [])])];
-  return `<select class="xin xsrc${p.src ? "" : " none"}" data-xp="${k}" data-f="src" aria-label="${esc(p.farm || "หมู")} ซื้อจากฟาร์ม">${p.src ? "" : `<option value="" selected>เลือก</option>`}${L.map(f => `<option ${f === p.src ? "selected" : ""}>${esc(f)}</option>`).join("")}<option value="__new">＋ ฟาร์มใหม่</option></select>`; };
+  return `<select class="xin xsrc${p.src ? "" : " none"}" data-xp="${k}" data-f="src" aria-label="${esc(p.farm || "หมู")} ซื้อจากฟาร์ม">${p.src ? "" : `<option value="" selected>เลือกฟาร์ม</option>`}${L.map(f => `<option value="${esc(f)}" ${f === p.src ? "selected" : ""}>${esc(f)}</option>`).join("")}<option value="__new">＋ ฟาร์มใหม่</option></select>`; };
 // ค่าที่จำไว้ / ราคาล่าสุด (Korn 11 ธ.ค.): ตัวเล็กในแถวเดียวกัน ไม่เพิ่มแถว · แตะ = ใส่ให้ ไม่เติมเอง
 const xUse = (act, attrs, v, id, cls) => `<button type="button" class="xuse${cls ? " " + cls : ""}" data-act="${act}" ${attrs} id="${id}">ใช้ ${fmtN(num(v))}</button>`;
 const xSplitRow = (a, amt, act, k) => { const h = splitBox(a, amt, act, k); return h ? `<tr class="s"><td colspan="5">${h}</td></tr>` : ""; };
@@ -2576,7 +2581,7 @@ function dxHTML(X) {
   const its = dayItems(), mons = monthItems(), T = xCatTotals(X), R = [];
   const amtTd = (id, v) => `<td class="c amt" id="${id}">${v ? money(v) : ""}</td>`;
   const pigRows = (it, i) => X.pigs[it.name].map((p, j) => { const k = `${i}.${j}`, kid = `${i}-${j}`, lp = pigLastPrice(it.name, p.farm, p.src);
-    return `<tr><td><span class="xpf">${p.newFarm ? `<input class="xin xl" data-xp="${k}" data-f="farm" value="${esc(p.farm)}" placeholder="ชื่อประเภทใหม่" aria-label="ชื่อประเภทหมูใหม่">`
+    return `<tr class="xr"><td><span class="xpf">${p.newFarm ? `<input class="xin xl" data-xp="${k}" data-f="farm" value="${esc(p.farm)}" placeholder="ชื่อประเภทใหม่" aria-label="ชื่อประเภทหมูใหม่">`
         : `<select class="xin xl" data-xp="${k}" data-f="farm" aria-label="ประเภทหมู">${p.farm ? "" : `<option value="" selected>เลือก</option>`}${[...new Set([...farmNames(it.name), ...(p.farm ? [p.farm] : [])])].map(f => `<option ${f === p.farm ? "selected" : ""}>${esc(f)}</option>`).join("")}<option value="__new">＋ ประเภทใหม่</option></select>`}${srcSel(p, k)}</span>${mBtn("xPm", k, p.m, p.a, pigAmt(p))}</td>
       <td class="c"><span class="xq2"><input class="xin" data-xp="${k}" data-f="n" inputmode="numeric" value="${esc(p.n)}" aria-label="${esc(p.farm || "หมู")} จำนวนตัว"><span class="u">ตัว</span></span></td>
       <td class="c"><input class="xin" data-xp="${k}" data-f="kg" inputmode="decimal" value="${esc(p.kg)}" aria-label="${esc(p.farm || "หมู")} กิโล"></td>
@@ -2586,7 +2591,7 @@ function dxHTML(X) {
     + `<tr class="add"><td colspan="5"><button type="button" class="link small" data-act="xPadd" data-i="${i}">＋ ประเภทหมู</button>${X.legacy ? ` <span class="sm in">ค่าหมูจากหน้าซื้อหมูเดิม</span>` : ""}</td></tr>`;
   // ค่าทำ / 10 ล้อ: จำนวน × ราคา (กก. ไม่ใช้ รวมเข้ากับช่องราคา) · ค่าจ้างทำ: แตะชื่อ = ดูว่านับใครบ้าง
   const unitRows = (it, i) => { const x = X.rows[it.name], lab = it.kind === "ตัว";
-    return `<tr><td>${lab ? `<button type="button" class="xlab" data-act="labOpen" data-i="${i}">${esc(xShort(it))}</button>` : `<span class="xnm">${esc(xShort(it))}</span>`}${mBtn("xM", i, x.m, x.a, rowAmt(it, x))}</td>
+    return `<tr class="xr"><td>${lab ? `<button type="button" class="xlab" data-act="labOpen" data-i="${i}">${esc(xShort(it))}</button>` : `<span class="xnm">${esc(xShort(it))}</span>`}${mBtn("xM", i, x.m, x.a, rowAmt(it, x))}</td>
       <td class="c"><span class="xq2"><input class="xin${it.kind === "เที่ยว" ? " d1" : ""}" data-xr="${i}" data-f="n" inputmode="numeric" value="${esc(x.n)}"${it.kind === "เที่ยว" ? ' placeholder="1"' : ""} aria-label="${esc(it.name)} จำนวน${it.kind}"><span class="u">${it.kind}</span></span></td>
       <td class="c half" colspan="2"><input class="xin" data-xr="${i}" data-f="rate" inputmode="decimal" value="${esc(x.rate)}" aria-label="${esc(it.name)} บาทต่อ${it.kind}">${!num(x.rate) && memOf(it, 0) ? xUse("xUse", `data-i="${i}"`, memOf(it, 0), `xus${i}`) : ""}</td>
       ${amtTd(`xa${i}`, rowAmt(it, x))}</tr>${xSplitRow(x.a, rowAmt(it, x), "xM", i)}`; };
