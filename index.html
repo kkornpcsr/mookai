@@ -232,6 +232,10 @@ select.fld{text-align:left}
 .payline .fld{font-size:20px}
 .hint{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 10px;padding:8px 10px;margin:6px 0;border:1.5px dashed #9BB0DA;border-radius:6px;background:var(--tint);font-size:14.5px}
 .hint .btn{min-height:36px;font-size:14px;padding:0 12px}
+.rchint{display:block}
+.rchint .rch{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:36px;border-bottom:1px dotted #C9D4EA;font-variant-numeric:tabular-nums}
+.rchint .rch .link{min-height:36px;padding:0 6px}
+.rchint>span{display:grid;gap:2px}
 .warn{color:#8A4B00;font-size:13.5px;padding:4px 0}
 .actions{display:flex;flex-wrap:wrap;gap:8px}
 .panel-actions{position:sticky;bottom:0;display:grid;grid-template-columns:1fr 1.5fr;gap:8px;padding:12px 0 calc(12px + env(safe-area-inset-bottom));background:linear-gradient(to top,var(--paper) 80%,transparent);margin-top:12px}
@@ -366,6 +370,7 @@ button.xrow.sel{background:var(--tint)}
 .xin{border:0;border-bottom:1.5px dotted #8A9BC4;background:transparent;font:inherit;font-weight:600;font-size:16px;color:var(--ink);height:34px;padding:0 2px;border-radius:0;text-align:right;min-width:0}
 .xin:focus{outline:none;border-bottom:2px solid var(--ink)}
 .xin::placeholder{color:#A8B0BE;font-weight:400;font-size:13.5px}
+.xin.d1::placeholder{color:var(--ink);font-weight:600;font-size:16px}
 .xin.s{width:38px}.xin.n{width:62px}.xin.r{width:56px}.xin.a{width:96px}
 .xin.xname{flex:1;text-align:left;width:100%}
 .xin.xfarm{flex:1;text-align:left;font-size:15px}
@@ -392,6 +397,8 @@ select.xin.xkind{text-align:left;font-size:14px;width:150px}
 .xrd .xin.r{width:64px}
 .xpdisc .fld{max-width:150px;text-align:right}
 .xkfix{flex:1;font-size:14px;padding:6px 0}
+.xrlist .xrh{display:flex;align-items:baseline;justify-content:space-between}.xrlist .xvh{width:78px;text-align:right;font-size:12px;color:var(--pencil);flex:none}.xrlist .xvh.wdel{margin-right:40px}
+.xrline .xin.xv{flex:0 0 78px;width:78px;text-align:right}.xrline .xvu{font-size:13px;color:var(--pencil)}
 .xrlist{margin:8px 0 2px 12px;padding-left:10px;border-left:2px solid var(--rule)}.xrlist .lbl{display:block;margin-bottom:2px}
 .xrline{display:flex;align-items:center;gap:8px;padding:2px 0}.xrline .pencil{width:48px;flex:none;font-size:13.5px}.xrline .xin{flex:1;text-align:left}
 .xrd .xdel{padding:4px 6px;min-width:26px;font-size:13px}
@@ -436,6 +443,9 @@ table.xt{width:100%;border-collapse:collapse;table-layout:fixed;border-top:1.5px
 .xt .xin{width:100%;max-width:100%;box-sizing:border-box;min-width:0}
 .xt td.half .xin{width:62%}
 .xt select.xin,.xt .xin.xl{text-align:left;font-size:15px}
+.xt .xpf{display:flex;flex-direction:column}
+.xt select.xin.xsrc{font-size:13px;font-weight:500;color:var(--pencil);height:28px;margin-top:1px}
+.xt select.xin.xsrc.none{color:#B4581B}
 .xt .xq2{display:flex;align-items:center;gap:2px}
 .xt .xq2 .xin{flex:1}
 .xt .u{font-size:12px;color:var(--pencil);flex:none}
@@ -443,6 +453,8 @@ table.xt{width:100%;border-collapse:collapse;table-layout:fixed;border-top:1.5px
 .xt .muted{color:var(--pencil);font-size:13.5px}
 .xt .sm{font-size:12px;color:var(--pencil)}
 .xt .xm{display:block;margin-top:2px;min-height:28px}
+.xt .xuse{display:block;margin:0 0 -5px auto;padding:3px 2px 5px 10px;border:0;background:none;font:inherit;font-size:12px;font-weight:600;line-height:14px;color:var(--ink);text-decoration:underline;text-underline-offset:2px;white-space:nowrap}
+.xt .xuse.in{display:inline-block;float:right;margin:0 0 0 6px;padding:4px 2px 4px 10px}
 .xlab{border:0;background:none;font:inherit;font-weight:600;color:inherit;padding:6px 0;text-align:left;cursor:pointer;min-height:36px}
 .xlab::after{content:" ›";color:var(--pencil);font-weight:400}
 /* ค้างจ่าย แบบ A (v3.34 phase 2): แยกหมวด ค่าหมู/ค่าทำ/ค่ารถ · แถวละผู้รับเงิน + ปุ่ม จ่าย › */
@@ -549,6 +561,8 @@ table.fapay{min-width:600px}
 .logrow.del{border-left-color:#C0392B;background:#FDF3F2}
 .logrow .ld{color:var(--text);margin-top:2px;overflow-wrap:anywhere;font-size:15.5px}
 .logrow .ld.sub{color:var(--pencil);font-size:13.5px;margin-top:1px}
+.logrow .ld b{font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums}
+.logrow .lq{color:var(--pencil);font-size:13px;font-weight:400}
 .logrow .lt{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 6px}
 .logrow .ldev{margin-left:auto;color:var(--pencil);font-size:12.5px}
 .logrow .ltag{font-size:12px;font-weight:600;padding:0 6px;border-radius:4px;background:#F6E2B8;color:#7A4E00}
@@ -797,6 +811,7 @@ table.fapay{min-width:600px}
 .modal.ask .modal-card.alert .lvt{font-size:21px;font-weight:700;text-align:center;margin:0}
 .modal.ask .modal-card.alert .lvd{font-size:17px;color:var(--pencil);text-align:center;margin:-4px 0 0;max-height:50vh;overflow:auto}
 .modal.ask .modal-card.alert .row{flex-direction:column-reverse;gap:8px}
+.alert .chdanger{display:block;margin:14px auto 0;padding:10px 12px;min-height:44px;color:#A12A2A;font-size:16px;font-weight:600;text-decoration:underline;background:none;border:0}
 .modal.ask .modal-card.alert .row .btn{width:100%;min-height:56px;font-size:17px}
 .lined tr.sub td{font-size:13.5px;color:var(--pencil);padding-top:2px;padding-bottom:2px}.lined tr.sub td:first-child{padding-left:16px}
 .lined tr.lossr td{background:var(--tint);white-space:normal}.lossr .lnm{display:block;font-size:13px;font-weight:400;color:var(--pencil)}
@@ -1619,13 +1634,20 @@ function demoApi(fn, ...a) {
   const now = new Date(), at = `${iso(now)}T${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}:00`;
   const logIt = (type, date, name, detail) => (D.log || (D.log = [])).push({ at, type, date, name, detail, dev: devName() });
   if (fn === "apiSaveLine") { const [k, date, id, line] = a, old = (D.days[date] || {})[K[k].key] && D.days[date][K[k].key][id], p = (k === "sale" ? D.customers : D.farms).find(x => x.id === id);
+    if (k === "sale" && Array.isArray(line.rc)) GS.lineLogs(date, p ? p.name : id, line, old).forEach(([ty, s]) => logIt(ty, date, p ? p.name : id, s));
+    else {
     const t = lineTotals(line), o = old ? lineTotals(old) : null, now$ = `${kg1(t.kg)} กก. · ยอด ${money(t.amt)} · รับ ${money(t.paid)} (${line.method})`;
     logIt(k === "sale" ? "ขาย" : "ซื้อ", date, p ? p.name : id, emptyT(t) ? `ลบรายการ (เดิม ยอด ${money(o ? o.amt : 0)})` : o && !emptyT(o) ? `แก้ไข: เดิม ${kg1(o.kg)} กก. · ยอด ${money(o.amt)} · รับ ${money(o.paid)} → ${now$}` : `เพิ่ม: ${now$}`); }
-  if (fn === "apiSaveLine") { const [k, date, id, line] = a; dayOf(date)[K[k].key][id] = clone(line); }
+    }
+  if (fn === "apiSaveLine") { const [k, date, id, line] = a; dayOf(date)[K[k].key][id] = clone(line); delete dayOf(date)[K[k].key][id].rcMv; }
   else if (fn === "apiSavePrice") { const [date, p] = a; Object.assign(dayOf(date), p); }
   else if (fn === "apiSaveConfig") { const [c] = a; D.customers = clone(c.customers); D.farms = clone(c.farms); D.settings = clone(c.settings); }
   else if (fn === "apiSaveExpense") {
     const [e] = a; const i = D.expenses.findIndex(x => x.id === e.id);
+    { // log แบบเดียวกับ Code.gs expLogTxt_ (ไว้ลองหน้าประวัติในโหมดตัวอย่าง)
+      const row = x => [x.date, x.cat, x.desc || "", num(x.amount), x.method || "โอน", x.id, "", x.acct || "", x.paid || "", x.pays || ""], o = i >= 0 ? D.expenses[i] : null;
+      if (e.deleted) { if (o) logIt("รายจ่าย", o.date, o.cat, `ลบ: ${o.desc || ""} ${money(num(o.amount))}`); }
+      else logIt("รายจ่าย", e.date, e.cat, (o ? "แก้ไข: " : "เพิ่ม: ") + demoExpLog(row(e), o ? row(o) : null)); }
     if (e.deleted) { if (i >= 0) D.expenses.splice(i, 1); } else if (i >= 0) D.expenses[i] = clone(e); else D.expenses.push(clone(e));
   }
   else if (fn === "apiSaveMove") {
@@ -1637,6 +1659,101 @@ function demoApi(fn, ...a) {
     if (c.deleted) { const i = list.findIndex(x => x.date === c.date); if (i >= 0) list.splice(i, 1); } else list.push({ date: c.date, from: c.from || null });
   }
   return { rev: ++D.rev };
+}
+// โหมดตัวอย่าง: จดประวัติขาย/รับเงินแบบเดียวกับ Code.gs apiSaveLine (สำเนาของ rcClean_ … roundsTxt_ แก้ที่หนึ่ง แก้อีกที่ด้วย)
+const GS = (() => {
+  const num_ = num, r2_ = r2, fmt_ = n => r2(n).toLocaleString("en-US", { maximumFractionDigits: 2 }), allocOf_ = allocOf;
+  const TH_M = ["ม.ค.", "ก.พ.", "มี.ค.", "เม.ย.", "พ.ค.", "มิ.ย.", "ก.ค.", "ส.ค.", "ก.ย.", "ต.ค.", "พ.ย.", "ธ.ค."], thShort_ = s => `${+s.slice(8, 10)} ${TH_M[+s.slice(5, 7) - 1]}`;
+  const acctText_ = (names, o) => { const ks = Object.keys(o || {}); return !ks.length ? "" : ks.length === 1 ? (names[ks[0]] || ks[0]) : ks.map(k => (names[k] || k) + " " + fmt_(o[k])).join(" + "); };
+function rcClean_(L) {
+  return (Array.isArray(L) ? L : []).map(x => {
+    x = x || {};
+    const ac = {};
+    Object.keys(x.ac || {}).forEach(k => { const id = String(k).replace(/[|=]/g, '').trim(), v = r2_(num_(x.ac[k])); if (id && v > 0) ac[id] = r2_((ac[id] || 0) + v); });
+    const g = (Array.isArray(x.g) ? x.g : []).map(y => ({ k: allocOf_({ alloc: y && y.k }), a: r2_(num_(y && y.a)), d: r2_(num_(y && y.d)) })).filter(y => y.k.length && y.a > 0);
+    return { t: String(x.t || '').replace(/[^0-9a-z]/gi, '').slice(0, 10), a: r2_(num_(x.a)), d: r2_(num_(x.d)), ac: ac, g: g, w: String(x.w || '').slice(0, 200), m: String(x.m || '').slice(0, 20) };
+  }).filter(x => x.a > 0 || x.d > 0);
+}
+function rcParse_(raw) {
+  try { return rcClean_(JSON.parse(String(raw || '[]'))); } catch (e) { return []; }
+}
+// ทุกก้อนของวันนั้น · ยอดที่ไม่อยู่ในก้อนไหน = ก้อนเดิม (t "") · ก้อนรวมเกินยอดจริง (เครื่องเก่าแก้ลด) = ไม่เชื่อ ใช้ยอดรวมเป็นก้อนเดียว
+function rcFull_(L, paid, disc, acct, method) {
+  if (paid <= 0.004 && disc <= 0.004) return [];
+  L = (L || []).filter(x => x.a > 0.004 || x.d > 0.004).map(x => Object.assign({}, x));
+  const sum = f => r2_(L.reduce((s, x) => s + num_(x[f]), 0));
+  if (sum('a') > paid + 0.004 || sum('d') > disc + 0.004) L = [];
+  const ra = r2_(paid - sum('a')), rd = r2_(disc - sum('d'));
+  if (ra > 0.004 || rd > 0.004) {
+    const lg = L.filter(x => x.t === '')[0];
+    if (lg) { lg.a = r2_(lg.a + ra); lg.d = r2_(lg.d + rd); }
+    else {
+      const ac = {};
+      Object.keys(acct || {}).forEach(k => { if (k) ac[k] = num_(acct[k]); });
+      L.forEach(x => Object.keys(x.ac || {}).forEach(k => { ac[k] = r2_((ac[k] || 0) - num_(x.ac[k])); }));
+      Object.keys(ac).forEach(k => { if (!(ac[k] > 0.004)) delete ac[k]; });
+      L.unshift({ t: '', a: ra, d: rd, ac: ac, w: '', m: method || '' });
+    }
+  }
+  return L;
+}
+// "รับ 300,000 (โอน · TTB พรชัย) · ส่วนลด 500 · ของวันที่ 26 Nov–2 Dec (2 บางส่วน)"
+function rcTxt_(names, x) {
+  const ac = x.ac && Object.keys(x.ac).length ? x.ac : null;
+  return [x.a > 0.004 ? 'รับ ' + fmt_(x.a) + ' (' + (x.m || 'โอน') + (ac ? ' · ' + acctText_(names, ac) : '') + ')' : '',
+    x.d > 0.004 ? 'ส่วนลด ' + fmt_(x.d) : '', x.w ? 'ของวันที่ ' + x.w : ''].filter(String).join(' · ');
+}
+// เทียบก้อนเดิมกับก้อนใหม่ (ตามเวลา t): ก้อนใหม่ = เพิ่ม · เปลี่ยน = แก้ไข · หาย = ยกเลิก · mv = ย้ายวันที่รับ { t: อีกวัน }
+function rcLogs_(oldL, newL, mv, names) {
+  const by = {}, out = [], dt = d => /^\d{4}-\d{2}-\d{2}$/.test(String(d)) ? thShort_(String(d)) : '';
+  oldL.forEach(x => { by[x.t] = x; });
+  newL.forEach(x => {
+    const o = by[x.t], tx = rcTxt_(names, x);
+    delete by[x.t];
+    if (!o) out.push((dt(mv[x.t]) ? 'ย้ายมาจาก ' + dt(mv[x.t]) + ': ' : 'เพิ่ม: ') + tx);
+    else { const ot = rcTxt_(names, o); if (ot !== tx) out.push('แก้ไข: เดิม ' + ot + ' → ' + tx); }
+  });
+  Object.keys(by).forEach(t => out.push((dt(mv[t]) ? 'ย้ายไป ' + dt(mv[t]) + ': ' : 'ยกเลิก: ') + rcTxt_(names, by[t])));
+  return out;
+}
+// ส่วนขายของ log: "1,541 กก. · ยอด 126,362 [รอบ 1 615 กก. 8 ตัว ×82 | รอบ 2 …]" (Korn 12 ธ.ค.: log ต้องบอกว่าของรอบไหน)
+function saleTxt_(kg, n, amt, oth, loads) {
+  if (!kg && !n && !amt && !oth) return '';
+  return fmt_(kg) + ' กก. · ยอด ' + fmt_(amt) + (oth ? ' · อื่นๆ ' + fmt_(oth) : '') + roundsTxt_(loads);
+}
+function roundsTxt_(loads) {
+  const L = (Array.isArray(loads) ? loads : []).filter(x => x && !x.skip && (num_(x.w) || num_(x.n)));
+  if (!L.length) return '';
+  return ' [' + L.map((x, i) => 'รอบ ' + (Math.round(num_(x.r)) || i + 1) + ' ' + fmt_(num_(x.w)) + ' กก.' + (num_(x.n) ? ' ' + fmt_(num_(x.n)) + ' ตัว' : '')
+    + ' ×' + fmt_(num_(x.p)) + (x.t === 'หมูเป็น' ? ' หมูเป็น' : '') + (num_(x.lab) ? ' ค่าทำ ' + fmt_(num_(x.lab)) : '') + (num_(x.dd) ? ' ลดตำหนิ ' + fmt_(num_(x.dd)) : '')).join(' | ') + ']';
+}
+  // = ท้าย apiSaveLine ฝั่งขาย (newRc)
+  function lineLogs(date, name, line, old) {
+    const names = new Proxy({}, { get: (o, k) => accName(k) }), out = [];
+    const t = lineTotals(line), e = emptyT(t) && !(line.loads || []).some(x => !x.skip && (num(x.w) || num(x.n)));
+    const ot = old ? lineTotals(old) : null;
+    const os = old ? saleTxt_(ot.kg, ot.n, ot.amt, ot.oth, old.loads) : "", ns = e ? "" : saleTxt_(t.kg, t.n, t.amt, t.oth, line.loads);
+    if (os !== ns) out.push(["ขาย", !ns ? "ลบรายการ (เดิม " + os + ")" : os ? "แก้ไข: เดิม " + os + " → " + ns : "เพิ่ม: " + ns]);
+    const oldL = old ? rcFull_(rcClean_(old.rc), r2(num(old.paid)), r2(num(old.disc)), old.acct, old.method) : [];
+    const newL = e ? [] : rcFull_(rcClean_(t.paid || t.disc ? line.rc : []), t.paid, t.disc, line.acct, line.method);
+    rcLogs_(oldL, newL, line.rcMv || {}, names).forEach(s => out.push(["รับเงิน", s]));
+    return out;
+  }
+  return { lineLogs };
+})();
+function demoExpLog(v, oldV) { // = Code.gs expLogTxt_ (แก้ที่หนึ่ง แก้อีกที่ด้วย)
+  const num_ = num, r2_ = r2, fmt_ = n => r2(n).toLocaleString("en-US", { maximumFractionDigits: 2 });
+  const nm = a => String(a || "").split("|").map(s => { const k = s.split("=")[0].trim(); return k ? accName(k) : ""; }).filter(Boolean).join(" + ");
+  const paysL = p => String(p || "").split(";").map(s => { const i = s.indexOf(":"); if (i < 0) return null; const b = s.slice(i + 1).replace(/@\d{4,6}\s*$/, ""); return { acc: b, sum: b.split("|").reduce((t, x) => t + num_(x.split("=")[1]), 0) }; }).filter(x => x && x.sum > 0.004);
+  const paidOf = r => { const L = paysL(r[9]); if (L.length) return L.reduce((t, x) => t + x.sum, 0); return String(r[4]) === "ค้างจ่าย" ? 0 : num_(r[3]); };
+  const amt = num_(v[3]), unpaid = String(v[4]) === "ค้างจ่าย", paid = r2_(paidOf(v)), was = oldV ? r2_(paidOf(oldV)) : 0;
+  let s = v[2] + " " + fmt_(amt) + " (" + v[4] + (!unpaid && v[7] ? " · " + nm(v[7]) : "") + ")";
+  if (oldV && Math.abs(num_(oldV[3]) - amt) > 0.004) s += " · เดิม " + fmt_(num_(oldV[3]));
+  const d = r2_(paid - was), L = paysL(v[9]);
+  if (d > 0.004) s += " · จ่าย " + fmt_(d) + " (" + nm(L.length ? L[L.length - 1].acc : v[7]) + ")";
+  else if (d < -0.004 && oldV && Math.abs(num_(oldV[3]) - amt) < 0.005) s += " · ยกเลิกจ่าย " + fmt_(-d);
+  if (unpaid && paid > 0.004) s += " · ค้าง " + fmt_(r2_(amt - paid));
+  return s;
 }
 function buildDemo() {
   let seed = 20261010;
@@ -1682,7 +1799,7 @@ function buildDemo() {
     // จ่ายทุกวัน: ค่าหมู (บางวัน 2 ฟาร์ม · บางวันนับตัวต่างจากที่ขาย 1 ตัว ไว้ลองเตือน) ค่ารถ 10 ล้อ ค่าจ้างทำ ค่ารถกระบะ
     const sold = Object.values(day.lines).reduce((s, l) => s + l.loads.reduce((a, x) => a + num(x.n), 0), 0);
     if (sold && d < today) {
-      const n = sold + (rnd() < 0.15 ? 1 : 0), two = rnd() < 0.3, n2 = two ? Math.min(4, n - 1) : 0, kgIn = Object.values(day.lines).reduce((s, l) => s + l.loads.reduce((a, x) => a + (num(x.n) ? num(x.w) / (x.t === "หมูเป็น" ? 1 : 0.76 + rnd() * 0.04) : 0), 0), 0), pig = (f, k, p) => { const w = r1(kgIn * k / n); return { w, desc: `${f} · ${w} กก. × ${p} บาท · ${k} ตัว`, amount: r2(w * p) }; };
+      const n = sold + (rnd() < 0.15 ? 1 : 0), two = rnd() < 0.3, n2 = two ? Math.min(4, n - 1) : 0, kgIn = Object.values(day.lines).reduce((s, l) => s + l.loads.reduce((a, x) => a + (num(x.n) ? num(x.w) / (x.t === "หมูเป็น" ? 1 : 0.76 + rnd() * 0.04) : 0), 0), 0), pig = (f, k, p) => { const w = r1(kgIn * k / n); return { w, desc: `${f} · ${w} กก. × ${p} บาท · ${k} ตัว · จาก ${f === "หมูเป็น" ? (parseISO(d).getDate() % 3 ? "ฟาร์ม A" : "ฟาร์ม B") : "ฟาร์ม C"}`, amount: r2(w * p) }; };
       [["หมูเป็น", n - n2, 58], ...(n2 > 0 ? [["หมูเร่งยา", n2, 57]] : [])].forEach(([f, k, p], i) => { const g = pig(f, k, p); if (d < addDays(today, -25)) day.buys[i ? "f02" : "f01"] = { loads: [{ w: g.w, n: k, p }], paid: g.amount, disc: 0, method: "โอน", note: "" }; else expenses.push({ id: "e" + d + "p" + i, date: d, cat: "ค่าหมู", desc: g.desc, amount: g.amount, method: "โอน" }); }); // วันเก่าๆ อยู่ในหน้าซื้อหมูเดิม ไว้ลองการย้ายข้อมูล
       expenses.push({ id: "e" + d + "t", date: d, cat: "ค่ารถ 10 ล้อ", desc: "1 เที่ยว × 1500 บาท", amount: 1500, method: "โอน" });
       if (n === sold) expenses.push({ id: "e" + d + "l", date: d, cat: "ค่าจ้างทำหมู", desc: `${n} ตัว × 50 บาท`, amount: n * 50, method: "โอน" });
@@ -1734,7 +1851,7 @@ function buildDemo() {
     { id: "m10", date: addDays(today, -38), type: "pout", cat: "ค่าบ้าน", desc: "", amount: 12000, from: "bbl-1", to: "" },
     { id: "m11", date: addDays(today, -34), type: "pout", cat: "ผ่อนรถ", desc: "", amount: 9500, from: "ttb-1", to: "" },
     { id: "m12", date: addDays(today, -2), type: "pout", cat: "บัตรเครดิต", desc: "บิลบัตร KBank", amount: 12450, from: "bbl-1", to: "" }];
-  return { customers, farms: [{ id: "f01", name: "หมูเป็น", opening: 0, active: true }, { id: "f02", name: "หมูเร่งยา", opening: 0, active: true }, { id: "f03", name: "หมูโป้ว", opening: 0, active: true }], settings: { defaultPrice: 86, defaultLivePrice: 72, defaultBuyPrice: "", weekStart: 2, openingDate: addDays(start, -1), roundOffMax: 1000, buyEnabled: false, expenseCats: DEFAULT_SET.expenseCats.join(","),
+  return { customers, farms: [{ id: "f01", name: "หมูเป็น", opening: 0, active: true }, { id: "f02", name: "หมูเร่งยา", opening: 0, active: true }, { id: "f03", name: "หมูโป้ว", opening: 0, active: true }], settings: { defaultPrice: 86, defaultLivePrice: 72, defaultBuyPrice: "", weekStart: 2, openingDate: addDays(start, -1), roundOffMax: 1000, buyEnabled: false, expenseCats: DEFAULT_SET.expenseCats.map(s => s === "ค่าหมู|หมู" ? "ค่าหมู|หมู||F=ฟาร์ม A/ฟาร์ม B/ฟาร์ม C" : s === "ค่ารถ 10 ล้อ|เที่ยว" ? "ค่ารถ 10 ล้อ|เที่ยว|||V=1500" : s === "ค่ารถกระบะ|รอบ" ? "ค่ารถกระบะ|รอบ||2=/|V=300/350" : s).join(","),
       accounts: JSON.stringify(accounts), custAcct: JSON.stringify(custAcct), pigPrice: JSON.stringify({ "หมูเป็น": 64, "หมูเร่งยา": 71 }) },
     days, expenses, moves, cuts: { c17: [9, 19, 29].map(n => ({ date: addDays(start, n) })).filter(c => c.date < today) }, rev: 1, sheetUrl: "", pinRequired: false };
 }
@@ -2030,8 +2147,9 @@ async function saveWriteOff(id) {
   const c = partyById("sale", id), ob = openBills("sale", id, "9999-12-31"), d = todayISO(), note = ($("#woNote").value || "").trim();
   const m = $("#modal"); m.hidden = true; m.innerHTML = "";
   if (!c || !ob.count) return;
-  const l = payLineOf(id, d);
-  l.disc = r2(num(l.disc) + ob.total);
+  const l = payLineOf(id, d), L = rcOf(l);
+  L.push({ t: rcStamp(L), a: 0, d: r2(ob.total), ac: {}, g: [], w: "ตัดยอดค้างทั้งหมด", m: l.method || "โอน" }); // เป็นอีกก้อนหนึ่ง (ส่วนลดล้วน)
+  rcApply(l, L);
   l.note = [String(l.note || "").trim(), note || "ตัดยอดค้าง"].filter(Boolean).join(" · ");
   const day = S.days[d] || (S.days[d] = { date: d, lines: {}, buys: {} });
   day.lines = Object.assign({}, day.lines, { [id]: l });
@@ -2131,6 +2249,8 @@ async function saveLine(skipConfirm) {
   const pl = lineOf(k, date, id);
   if (pl && (line.paid || line.disc)) setAlloc(line, allocGroups(pl, line.paid + line.disc));
   if (pl && pl.acct && line.paid) line.acct = clone(pl.acct); // เงินที่รับวันนั้นเข้าบัญชีไหน เก็บไว้เหมือนเดิม
+  if (k === "sale" && (line.paid || line.disc)) line.rc = pl ? clone(rcOf(Object.assign({}, pl, { paid: line.paid, disc: line.disc }))) : []; // เงินรับแยกก้อน เก็บไว้เหมือนเดิม (ส่ง rc ทุกครั้ง หลังบ้านจะได้รู้ว่าเป็นแอปใหม่)
+  else if (k === "sale") line.rc = [];
   // กันเผลอแก้ตัวเลขของวันก่อนๆ: ถ้ายอดเปลี่ยน ให้ดูก่อน→หลัง แล้วกดยืนยันเอง
   // ฝั่งขาย ดูเฉพาะยอดขาย (วันที่มีแค่รับเงิน แล้วมาลงขายเพิ่ม ไม่ต้องถาม)
   const old = lineOf(k, date, id), oldT = old && lineTotals(old);
@@ -2182,18 +2302,28 @@ async function changeDate(d) {
 const EXP_KINDS = { หมู: "ชั่งกิโล แยกฟาร์ม", เที่ยว: "นับเที่ยว", ตัว: "นับตัว", รอบ: "หลายรอบ ยอดต่างกัน", ยอด: "พิมพ์ยอด", เดือน: "รายเดือน" };
 const DEFAULT_ITEMS = ["ค่าหมู|หมู", "ค่ารถ 10 ล้อ|เที่ยว", "ค่าจ้างทำหมู|ตัว", "ค่ารถกระบะ|รอบ", "ค่าแรง|เดือน"];
 // "ชื่อ|แบบ|ชื่อเก่า1/ชื่อเก่า2" · เปลี่ยนชื่อหัวข้อแล้ว รายการเก่าที่ใช้ชื่อเดิมยังนับเป็นหัวข้อเดียวกัน
+// ช่องที่ 4: แบบรอบ = "N=ชื่อรอบ1/ชื่อรอบ2" · แบบหมู = "F=ฟาร์ม1/ฟาร์ม2" (รายชื่อฟาร์มที่ซื้อหมู Korn 11 ธ.ค.)
 function expItems() {
   const out = [];
   for (const s of S.set.expenseCats) {
-    const [name, kind, al, rf] = String(s).split("|").map(x => x.trim()), rm = String(rf || "").match(/^(\d+)=(.*)$/), rc = rm ? Math.min(12, Math.max(1, +rm[1])) : 0;
+    const [name, kind, al, rf, vf] = String(s).split("|").map(x => x.trim()), rm = String(rf || "").match(/^(\d+)=(.*)$/), rc = rm ? Math.min(12, Math.max(1, +rm[1])) : 0;
     const rn = rm ? rm[2].split("/").map(x => x.trim()) : []; while (rn.length < rc) rn.push("");
-    if (name && !out.some(x => x.name === name)) out.push({ name, kind: EXP_KINDS[kind] ? kind : "ยอด", alias: String(al || "").split("/").map(x => x.trim()).filter(x => x && x !== name), rc, rn: rn.slice(0, rc) });
+    const fm = kind === "หมู" ? String(rf || "").match(/^F=(.*)$/) : null, fl = fm ? [...new Set(fm[1].split("/").map(x => x.trim()).filter(Boolean))] : [];
+    const vm = String(vf || "").match(/^V=(.*)$/), rv = vm ? vm[1].split("/").map(x => num(x) ? String(num(x)) : "") : [];
+    if (name && !out.some(x => x.name === name)) out.push({ name, kind: EXP_KINDS[kind] ? kind : "ยอด", alias: String(al || "").split("/").map(x => x.trim()).filter(x => x && x !== name), rc, rn: rn.slice(0, rc), fl, rv });
   }
   return out;
 }
-// หัวข้อ → ข้อความเก็บในชีต (ชื่อรอบ Korn 9 ธ.ค.: แก้ชื่อรอบกระบะในแอปได้)
+const cleanFarm = v => String(v == null ? "" : v).replace(/[,|\/=·]/g, " ").replace(/\s+/g, " ").trim();
+// หัวข้อ → ข้อความเก็บในชีต (ชื่อรอบ Korn 9 ธ.ค.: แก้ชื่อรอบกระบะในแอปได้ · รายชื่อฟาร์ม Korn 11 ธ.ค.)
 const catStr = x => { const rc = x.kind === "รอบ" ? num(x.rc) : 0, rn = (x.rn || []).slice(0, rc).map(v => String(v || "").replace(/[,|\/=]/g, " ").trim());
-  return `${x.name}|${x.kind}${x.alias.length || rc ? "|" + x.alias.join("/") : ""}${rc ? `|${rc}=${rn.join("/")}` : ""}`; };
+  const fl = x.kind === "หมู" ? (x.fl || []).map(cleanFarm).filter(Boolean) : [];
+  // จำค่า (Korn 11 ธ.ค.) = ช่องที่ 5 "V=1500" · รอบ = รอบละค่า "V=2100//2830" · ตั้งในจัดหัวข้อ
+  const rv = (x.kind === "เที่ยว" ? (x.rv || []).slice(0, 1) : x.kind === "รอบ" ? (x.rv || []).slice(0, rc) : []).map(v => num(v) ? String(r2(num(v))) : "");
+  const F = [x.name, x.kind, (x.alias || []).join("/"), rc ? `${rc}=${rn.join("/")}` : fl.length ? `F=${fl.join("/")}` : "", rv.some(Boolean) ? `V=${rv.join("/")}` : ""];
+  while (F.length > 2 && !F[F.length - 1]) F.pop();
+  return F.join("|"); };
+const memOf = (it, j) => { const v = it && it.rv && it.rv[j || 0]; return num(v) ? String(num(v)) : ""; };
 const padRounds = (it, R) => { const out = [...R]; if (it.kind === "รอบ") while (out.length < (it.rc || 0)) out.push(""); return out; };
 const roundCount = it => it.rc || Math.max(1, lastRounds(it.name).length);
 const roundName = (it, j) => { const n = it && it.rn && it.rn[j]; return n ? `รอบ ${j + 1} · ${n}` : `รอบ ${j + 1}`; };
@@ -2216,9 +2346,28 @@ function roundsParse(desc, amount) {
 const roundOneRe = /^รอบ\s*(\d+)(?:\s*·\s*(.+))?$/;
 const roundOne = desc => { const m = String(desc || "").trim().match(roundOneRe); return m ? { j: Math.max(0, +m[1] - 1), name: (m[2] || "").trim() } : null; };
 const pigRe = /^(.*?)\s*·\s*([\d.,]+)\s*กก\.\s*×\s*([\d.,]+)\s*บาท(?:\s*·\s*(\d+)\s*ตัว)?/;
-function pigParse(desc) { const m = String(desc || "").match(pigRe); if (!m) return null; const d = String(desc).match(/·\s*ลด\s*([\d.,]+)/);
-  return { farm: m[1].trim(), kg: String(num(m[2])), p: String(num(m[3])), n: m[4] || "", disc: d && num(d[1]) ? String(num(d[1])) : "" }; }
-const pigDesc = p => `${String(p.farm).trim()} · ${r2(num(p.kg))} กก. × ${r2(num(p.p))} บาท${num(p.n) ? ` · ${Math.round(num(p.n))} ตัว` : ""}${num(p.disc) ? ` · ลด ${r2(num(p.disc))}` : ""}`;
+// farm = ประเภทหมู (หมูเป็น/หมูเร่งยา/หมูโป้ว) · src = ฟาร์มที่ซื้อ "· จาก เอ" (Korn 11 ธ.ค.) · รายการก่อนหน้านี้ไม่มี src
+function pigParse(desc) { const m = String(desc || "").match(pigRe); if (!m) return null; const d = String(desc).match(/·\s*ลด\s*([\d.,]+)/), s = String(desc).match(/·\s*จาก\s*([^·]+)/);
+  return { farm: m[1].trim(), kg: String(num(m[2])), p: String(num(m[3])), n: m[4] || "", src: s ? s[1].trim() : "", disc: d && num(d[1]) ? String(num(d[1])) : "" }; }
+const pigDesc = p => `${String(p.farm).trim()} · ${r2(num(p.kg))} กก. × ${r2(num(p.p))} บาท${num(p.n) ? ` · ${Math.round(num(p.n))} ตัว` : ""}${cleanFarm(p.src) ? ` · จาก ${cleanFarm(p.src)}` : ""}${num(p.disc) ? ` · ลด ${r2(num(p.disc))}` : ""}`;
+// คนที่ต้องจ่ายเงินให้ = ฟาร์ม · รายการเก่าที่ไม่มีฟาร์ม = ตามประเภทหมูแบบเดิม
+const pigPayee = p => (p && (p.src || p.farm)) || "";
+const NOSRC = "ไม่ระบุฟาร์ม";
+const pigCatSet = () => new Set(expItems().filter(x => x.kind === "หมู").flatMap(x => [x.name, ...x.alias]));
+// รายชื่อฟาร์มที่ซื้อหมู (Settings › Farm) เก็บต่อท้ายหัวข้อค่าหมูในตั้งค่า expenseCats "ค่าหมู|หมู||F=เอ/NSM" · หลังบ้านเก็บช่องนี้อยู่แล้ว ไม่ต้อง deploy
+const farmSrc = () => { const it = expItems().find(x => x.kind === "หมู"); return it ? it.fl.slice() : []; };
+async function setFarmSrc(L, msg) {
+  const its = expItems(), x = its.find(y => y.kind === "หมู"); if (!x) { toast("ยังไม่มีหัวข้อค่าหมู"); return false; }
+  x.fl = [...new Set(L.map(cleanFarm).filter(Boolean))]; S.set.expenseCats = its.map(catStr);
+  try { await backend.saveConfig(); if (msg) toast(msg); return true; } catch (err) { toast("บันทึกไม่สำเร็จ ลองอีกครั้ง"); loadAll(true); return false; }
+}
+const addFarmSrc = nm => setFarmSrc([...farmSrc(), nm], `เพิ่ม ${nm} แล้ว`);
+// ฟาร์มตั้งต้นของประเภทนี้ = ฟาร์มที่ซื้อประเภทนี้ครั้งล่าสุด (ถ้ายังอยู่ในรายชื่อ) · มีฟาร์มเดียว = ฟาร์มนั้น · นอกนั้นพ่อเลือกเอง
+function lastSrc(cat, farm) {
+  const L = farmSrc();
+  for (const e of expNewest(cat)) { const p = pigParse(e.desc); if (p && p.farm === farm && p.src) return L.includes(p.src) ? p.src : ""; }
+  return L.length === 1 ? L[0] : "";
+}
 // รายการของหมวดนี้ ใหม่สุดก่อน (นับถึงวันที่ดูอยู่ แก้วันเก่าจะได้ค่าของตอนนั้น)
 const expNewest = cat => { const it = expItems().find(i => i.name === cat), ns = it ? [it.name, ...it.alias] : [cat];
   return S.expenses.filter(e => ns.includes(e.cat) && e.date <= S.date).sort((a, b) => a.date < b.date ? 1 : -1); };
@@ -2252,8 +2401,12 @@ function lastFarm(cat) {
 }
 // ราคาตั้งต้นของประเภทหมู (Settings › Pig type) ก่อน ไม่ตั้ง = ราคาครั้งล่าสุดของประเภทนั้น
 const pigAvgTxt = p => num(p.n) && num(p.kg) ? `เฉลี่ย ${fmtN(num(p.kg) / num(p.n), 1)} กก./ตัว` : "";
-function pigLastPrice(cat, farm) { const d = S.set.pigPrice && num(S.set.pigPrice[farm]); if (d) return String(d); return pigLastPrice0(cat, farm); }
-function pigLastPrice0(cat, farm) { for (const e of expNewest(cat)) { const p = pigParse(e.desc); if (p && p.farm === farm && num(p.p)) return p.p; } return ""; }
+function pigLastPrice(cat, farm, src) { const d = S.set.pigPrice && num(S.set.pigPrice[farm]); if (d) return String(d); return pigLastPrice0(cat, farm, src); }
+// ราคาครั้งล่าสุด: ประเภทเดียวกันจากฟาร์มเดียวกันก่อน ไม่มี = ประเภทเดียวกันฟาร์มไหนก็ได้
+function pigLastPrice0(cat, farm, src) {
+  if (src) for (const e of expNewest(cat)) { const p = pigParse(e.desc); if (p && p.farm === farm && p.src === src && num(p.p)) return p.p; }
+  for (const e of expNewest(cat)) { const p = pigParse(e.desc); if (p && p.farm === farm && num(p.p)) return p.p; } return "";
+}
 // ข้อมูลจากหน้า "ซื้อหมู" เดิม (ก่อนรวมเข้ารายจ่าย) อ่านเป็นแถวค่าหมูของวันนั้น
 function legacyPigs(d) {
   const b = S.days[d] && S.days[d].buys, out = [];
@@ -2274,7 +2427,9 @@ function legacyPaidOf(d) {
   return out;
 }
 const pigAmt = p => r2(Math.max(0, num(p.kg) * num(p.p) - num(p.disc)));
-function rowAmt(it, x) { return it.kind === "ยอด" ? r2(num(x.amt)) : it.kind === "รอบ" ? r2((x.rounds || []).reduce((s, v) => s + num(v), 0)) : r2(num(x.n) * num(x.rate)); }
+// เที่ยว (Korn 11 ธ.ค.): ช่องเที่ยวว่าง = 1 เที่ยว ใส่ราคาอย่างเดียวก็ขึ้นยอด · ใส่ 0 = ไม่มี · ราคาไม่เติมให้ พ่อพิมพ์เอง
+const unitN = (it, x) => it.kind === "เที่ยว" && !String(x.n == null ? "" : x.n).trim() && num(x.rate) ? 1 : num(x.n);
+function rowAmt(it, x) { return it.kind === "ยอด" ? r2(num(x.amt)) : it.kind === "รอบ" ? r2((x.rounds || []).reduce((s, v) => s + num(v), 0)) : r2(unitN(it, x) * num(x.rate)); }
 /** สร้างหน้าจอจากรายการที่บันทึกไว้ของวันนั้น (หรือค่าที่เตรียมไว้ให้) */
 function dxBuild() {
   const d = S.date, today = S.expenses.filter(e => e.date === d), used = new Set(), its = dayItems();
@@ -2289,7 +2444,7 @@ function dxBuild() {
       for (const e of mine) { used.add(e.id); const p = pigParse(e.desc); if (p) rows.push({ id: e.id, ...p, kg: num(p.kg) ? p.kg : "", p: num(p.p) ? p.p : "", m: e.method || "โอน", a: expAcct(e) }); } // แถว "ไม่มีค่าหมู" (ยอด 0) ซ่อนไว้
       if (!mine.length && !X.legacy) { const L = legacyPigs(d); if (L.length) { L.forEach(r => rows.push({ id: null, farm: r.farm, kg: r.kg, n: r.n, p: r.p, m: r.m, a: r.m === "เงินสด" ? "cash" : expDefaultAcc(it.name, r.farm) })); X.legacy = true; } }
       // ยังไม่ได้บันทึก (Korn 1 ธ.ค.): ขึ้นทุกประเภทหมูที่ตั้งไว้ใน Settings ทุกวัน ไม่ต้องเลือกเอง · ใส่เฉพาะที่ซื้อ แถวว่างไม่บันทึก · ราคากรอกเอง
-      if (!rows.length) { const types = farmNames(it.name); (types.length ? types : [lastFarm(it.name)]).forEach(f => rows.push({ id: null, farm: f, kg: "", n: "", p: "", m: lastMethod(it.name), a: expDefaultAcc(it.name, f) })); }
+      if (!rows.length) { const types = farmNames(it.name); (types.length ? types : [lastFarm(it.name)]).forEach(f => rows.push({ id: null, farm: f, src: lastSrc(it.name, f), kg: "", n: "", p: "", m: lastMethod(it.name), a: expDefaultAcc(it.name, f) })); }
       X.pigs[it.name] = rows; continue;
     }
     if (it.kind === "รอบ") { // แบบใหม่: รอบละแถว
@@ -2306,7 +2461,7 @@ function dxBuild() {
     // Korn 1 ธ.ค.: เติมทุกวัน (ไม่ต้องรอลงขาย) · รอบกระบะ = จำนวนช่องเท่าครั้งก่อน แต่ยอดแต่ละรอบกรอกเอง (รอบไหนไม่มี เว้นว่าง = 0)
     const tripFill = false; // แบบ A (Korn 2 ธ.ค.): ไม่เติมตัวเลขเทาให้ วันไหนไม่มี = ว่าง
     const slots = it.kind === "รอบ" ? Array.from({ length: it.rc || Math.max(1, !saved && d >= lastDay ? lr.length : 1) }, () => "") : [];
-    const x = X.rows[it.name] = { id: null, amt: "", m: lastMethod(it.name), a: expDefaultAcc(it.name), n: tripFill ? String(usualTrips(it.name)) : "", rate: u ? u.rate : "", rounds: slots };
+    const x = X.rows[it.name] = { id: null, amt: "", m: lastMethod(it.name), a: expDefaultAcc(it.name), n: tripFill ? String(usualTrips(it.name)) : "", rate: u && it.kind !== "เที่ยว" ? u.rate : "", rounds: slots }; // 10 ล้อ (Korn 11 ธ.ค.): ไม่เติมราคาให้
     if (tripFill && num(x.n)) { x.pre = true; X.pre = true; } // ตัวเลขที่เติมให้ = ยังไม่บันทึก
   }
   // รายเดือน: บันทึกในเดือนนี้แล้วหรือยัง (วันไหนก็ได้ในเดือน)
@@ -2403,7 +2558,7 @@ function xSumHTML(X) {
   const labs = its.filter(it => it.kind === "ตัว");
   if (labs.length) { const n = labs.reduce((s, it) => s + Math.round(num(X.rows[it.name].n)), 0); out.push(line("ค่าทำ", n ? `<b>${fmtN(n)}</b> ตัว` : "", T["ค่าทำ"])); }
   const cars = its.filter(it => xCatOf(it) === "ค่ารถ");
-  if (cars.length) out.push(line("ค่ารถ", cars.map(it => { const x = X.rows[it.name], c = it.kind === "รอบ" ? (x.rounds || []).filter(v => num(v)).length : num(x.n);
+  if (cars.length) out.push(line("ค่ารถ", cars.map(it => { const x = X.rows[it.name], c = it.kind === "รอบ" ? (x.rounds || []).filter(v => num(v)).length : unitN(it, x);
     return c ? `${esc(xShort(it).replace(/^รถ\s*/, ""))} <b>${fmtN(c)}</b> ${it.kind}` : ""; }).filter(Boolean).join(" · "), T["ค่ารถ"]));
   if (T.Other) out.push(line("Other", "", T.Other));
   if (T.Monthly) out.push(line("Monthly", "", T.Monthly));
@@ -2411,29 +2566,34 @@ function xSumHTML(X) {
   return `<div class="xsum" id="xsum">${out.join("")}</div>`;
 }
 // แถวบัญชีแบ่งจ่าย (เฉพาะตอนหลังบ้านยังไม่มีค้างจ่าย) ใต้แถวนั้น
+// ฟาร์มที่ซื้อ (Korn 11 ธ.ค.): เลือกใต้ประเภทหมู · ครั้งหน้าขึ้นฟาร์มเดิมของประเภทนั้นให้ · "＋ ฟาร์มใหม่" เพิ่มเข้า Settings › Farm ให้เลย
+const srcSel = (p, k) => { const L = [...new Set([...farmSrc(), ...(p.src ? [p.src] : [])])];
+  return `<select class="xin xsrc${p.src ? "" : " none"}" data-xp="${k}" data-f="src" aria-label="${esc(p.farm || "หมู")} ซื้อจากฟาร์ม">${p.src ? "" : `<option value="" selected>เลือก</option>`}${L.map(f => `<option ${f === p.src ? "selected" : ""}>${esc(f)}</option>`).join("")}<option value="__new">＋ ฟาร์มใหม่</option></select>`; };
+// ค่าที่จำไว้ / ราคาล่าสุด (Korn 11 ธ.ค.): ตัวเล็กในแถวเดียวกัน ไม่เพิ่มแถว · แตะ = ใส่ให้ ไม่เติมเอง
+const xUse = (act, attrs, v, id, cls) => `<button type="button" class="xuse${cls ? " " + cls : ""}" data-act="${act}" ${attrs} id="${id}">ใช้ ${fmtN(num(v))}</button>`;
 const xSplitRow = (a, amt, act, k) => { const h = splitBox(a, amt, act, k); return h ? `<tr class="s"><td colspan="5">${h}</td></tr>` : ""; };
 function dxHTML(X) {
   const its = dayItems(), mons = monthItems(), T = xCatTotals(X), R = [];
   const amtTd = (id, v) => `<td class="c amt" id="${id}">${v ? money(v) : ""}</td>`;
-  const pigRows = (it, i) => X.pigs[it.name].map((p, j) => { const k = `${i}.${j}`, kid = `${i}-${j}`, lp = pigLastPrice(it.name, p.farm);
-    return `<tr><td>${p.newFarm ? `<input class="xin xl" data-xp="${k}" data-f="farm" value="${esc(p.farm)}" placeholder="ชื่อประเภทใหม่" aria-label="ชื่อประเภทหมูใหม่">`
-        : `<select class="xin xl" data-xp="${k}" data-f="farm" aria-label="ประเภทหมู">${p.farm ? "" : `<option value="" selected>เลือก</option>`}${[...new Set([...farmNames(it.name), ...(p.farm ? [p.farm] : [])])].map(f => `<option ${f === p.farm ? "selected" : ""}>${esc(f)}</option>`).join("")}<option value="__new">＋ ประเภทใหม่</option></select>`}${mBtn("xPm", k, p.m, p.a, pigAmt(p))}</td>
+  const pigRows = (it, i) => X.pigs[it.name].map((p, j) => { const k = `${i}.${j}`, kid = `${i}-${j}`, lp = pigLastPrice(it.name, p.farm, p.src);
+    return `<tr><td><span class="xpf">${p.newFarm ? `<input class="xin xl" data-xp="${k}" data-f="farm" value="${esc(p.farm)}" placeholder="ชื่อประเภทใหม่" aria-label="ชื่อประเภทหมูใหม่">`
+        : `<select class="xin xl" data-xp="${k}" data-f="farm" aria-label="ประเภทหมู">${p.farm ? "" : `<option value="" selected>เลือก</option>`}${[...new Set([...farmNames(it.name), ...(p.farm ? [p.farm] : [])])].map(f => `<option ${f === p.farm ? "selected" : ""}>${esc(f)}</option>`).join("")}<option value="__new">＋ ประเภทใหม่</option></select>`}${srcSel(p, k)}</span>${mBtn("xPm", k, p.m, p.a, pigAmt(p))}</td>
       <td class="c"><span class="xq2"><input class="xin" data-xp="${k}" data-f="n" inputmode="numeric" value="${esc(p.n)}" aria-label="${esc(p.farm || "หมู")} จำนวนตัว"><span class="u">ตัว</span></span></td>
       <td class="c"><input class="xin" data-xp="${k}" data-f="kg" inputmode="decimal" value="${esc(p.kg)}" aria-label="${esc(p.farm || "หมู")} กิโล"></td>
-      <td class="c"><input class="xin" data-xp="${k}" data-f="p" inputmode="decimal" value="${esc(p.p)}" aria-label="${esc(p.farm || "หมู")} บาทต่อกิโล"></td>
+      <td class="c"><input class="xin" data-xp="${k}" data-f="p" inputmode="decimal" value="${esc(p.p)}" aria-label="${esc(p.farm || "หมู")} บาทต่อกิโล">${!num(p.p) && lp ? xUse("xPrice", `data-k="${k}"`, lp, `xps${kid}`) : ""}</td>
       ${amtTd(`xpa${kid}`, pigAmt(p))}</tr>
-      ${!num(p.p) && lp ? `<tr class="s" id="xps${kid}"><td colspan="5"><button type="button" class="link small" data-act="xPrice" data-k="${k}">ใช้ราคา ${fmtN(num(lp))}</button></td></tr>` : ""}${num(p.disc) ? `<tr class="s"><td colspan="5"><span class="small pencil">ส่วนลดจากฟาร์ม ${money(num(p.disc))}</span> <button type="button" class="link small" data-act="xDiscDel" data-k="${k}">เอาออก</button></td></tr>` : ""}${xSplitRow(p.a, pigAmt(p), "xPm", k)}`; }).join("")
+      ${num(p.disc) ? `<tr class="s"><td colspan="5"><span class="small pencil">ส่วนลดจากฟาร์ม ${money(num(p.disc))}</span> <button type="button" class="link small" data-act="xDiscDel" data-k="${k}">เอาออก</button></td></tr>` : ""}${xSplitRow(p.a, pigAmt(p), "xPm", k)}`; }).join("")
     + `<tr class="add"><td colspan="5"><button type="button" class="link small" data-act="xPadd" data-i="${i}">＋ ประเภทหมู</button>${X.legacy ? ` <span class="sm in">ค่าหมูจากหน้าซื้อหมูเดิม</span>` : ""}</td></tr>`;
   // ค่าทำ / 10 ล้อ: จำนวน × ราคา (กก. ไม่ใช้ รวมเข้ากับช่องราคา) · ค่าจ้างทำ: แตะชื่อ = ดูว่านับใครบ้าง
   const unitRows = (it, i) => { const x = X.rows[it.name], lab = it.kind === "ตัว";
     return `<tr><td>${lab ? `<button type="button" class="xlab" data-act="labOpen" data-i="${i}">${esc(xShort(it))}</button>` : `<span class="xnm">${esc(xShort(it))}</span>`}${mBtn("xM", i, x.m, x.a, rowAmt(it, x))}</td>
-      <td class="c"><span class="xq2"><input class="xin" data-xr="${i}" data-f="n" inputmode="numeric" value="${esc(x.n)}" aria-label="${esc(it.name)} จำนวน${it.kind}"><span class="u">${it.kind}</span></span></td>
-      <td class="c half" colspan="2"><input class="xin" data-xr="${i}" data-f="rate" inputmode="decimal" value="${esc(x.rate)}" aria-label="${esc(it.name)} บาทต่อ${it.kind}"></td>
+      <td class="c"><span class="xq2"><input class="xin${it.kind === "เที่ยว" ? " d1" : ""}" data-xr="${i}" data-f="n" inputmode="numeric" value="${esc(x.n)}"${it.kind === "เที่ยว" ? ' placeholder="1"' : ""} aria-label="${esc(it.name)} จำนวน${it.kind}"><span class="u">${it.kind}</span></span></td>
+      <td class="c half" colspan="2"><input class="xin" data-xr="${i}" data-f="rate" inputmode="decimal" value="${esc(x.rate)}" aria-label="${esc(it.name)} บาทต่อ${it.kind}">${!num(x.rate) && memOf(it, 0) ? xUse("xUse", `data-i="${i}"`, memOf(it, 0), `xus${i}`) : ""}</td>
       ${amtTd(`xa${i}`, rowAmt(it, x))}</tr>${xSplitRow(x.a, rowAmt(it, x), "xM", i)}`; };
   // รถกระบะ (Korn 3 ธ.ค.): 1 บรรทัดต่อรอบ มีเลขรอบ ย้อนดูได้ว่ารอบไหนเท่าไร · รอบว่างไม่บันทึก
   const roundRows = (it, i) => { const x = X.rows[it.name], RR = x.rounds.length ? x.rounds : [""], f = RR.filter(v => num(v)).length;
     return `<tr><td><span class="xnm">${esc(xShort(it))}</span>${mBtn("xM", i, x.m, x.a, rowAmt(it, x))}</td><td class="c muted" colspan="3" id="xrn${i}">${f ? `${f} รอบ` : ""}</td>${amtTd(`xa${i}`, rowAmt(it, x))}</tr>
-      ${RR.map((v, j) => `<tr class="s"><td colspan="4">${esc(roundName(it, j))}</td><td class="c"><input class="xin" data-xr="${i}" data-f="r" data-j="${j}" inputmode="decimal" value="${esc(v)}" aria-label="${esc(it.name)} ${esc(roundName(it, j))}"></td></tr>`).join("")}${xSplitRow(x.a, rowAmt(it, x), "xM", i)}`; };
+      ${RR.map((v, j) => `<tr class="s"><td colspan="4">${esc(roundName(it, j))}${!num(v) && memOf(it, j) ? xUse("xUse", `data-i="${i}" data-j="${j}"`, memOf(it, j), `xus${i}-${j}`, "in") : ""}</td><td class="c"><input class="xin" data-xr="${i}" data-f="r" data-j="${j}" inputmode="decimal" value="${esc(v)}" aria-label="${esc(it.name)} ${esc(roundName(it, j))}"></td></tr>`).join("")}${xSplitRow(x.a, rowAmt(it, x), "xM", i)}`; };
   const amtRow = (it, i) => { const x = X.rows[it.name];
     return `<tr><td><span class="xnm">${esc(it.name)}</span>${mBtn("xM", i, x.m, x.a, rowAmt(it, x))}</td><td colspan="3"></td>
       <td class="c"><input class="xin" data-xr="${i}" data-f="amt" inputmode="decimal" value="${esc(x.amt)}" aria-label="${esc(it.name)} บาท"></td></tr>${xSplitRow(x.a, rowAmt(it, x), "xM", i)}`; };
@@ -2482,8 +2642,8 @@ function dxInput(t) {
   const its = dayItems(), f = t.dataset.f;
   if (t.dataset.xp) { const [i, j] = t.dataset.xp.split(".").map(Number), p = X.pigs[its[i].name][j]; p[f] = t.value; if (f === "p") p.pAuto = false;
     const pa = $(`#xpa${i}-${j}`); if (pa) pa.textContent = pigAmt(p) ? money(pigAmt(p)) : ""; const ps = $(`#xps${i}-${j}`); if (ps && num(p.p)) ps.remove(); }
-  else if (t.dataset.xr && f === "r") { const x = X.rows[its[+t.dataset.xr].name]; if (!x.rounds.length) x.rounds = [""]; x.rounds[+t.dataset.j] = t.value; }
-  else if (t.dataset.xr) { const it = its[+t.dataset.xr]; X.rows[it.name][f] = t.value; if (it.kind === "ตัว" && f === "n") X.labTouched[it.name] = true; }
+  else if (t.dataset.xr && f === "r") { const x = X.rows[its[+t.dataset.xr].name]; if (!x.rounds.length) x.rounds = [""]; x.rounds[+t.dataset.j] = t.value; const u = $(`#xus${t.dataset.xr}-${t.dataset.j}`); if (u && num(t.value)) u.remove(); }
+  else if (t.dataset.xr) { const it = its[+t.dataset.xr]; X.rows[it.name][f] = t.value; if (it.kind === "ตัว" && f === "n") X.labTouched[it.name] = true; if (f === "rate") { const u = $(`#xus${t.dataset.xr}`); if (u && num(t.value)) u.remove(); } }
   else if (t.dataset.xmo) X.mon[monthItems()[+t.dataset.xmo].name].amt = t.value;
   else if (t.dataset.xe) X.extra[+t.dataset.xe].amt = t.value;
   X.dirty = true; X.err = "";
@@ -2520,8 +2680,10 @@ function renderLab() {
 }
 function closeLab() { const m = $("#modal"); S.labI = null; m.hidden = true; m.innerHTML = ""; m.classList.remove("ask"); }
 // ป้ายข้างยอดรวม: ยังไม่บันทึก (ส้ม) · รอส่ง (เน็ตหลุด) · บันทึกแล้ว
+// ค่าจ้างทำที่แอปนับให้จากหน้าขาย แต่ยังไม่เคยบันทึก (รีวิว 11 ธ.ค.: เดิมขึ้น "บันทึกแล้ว" ทั้งที่ค่าจ้างทำยังไม่ได้ลง)
+const dxAutoPend = () => { const X = S.dx; return !!X && dayItems().some(it => it.kind === "ตัว" && !X.labTouched[it.name] && !X.rows[it.name].id && rowAmt(it, X.rows[it.name]) > 0.004); };
 function stampHTML(all) {
-  if (expDirty()) return `<span class="stamp warn" id="dxStamp">ยังไม่ได้บันทึก</span>`;
+  if (expDirty() || dxAutoPend()) return `<span class="stamp warn" id="dxStamp">ยังไม่ได้บันทึก</span>`;
   if (S.outbox.some(x => x.k === "exp" && x.exp && x.exp.date === S.date)) return `<span class="stamp warn" id="dxStamp">รอส่ง</span>`;
   return all.length ? `<span class="stamp" id="dxStamp">บันทึกแล้ว</span>` : `<span id="dxStamp"></span>`;
 }
@@ -2540,7 +2702,10 @@ async function dxSave() {
     if (it.kind === "หมู") X.pigs[it.name].forEach(p => {
       // Order (Korn 9 ธ.ค.): สั่งหมูจากฟาร์มวันนี้ มาส่งพรุ่งนี้ = ใส่จำนวนตัวไว้ก่อน กก./ราคาใส่ตอนหมูมาส่ง
       if (num(p.kg) && !num(p.p)) errs.push(`${it.name} ใส่ราคาต่อกิโล`);
-      if ((pigAmt(p) || num(p.n)) && !String(p.farm).trim()) errs.push(`${it.name} เลือกฟาร์ม`);
+      // รีวิว 11 ธ.ค.: มีราคาแต่ไม่มี กก. เคยหายเงียบ หรือกลายเป็น Order ยอด 0
+      if (num(p.p) && !num(p.kg)) errs.push(`${String(p.farm).trim() || it.name} ใส่ กก.`);
+      if ((pigAmt(p) || num(p.n)) && !String(p.farm).trim()) errs.push(`${it.name} เลือกประเภทหมู`);
+      if ((pigAmt(p) || num(p.n)) && !p.id && !cleanFarm(p.src)) errs.push(`${String(p.farm).trim() || it.name} เลือกฟาร์ม`); // แถวเก่าที่บันทึกก่อนมีฟาร์ม ไม่บังคับ
       const pk = num(p.n) ? num(p.kg) / num(p.n) : 0; // หมูตัวละ 40–250 กก. นอกนี้น่าจะพิมพ์ผิดช่อง
       if (num(p.kg) && num(p.n) && (pk < 40 || pk > 250)) odd.push(`${String(p.farm).trim() || it.name} ${fmtN(num(p.n), 0)} ตัว ${fmtN(num(p.kg), 0)} กก. = ตัวละ ${fmtN(pk, 1)} กก.`);
     });
@@ -2550,7 +2715,7 @@ async function dxSave() {
   if (!E.id && (eCat || eAmt) && !(eCat && eAmt)) errs.push(!eCat ? "อื่นๆ ใส่ว่าค่าอะไร" : "อื่นๆ ใส่ยอด");
   if (E.id && !eCat) errs.push("อื่นๆ ใส่ว่าค่าอะไร");
   // แบ่งจ่ายหลายบัญชี: ยอดที่ใส่แต่ละบัญชีรวมกันต้องเท่ายอดของแถว (Korn 1 ธ.ค.: กรอกเองทุกบัญชี)
-  if (accOn()) {
+  if (accOn() && !payMode()) { // โหมดจ่ายแยก: หน้านี้ไม่ได้เลือกบัญชี การจ่ายเดิมปรับตามยอดใหม่เอง (รีวิว 11 ธ.ค.: แก้ กก. แถวที่จ่ายหลายบัญชีแล้วบันทึกไม่ได้)
     const chk = (lab, a, amt) => { const d = splitGap(a, amt); if (d) errs.push(`${lab} แบ่งจ่ายรวม ${money(r2(amt - d))} ไม่เท่ากับ ${money(amt)} (${d > 0 ? "ขาด" : "เกิน"} ${money(Math.abs(d))})`); };
     for (const it of its) {
       if (it.kind === "หมู") X.pigs[it.name].forEach(p => chk(`${it.name}${p.farm ? " · " + p.farm : ""}`, p.a, pigAmt(p)));
@@ -2579,6 +2744,15 @@ async function dxSave() {
       notes.push(`${cat}: ${money(old.amount)} → ${money(amount)}`);
       ops.push(expApplyPays({ ...old, cat, desc, amount: r2(amount) }, paysOf(old))); return;
     }
+    // รีวิว 11 ธ.ค.: แก้ยอดแถวที่จ่ายครบแล้ว = ส่วนที่จ่ายไปคงเดิม ส่วนเพิ่มขึ้นเป็นรอจ่าย (เดิมนับว่าจ่ายครบเงียบๆ ยอดบัญชีเลยไม่ตรง) · ยอดลด = ตัดส่วนที่จ่ายเกินออก
+    if (PM && amount > 0.004 && old && !expUnpaid(old) && Math.abs(num(old.amount) - amount) > 0.004 && partReady()) {
+      const M = expAccMap(old);
+      if (Object.keys(M).length && Object.keys(M).every(k => accById(k))) {
+        const more = r2(amount - num(old.amount));
+        notes.push(`${cat}: ${money(old.amount)} → ${money(amount)}${more > 0 ? ` (จ่ายแล้ว ${money(old.amount)} · รอจ่ายเพิ่ม ${money(more)})` : ""}`);
+        ops.push(expApplyPays({ ...old, cat, desc, amount: r2(amount) }, [{ d: expPayDate(old), o: M }])); return;
+      }
+    }
     if (PM && amount > 0.004) {
       const keep = old ? { method: old.method || UNPAID, acct: old.acct || "", paid: old.paid || "" } : { method: UNPAID, acct: "", paid: "" };
       if (keep.acct && isSplit(keep.acct) && Math.abs(num(old.amount) - amount) > 0.004) { const L = splitList(keep.acct); L[L.length - 1].v = ""; keep.acct = splitStr(splitAmounts(L.map(x => `${x.id}=${x.v}`).join("|"), amount)); }
@@ -2606,7 +2780,7 @@ async function dxSave() {
       ids.slice((x.rounds || []).length).forEach(id => id && put(id, it.name, "", 0));
     }
     else { const x = X.rows[it.name], R0 = (x.rounds || []).map(v => r2(num(v))); while (R0.length && !R0[R0.length - 1]) R0.pop(); const R = R0.filter(v => v > 0);
-      put(x.id, it.name, it.kind === "ยอด" ? "" : it.kind === "รอบ" ? `${R.length} รอบ: ${R0.join(" + ")}` : `${r2(num(x.n))} ${it.kind} × ${r2(num(x.rate))} บาท${it.kind === "ตัว" ? labExTxt(X) : ""}`, rowAmt(it, x), x.m, null, x.a); }
+      put(x.id, it.name, it.kind === "ยอด" ? "" : it.kind === "รอบ" ? `${R.length} รอบ: ${R0.join(" + ")}` : `${r2(unitN(it, x))} ${it.kind} × ${r2(num(x.rate))} บาท${it.kind === "ตัว" ? labExTxt(X) : ""}`, rowAmt(it, x), x.m, null, x.a); }
   }
   // ฟาร์มชื่อใหม่ที่พิมพ์ในค่าหมู เพิ่มเข้ารายชื่อฟาร์มในตั้งค่าให้
   const newFarms = [...new Set(its.filter(it => it.kind === "หมู").flatMap(it => X.pigs[it.name]).filter(p => pigAmt(p)).map(p => String(p.farm).trim()))].filter(n => n && !S.farms.some(f => f.name === n));
@@ -2661,32 +2835,28 @@ function newExpDraft() { const a = accOn() ? expDefaultAcc("") : ""; return with
 /* บล็อก "ยังไม่ได้โอน" บนสุดของหน้ารายจ่าย (v3.31): ทุกอย่างที่บันทึกแล้วแต่ยังไม่จ่าย ถึงวันที่ดูอยู่
    แต่ละแถวเลือกบัญชีเองทุกครั้ง (ไม่จำ เพราะบัญชีวนสลับกันจ่าย) แบ่งหลายบัญชีได้ · กดบันทึก = แถวที่เลือกบัญชีแล้วจ่ายวันนี้ แถวที่ไม่เลือกค้างต่อ */
 // รายการค้างจ่าย แยกหมวด · แถวละเจ้า "จ่าย ›" (upTo = นับถึงวันไหน · acc = เปิดจากหน้าบัญชี ติ๊กบัญชีนั้นไว้ให้)
-// ค้างวันเดียว = รายละเอียดของวันนั้น (ตัว · กก. × ราคา) · หลายวัน = รวมจำนวนตัว
+// Korn 11 ธ.ค.: แถวค้างจ่ายบอกแค่ วัน · จำนวน (ตัว/เที่ยว/รอบ) · กก. × ราคา ดูในหน้าต่างจ่าย · ตัดบรรทัด "จ่ายล่าสุด" ออก
+// ค้างวันเดียว = จำนวนของวันนั้น · หลายวัน = รวมจำนวนตัว
 function oweDet(g) {
   const es = g.rows.map(r => S.expenses.find(e => e.id === r.id)).filter(Boolean);
   if (es.length && es.every(e => roundOne(e.desc))) { const js = [...new Set(es.map(e => roundOne(e.desc).j + 1))].sort((a, b) => a - b); return new Set(es.map(e => e.date)).size === 1 ? `รอบ ${js.join(", ")}` : `${es.length} รอบ`; }
-  if (es.length === 1) return expDetail(es[0]);
+  if (es.length === 1) { const e = es[0], p = pigParse(e.desc), u = p ? null : String(e.desc || "").match(unitRe); return p ? (num(p.n) ? `${fmtN(num(p.n), 0)} ตัว` : "") : u ? `${fmtN(num(u[1]), 0)} ${u[2]}` : ""; }
   const n = es.reduce((s, e) => { const p = pigParse(e.desc); return s + (p ? num(p.n) : 0); }, 0);
   return n ? `รวม ${fmtN(n, 0)} ตัว` : "";
 }
-// จ่ายล่าสุดของเจ้านี้ (วัน · ยอด · บัญชี)
-function oweLast(g) {
-  const ids = new Set(S.expenses.filter(e => oweKeyOf(e) === g.key).map(e => e.id)), F = accFlows().filter(x => x.kind === "exp" && ids.has(x.eid));
-  if (!F.length) return ""; const d = F.reduce((m, x) => x.d > m ? x.d : m, ""), L = F.filter(x => x.d === d);
-  return `จ่ายล่าสุด ${thShort(d)} จาก ${[...new Set(L.map(x => accName(x.acc)))].join(" + ")}`;
-}
-const oweKeyOf = e => { const pc = new Set(expItems().filter(x => x.kind === "หมู").flatMap(x => [x.name, ...x.alias])), c = catName(e.cat || "อื่นๆ"), p = pc.has(e.cat) ? pigParse(e.desc) : null; return p && p.farm ? `${c} · ${p.farm}` : c; };
+const oweKeyOf = e => { const pc = new Set(expItems().filter(x => x.kind === "หมู").flatMap(x => [x.name, ...x.alias])), c = catName(e.cat || "อื่นๆ"), p = pc.has(e.cat) ? pigParse(e.desc) : null; return pigPayee(p) ? `${c} · ${pigPayee(p)}` : c; };
 // History ของที่จ่ายไปแล้ว (ปิดไว้ก่อน แตะเปิด) · ใหม่สุดก่อน
 function payHistHTML() {
-  if (!S.poHist) return `<button type="button" class="link small" data-act="poHist">Payment history ›</button>`;
-  const F = accFlows().filter(x => x.kind === "exp" && x.amt < 0).sort((a, b) => a.d < b.d ? 1 : a.d > b.d ? -1 : 0), N = S.poHistN || 40, shown = F.slice(0, N);
+  // Korn 12 ธ.ค.: เปิดไว้เลย เห็นรายการจ่ายล่าสุดทันที (ไม่ต้องแตะ "Payment history ›") · 15 รายการ แล้ว "ดูเพิ่ม"
+  const F = accFlows().filter(x => x.kind === "exp" && x.amt < 0).sort((a, b) => a.d < b.d ? 1 : a.d > b.d ? -1 : (b.t || "") < (a.t || "") ? -1 : (b.t || "") > (a.t || "") ? 1 : 0), N = S.poHistN || 15, shown = F.slice(0, N);
   let html = "", lastD = "";
   for (const x of shown) {
     if (x.d !== lastD) { html += `<div class="ahd">${dowS(parseISO(x.d).getDay())} ${thShort(x.d)}</div>`; lastD = x.d; }
-    const e = S.expenses.find(y => y.id === x.eid), nm = e ? (pigParse(e.desc) || {}).farm || x.label : x.label;
-    html += `<div class="atx"><span class="atn">${esc(nm)}<span class="small pencil">${esc(accName(x.acc))} · ${esc(x.sub)}</span></span><span class="atv"><b class="c-out">${money(Math.abs(x.amt))}</b></span></div>`;
+    const e = S.expenses.find(y => y.id === x.eid), nm = e ? pigPayee(pigParse(e.desc)) || x.label : x.label;
+    // Korn 11 ธ.ค.: บอกเวลาที่กดจ่าย · แตะ = ดูรายละเอียด / ยกเลิกการจ่าย
+    html += `<button type="button" class="atx tap" data-act="payInfo" data-eid="${esc(x.eid)}" data-d="${x.d}" data-t="${esc(x.t || "")}"><span class="atn">${esc(nm)}<span class="small pencil">${x.t ? `${hmTxt(x.t)} · ` : ""}${esc(accName(x.acc))} · ${esc(x.sub)}</span></span><span class="atv"><b class="c-out">${money(Math.abs(x.amt))}</b></span></button>`;
   }
-  return `<div class="asec"><span>Payment history</span><button type="button" class="link small" data-act="poHist">ปิด</button></div>
+  return `<div class="asec"><span>Payment history</span><span class="small pencil" style="font-weight:400;letter-spacing:0">แตะเพื่อดู / ยกเลิก</span></div>
     <div class="atxl">${html || `<p class="note">ยังไม่มีรายการจ่าย</p>`}</div>
     ${F.length > N ? `<button type="button" class="btn amore" data-act="poHistMore">ดูเพิ่ม (${F.length - N})</button>` : ""}`;
 }
@@ -2694,7 +2864,7 @@ function oweListHTML(G, upTo, acc) {
   const C = new Map();
   for (const g of G) { if (!C.has(g.cat)) C.set(g.cat, []); C.get(g.cat).push(g); }
   return `<div class="xbox xowe">${[...C].map(([c, L]) => `<div class="xoc"><span>${esc(c)}</span></div>
-      ${L.map(g => { const late = g.days.some(d => d < addDays(todayISO(), -1)); return `<div class="xorow2"><span class="xn">${esc(g.name)}<span class="xsm${late ? " xlate" : ""}">${late ? "ค้าง " : ""}${esc(oweDays(g.days))}${oweDet(g) ? ` · ${esc(oweDet(g))}` : ""}</span>${oweLast(g) ? `<span class="xsm">${esc(oweLast(g))}</span>` : ""}</span>
+      ${L.map(g => { const late = g.days.some(d => d < addDays(todayISO(), -1)); return `<div class="xorow2"><span class="xn">${esc(g.name)}<span class="xsm${late ? " xlate" : ""}">${late ? "ค้าง " : ""}${esc(oweDays(g.days))}${oweDet(g) ? ` · ${esc(oweDet(g))}` : ""}</span></span>
         <b class="xa num">${money(g.total)}</b><button type="button" class="btn xpay" data-act="xpOpen" data-k="${esc(g.key)}" data-u="${upTo}"${acc ? ` data-a="${esc(acc)}"` : ""}>จ่าย ›</button></div>`; }).join("")}`).join("")}</div>`;
 }
 // หน้า Expense (Korn 9 ธ.ค. ข้อ 5.2): บันทึกอย่างเดียว · ค้างจ่ายเหลือบรรทัดเดียว แตะไปจ่ายที่แท็บรับ/จ่าย
@@ -2752,9 +2922,9 @@ function itemsEditHTML() {
     <div class="xbox">
       ${L.map((x, i) => `<div class="xitem xedit"><input class="xin xname" data-ie="${i}" value="${esc(x.name)}" placeholder="ชื่อหัวข้อ" aria-label="ชื่อหัวข้อ">
         <div class="xpt">${CORE_KINDS.includes(x.kind) && x.orig ? `<span class="xkfix pencil">${esc(EXP_KINDS[x.kind])}</span>` : `<select class="xin xkind" data-iek="${i}" aria-label="แบบ">${Object.entries(EXP_KINDS).filter(([k]) => !CORE_KINDS.includes(k)).map(([k, v]) => `<option value="${k}" ${x.kind === k ? "selected" : ""}>${v}</option>`).join("")}</select>`}
-        <button type="button" class="xmv" data-act="itemUp" data-i="${i}" ${i ? "" : "disabled"} aria-label="เลื่อนขึ้น">↑</button>${CORE_KINDS.includes(x.kind) && x.orig ? "" : `<button type="button" class="xdel" data-act="itemDel" data-i="${i}" aria-label="ลบหัวข้อ">✕</button>`}</div>${x.kind === "รอบ" ? roundsEditHTML(x, i) : ""}</div>`).join("")}
+        <button type="button" class="xmv" data-act="itemUp" data-i="${i}" ${i ? "" : "disabled"} aria-label="เลื่อนขึ้น">↑</button>${CORE_KINDS.includes(x.kind) && x.orig ? "" : `<button type="button" class="xdel" data-act="itemDel" data-i="${i}" aria-label="ลบหัวข้อ">✕</button>`}</div>${x.kind === "รอบ" ? roundsEditHTML(x, i) : x.kind === "เที่ยว" ? memEditHTML(x, i) : ""}</div>`).join("")}
       <button type="button" class="link small" data-act="itemAdd">＋ เพิ่มหัวข้อ</button>
-      <p class="note">แตะชื่อเพื่อเปลี่ยน · รายการเก่ายังนับรวมหัวข้อเดิม</p>
+      <p class="note">แตะชื่อเพื่อเปลี่ยน · รายการเก่ายังนับรวมหัวข้อเดิม · จำค่า = ขึ้น "ใช้ 1,500" ให้แตะในหน้า Expense</p>
       <div class="err" id="ieErr" hidden></div>
       <div class="xact"><button class="btn solid" data-act="itemsSave">บันทึก</button><button class="btn" data-act="itemsCancel">ยกเลิก</button></div>
     </div>`;
@@ -2762,13 +2932,17 @@ function itemsEditHTML() {
 // รอบของหัวข้อแบบ "รอบ": ชื่อแต่ละรอบ (ว่าง = รอบ N) · เพิ่ม/ลบได้
 function roundsEditHTML(x, i) {
   const rn = x.rn || [];
-  return `<div class="xrlist"><span class="lbl">รอบ (${rn.length})</span>${rn.map((v, j) => `<div class="xrline"><span class="pencil">รอบ ${j + 1}</span><input class="xin" data-ier="${i}.${j}" value="${esc(v)}" placeholder="ชื่อ (ไม่ใส่ก็ได้)" maxlength="30" aria-label="ชื่อรอบ ${j + 1}">${rn.length > 1 ? `<button type="button" class="xdel" data-act="itemRdel" data-k="${i}.${j}" aria-label="ลบรอบ ${j + 1}">✕</button>` : ""}</div>`).join("")}
+  return `<div class="xrlist"><div class="xrh"><span class="lbl">รอบ (${rn.length})</span><span class="xvh${rn.length > 1 ? " wdel" : ""}">จำค่า</span></div>${rn.map((v, j) => `<div class="xrline"><span class="pencil">รอบ ${j + 1}</span><input class="xin" data-ier="${i}.${j}" value="${esc(v)}" placeholder="ชื่อ (ไม่ใส่ก็ได้)" maxlength="30" aria-label="ชื่อรอบ ${j + 1}"><input class="xin xv" data-iev="${i}.${j}" inputmode="decimal" value="${esc((x.rv || [])[j] || "")}" placeholder="บาท" aria-label="จำค่า รอบ ${j + 1}">${rn.length > 1 ? `<button type="button" class="xdel" data-act="itemRdel" data-k="${i}.${j}" aria-label="ลบรอบ ${j + 1}">✕</button>` : ""}</div>`).join("")}
     <button type="button" class="link small" data-act="itemRadd" data-i="${i}">＋ เพิ่มรอบ</button></div>`;
+}
+// จำค่าของหัวข้อแบบเที่ยว (10 ล้อ): ไม่เติมให้เอง ขึ้นเป็นตัวเล็ก "ใช้ X" ในหน้า Expense ให้แตะ
+function memEditHTML(x, i) {
+  return `<div class="xrlist"><div class="xrline"><span class="pencil">จำค่า</span><input class="xin xv" data-iev="${i}.0" inputmode="decimal" value="${esc((x.rv || [])[0] || "")}" placeholder="บาท" aria-label="จำค่า ${esc(x.name)} บาทต่อเที่ยว"><span class="xvu">บาท / เที่ยว</span></div></div>`;
 }
 async function itemsSave() {
   // เปลี่ยนชื่อ = จำชื่อเดิมไว้ (alias) รายการเก่ายังนับเป็นหัวข้อนี้ ไม่หลุดไปอยู่ "อื่นๆ"
   const L = S.itemsEdit.map(x => { const name = String(x.name).replace(/[,|/]/g, " ").trim();
-    return { name, kind: x.kind, rc: x.kind === "รอบ" ? (x.rn || []).length : 0, rn: x.rn || [], alias: [...new Set([...(x.alias || []), ...(x.orig && x.orig !== name ? [x.orig] : [])])].filter(a => a !== name) }; }).filter(x => x.name);
+    return { name, kind: x.kind, rc: x.kind === "รอบ" ? (x.rn || []).length : 0, rn: x.rn || [], fl: x.fl || [], rv: x.rv || [], alias: [...new Set([...(x.alias || []), ...(x.orig && x.orig !== name ? [x.orig] : [])])].filter(a => a !== name) }; }).filter(x => x.name);
   const dup = L.find((x, i) => L.findIndex(y => y.name === x.name) !== i);
   if (dup) { const e = $("#ieErr"); e.textContent = `ชื่อ "${dup.name}" ซ้ำ`; e.hidden = false; return; }
   S.set.expenseCats = L.length ? L.map(catStr) : ["อื่นๆ|ยอด"];
@@ -2853,7 +3027,7 @@ function partDays(ob) {
 /** ค้างวันไหน แบบสั้น (Korn 30 พ.ย.): ค้างต่อกัน = ช่วง "ค้าง 28–30 พ.ย." ไม่ไล่ทีละวัน · วันที่จ่ายไปบางส่วน ต่อท้าย "(28 ยังไม่ครบ)"
  *  มีวันที่จ่ายครบแล้วคั่น = ไม่เกิน 3 วันบอกวันตรงๆ "ค้าง 14, 18 พ.ย." · มากกว่านั้น "ค้าง 7 วัน ตั้งแต่ 7 พ.ย." · ลูกค้ารวมบิลก็นับแบบเดียวกัน */
 // ข้อความสั้นที่ห้ามตัดขึ้นบรรทัดใหม่: เว้นวรรคแบบไม่ตัด + ห้ามตัดกลางคำ "ยังไม่ครบ"
-const nbr = s => s.replace(/ /g, " ").replace(/ยังไม่ครบ/g, "ยัง⁠ไม่⁠ครบ");
+const nbr = s => s.replace(/ /g, " ").replace(/ยังไม่ครบ/g, "ยัง⁠ไม่⁠ครบ").replace(/บางส่วน/g, "บาง⁠ส่วน");
 function owedSince(id, ob) {
   if (!ob.count) return "";
   const days = owedDays(ob), op = ob.bills.some(b => b.opening);
@@ -2863,8 +3037,8 @@ function owedSince(id, ob) {
   const open = new Set(days), solid = S.dates.every(d => d < first || d > last || !inBooks(d) || !lineTotals(lineOf("sale", d, id)).amt || open.has(d));
   const head = op ? "ค้างยกมา + " : "ค้าง ";
   const part = partDays(ob).filter(d => open.has(d));
-  if (days.length === 1) return `${head}${nbr(thShort(first) + (part.length ? " ยังไม่ครบ" : ""))}`;
-  const pt = part.length ? " " + nbr(`(${part.map(d => d.slice(0, 7) === last.slice(0, 7) ? String(+d.slice(8)) : thShort(d)).join(", ")} ยังไม่ครบ)`) : "";
+  if (days.length === 1) return `${head}${nbr(thShort(first) + (part.length ? " (บางส่วน)" : ""))}`;
+  const pt = part.length ? " " + nbr(`(${part.map(d => d.slice(0, 7) === last.slice(0, 7) ? String(+d.slice(8)) : thShort(d)).join(", ")} บางส่วน)`) : "";
   if (solid) return `${head}${dRange(first, last)}${pt}`;
   if (days.length <= 3) return head + (days.every(d => d.slice(0, 7) === first.slice(0, 7)) ? days.slice(0, -1).map(d => +d.slice(8)).join(", ") + ", " + thShort(last) : days.map(thShort).join(", ")) + pt;
   return `${head}${days.length} วัน ตั้งแต่ ${thShort(first)}`; // แบบนี้ยาวอยู่แล้ว ไม่ต่อ "(ยังไม่ครบ)" (รีวิว: ล้นทับยอด)
@@ -2883,10 +3057,61 @@ function lastPay(id) {
    เงินของแต่ละวันที่เลือกเก็บเป็นก้อน (allocBy) · เงินที่ไม่ได้เลือกวัน ตัดยอดเก่าสุดก่อน */
 function payLineOf(id, date) {
   const l = lineOf("sale", date, id);
-  return l ? clone(l) : { loads: [], paid: 0, disc: 0, method: "โอน", note: "" };
+  const o = l ? clone(l) : { loads: [], paid: 0, disc: 0, method: "โอน", note: "" }; delete o.rcMv; return o;
 }
 // รายการเดิมที่เอาเงินรับออก (ยอดขายวันนั้นยังอยู่)
-const withoutPay = l => { delete l.acct; return setAlloc(Object.assign(l, { paid: 0, disc: 0 }), []); };
+const withoutPay = l => { delete l.acct; delete l.rc; return setAlloc(Object.assign(l, { paid: 0, disc: 0 }), []); };
+/* ---------- เงินรับแยกก้อน (v3.39, Korn 12 ธ.ค.: โอนหลายรอบในวันเดียวต้องเห็นแยกกัน ไว้ audit เทียบกับแอปธนาคาร · ประวัติไม่ขึ้นว่า "แก้ไข") ----------
+   รายการขายของวันที่เงินเข้ายังเก็บยอดรวม (paid · disc · acct · allocBy) เหมือนเดิม การคิดยอดค้างไม่เปลี่ยน
+   + rc = เงินแต่ละก้อน [{ t: เวลาที่บันทึก "HHMMSS" (ใช้เป็นรหัสก้อน), a: รับ, d: ส่วนลด, ac: { บัญชี: ยอด }, g: วันที่เลือก [{k, a, d}], w: "จ่ายของวันที่…" ตอนบันทึก, m: ช่องทาง }]
+   ชีตคอลัมน์ Q (Code.gs SCHEMA 11) · ยอดที่ไม่อยู่ในก้อนไหน (ข้อมูลเก่า / เครื่องเวอร์ชันเก่า) = ก้อนเดิม t "" (Code.gs rcFull_ ทำแบบเดียวกัน) */
+const rcSum = (L, f) => r2(L.reduce((s, x) => s + num(x[f]), 0));
+function rcOf(l) {
+  const paid = r2(num(l && l.paid)), disc = r2(num(l && l.disc));
+  if (paid <= 0.004 && disc <= 0.004) return [];
+  let L = (Array.isArray(l.rc) ? l.rc : []).map(x => ({ t: String(x.t || ""), a: r2(num(x.a)), d: r2(num(x.d)), ac: cleanSplit(x.ac), w: String(x.w || ""), m: x.m || "",
+    g: (Array.isArray(x.g) ? x.g : []).map(y => ({ k: allocOf({ alloc: y.k }), a: r2(num(y.a)), d: r2(num(y.d)) })).filter(y => y.k.length && y.a > 0.004) })).filter(x => x.a > 0.004 || x.d > 0.004);
+  if (rcSum(L, "a") > paid + 0.004 || rcSum(L, "d") > disc + 0.004) L = []; // เครื่องเก่าแก้ลดจนไม่ตรง: ใช้ยอดรวมเป็นก้อนเดียว
+  const ra = r2(paid - rcSum(L, "a")), rd = r2(disc - rcSum(L, "d"));
+  if (ra > 0.004 || rd > 0.004) {
+    const lg = L.find(x => x.t === "");
+    if (lg) { lg.a = r2(lg.a + ra); lg.d = r2(lg.d + rd); }
+    else {
+      const ac = cleanSplit(l.acct); L.forEach(x => { for (const k in x.ac) ac[k] = r2((ac[k] || 0) - x.ac[k]); });
+      // วันที่เลือกของก้อนเดิม = ที่เลือกไว้ทั้งวัน หักส่วนของก้อนอื่น
+      const g = allocGroups(l).map(y => ({ ...y }));
+      L.forEach(x => x.g.forEach(y => { const s = g.find(z => z.k.join() === y.k.join()); if (s) { s.a = r2(s.a - y.a); s.d = r2(Math.max(0, s.d - y.d)); } }));
+      L.unshift({ t: "", a: ra, d: rd, ac: cleanSplit(ac), g: g.filter(y => y.a > 0.004), w: "", m: l.method || "" });
+    }
+  }
+  return L;
+}
+// ใส่ทุกก้อนกลับลงรายการ: ยอดรวม · บัญชี · วันที่เลือก คิดใหม่จากทุกก้อน
+function rcApply(l, L) {
+  L = L.filter(x => x.a > 0.004 || x.d > 0.004);
+  l.paid = rcSum(L, "a"); l.disc = rcSum(L, "d");
+  const ac = {}; L.forEach(x => { for (const k in x.ac) ac[k] = r2((ac[k] || 0) + x.ac[k]); });
+  if (Object.keys(ac).length) { l.acct = ac; l.method = methodOfSplit(ac); } else { delete l.acct; if (L.length) l.method = L[L.length - 1].m || l.method; }
+  setAlloc(l, L.flatMap(x => x.g));
+  if (L.length) l.rc = L.map(x => ({ t: x.t, a: x.a, d: x.d, ac: x.ac, g: x.g, w: x.w, m: x.m || l.method })); else delete l.rc;
+  return l;
+}
+// เวลาตอนนี้ "HHMMSS" ไม่ซ้ำกับก้อนอื่นของวันนั้น
+function rcStamp(L) {
+  const n = new Date(), t = [n.getHours(), n.getMinutes(), n.getSeconds()].map(x => String(x).padStart(2, "0")).join("");
+  let s = t; for (let i = 0; L.some(x => x.t === s); i++) s = t + "abcdefghij"[i % 10];
+  return s;
+}
+// ก้อนนี้เข้าบัญชีไหนเท่าไร (เหมือน lineAcct ของทั้งวัน)
+const rcAcct = x => lineAcct({ paid: x.a, acct: x.ac, method: x.m });
+const rcWhere = x => payWhere({ paid: x.a, acct: x.ac, method: x.m });
+// เงินก้อนนี้จ่ายของวันไหน: เทียบ "จ่ายแล้ว" ของแต่ละวัน ก่อน (B) กับหลัง (A) ใส่ก้อนนี้ · วันที่ยังเหลือค้าง = (บางส่วน)
+function rcCutText(A, B) {
+  const pb = {}, cut = {}, left = {};
+  for (const x of (B.trace || {}).debits || []) for (const d in x.dm) pb[d] = num((x.paidBy || {})[d]);
+  for (const x of (A.trace || {}).debits || []) for (const d in x.dm) { const p = num((x.paidBy || {})[d]), c = r2(p - (pb[d] || 0)); if (c > 0.004) cut[d] = c; left[d] = r2(num(x.dm[d]) - p); }
+  return paidForText(cut, (A.trace || {}).debits || [], A.mode === "period", d => left[d] > 0.004);
+}
 // ลองใส่รายการสมมุติลงไปชั่วคราว (ได้หลายวัน) แล้วคิดยอดค้างด้วยสูตรเดิม (FIFO / งวด) จะได้ตรงกับหน้าอื่นเสมอ
 /* หน้าต่างรับเงิน (Korn 19 พ.ย.): ลูกค้ารวมบิล ยอดที่ยังไม่รวมบิล (และยอดนอกบิล) แยกเป็นทีละวันเหมือนลูกค้ารายวัน · บิลจริงยังเป็นก้อนเดียว
    settle ตัดยอดรายวันอยู่แล้ว เลือกวันไหน = ก้อนเงินที่มี keys [วันนั้น] */
@@ -2903,6 +3128,18 @@ function splitCur(ob) {
   }
   return { ...ob, bills };
 }
+// ยอดค้างตามลำดับเวลาที่รับ: เงินที่รับก่อนก้อน rt (วันก่อนหน้า + ก้อนวันเดียวกันที่เวลาก่อนกว่า) · withR = รวมก้อนนี้ด้วย
+// ใช้คิดว่าก้อนนี้จ่ายของวันไหน: แก้ก้อนแรกของวัน จะได้วันของก้อนแรกจริง ไม่ใช่วันที่ก้อนหลังๆ ไปตัดถึง
+function rcChrono(id, lines, date, rt, withR) {
+  const L = {}, ds = [...new Set([...S.dates, ...Object.keys(lines)])];
+  for (const d of ds) {
+    if (d < date) continue;
+    const l = d in lines ? lines[d] : lineOf("sale", d, id); if (!l || !(num(l.paid) || num(l.disc))) { if (d in lines) L[d] = l; continue; }
+    const o = withoutPay(clone(l));
+    if (d === date) { const keep = rcOf(l).filter(x => x.t < rt || (withR && x.t === rt)); L[d] = keep.length ? rcApply(o, keep) : o; } else L[d] = o;
+  }
+  return obWith(id, L);
+}
 function obWith(id, lines) {
   const keep = {}, dates = S.dates;
   for (const d in lines) {
@@ -2915,25 +3152,30 @@ function obWith(id, lines) {
 }
 // ยอดค้างตอนก่อนรับเงินก้อนนี้: เอาเงินรับตั้งแต่วันนั้นเป็นต้นไปออก (ตัดยอดไล่ตามวันที่รับ เงินก้อนหลังๆ ยังไม่เกิด)
 // วันที่เงินก้อนหลังมาตัดไปแล้วยังอยู่ในรายการ วันที่เคยเลือกไว้จะไม่หายตอนเปิดแก้
-function obBefore(id, date) {
+// keep = ก้อนอื่นของวันเดียวกัน (แก้ก้อนเดียว ก้อนอื่นของวันนั้นยังอยู่)
+function obBefore(id, date, keep) {
   const lines = {};
-  for (const d of S.dates) { if (d < date) continue; const l = lineOf("sale", d, id); if (l && (num(l.paid) || num(l.disc))) lines[d] = withoutPay(clone(l)); }
+  for (const d of S.dates) { if (d < date) continue; const l = lineOf("sale", d, id); if (l && (num(l.paid) || num(l.disc))) { const o = withoutPay(clone(l)); lines[d] = d === date && keep && keep.length ? rcApply(o, keep) : o; } }
   return obWith(id, lines);
 }
 // sel = ยอดที่แตะมาจากหน้าบัญชีลูกค้า → เปิดมาพร้อมเลือกไว้แล้ว · edit = แก้เงินที่รับไว้แล้วของวันนั้น
-function openPay(id, date, edit, sel) {
+// rid = เวลาของก้อนที่จะแก้ (เงินรับแยกก้อน) · amt = ยอดของก้อน (แตะมาจากประวัติ ไม่รู้เวลา) · วันเดียวมีหลายก้อนแต่ไม่บอกว่าก้อนไหน = เปิดหน้ารับเงิน (มีรายการก้อนให้แตะแก้)
+function openPay(id, date, edit, sel, rid, amt) {
   const p = partyById("sale", id); if (!p) return;
-  const d = date || todayISO(), old = payLineOf(id, d);
-  edit = !!edit && !!(num(old.paid) || num(old.disc));
-  const P = S.pay = { id, date: d, from: edit ? d : null, edit, method: (num(old.paid) && METHODS.includes(old.method) && old.method) || "โอน", note: edit ? old.note || "" : "", showNote: !!(edit && old.note),
-    picks: {}, extra: 0, exDisc: 0, fixed: false, snap: null, oldPaid: num(old.paid), oldDisc: num(old.disc) };
-  P.base = edit ? obBefore(id, d) : splitCur(openBills("sale", id, "9999-12-31"));
+  const d = date || todayISO(), old = payLineOf(id, d), L = rcOf(old);
+  let R = null;
+  if (edit && L.length) R = rid != null && rid !== "" && L.find(x => x.t === String(rid)) || (rid === "" ? L.find(x => x.t === "") : null)
+    || (L.length === 1 ? L[0] : amt ? L.find(x => Math.abs(x.a - num(amt)) < 0.01) : null) || null;
+  edit = !!R;
+  const P = S.pay = { id, date: d, from: edit ? d : null, edit, rid: R ? R.t : null, method: (R && R.a && METHODS.includes(R.m) && R.m) || "โอน", note: edit ? old.note || "" : "", showNote: !!(edit && old.note),
+    picks: {}, extra: 0, exDisc: 0, fixed: false, snap: null, oldPaid: R ? R.a : 0, oldDisc: R ? R.d : 0 };
+  P.base = edit ? obBefore(id, d, L.filter(x => x !== R)) : splitCur(openBills("sale", id, "9999-12-31"));
   // แก้ยอดเดิม: ยอดเงินคงที่ไว้ก่อน เอาออกจากวันหนึ่งแล้วแตะอีกวัน = ย้ายเงินไปวันนั้น
-  if (edit) { fillPicks(P, old); P.fixed = true; } else (sel || []).forEach(k => togglePick(P, k));
+  if (edit) { fillPicks(P, { paid: R.a, disc: R.d, allocBy: R.g }); P.fixed = true; } else (sel || []).forEach(k => togglePick(P, k));
   // เข้าบัญชี (v3.26): รับใหม่ = บัญชีเดียว (บัญชีหลัก/ที่ใช้บ่อยของลูกค้าคนนี้) · แก้ = แยกตามบัญชีที่รับไว้ (วันเดียวรับหลายบัญชีได้)
   if (accOn()) {
     if (edit) {
-      const sp = lineAcct(old);
+      const sp = rcAcct(R);
       const dk = custDefaultAcc(id);
       if (dk && sp[""] && Object.keys(sp).length === 1) { sp[dk] = sp[""]; delete sp[""]; } // ของเก่าที่ไม่รู้บัญชี: เดาให้ แก้ได้
       P.split = Object.keys(sp).map(k => ({ a: k, v: sp[k] }));
@@ -3021,22 +3263,27 @@ function payTot(P) {
 // รายการที่จะบันทึก: รับใหม่ = บวกเพิ่มจากที่รับไว้แล้ววันนั้น · แก้ = แทนของเดิม (ย้ายวันได้ วันเดิมเอาเงินออก)
 function payLines(P) {
   const T = payTot(P), out = {};
+  // เงินก้อนนี้ (รับใหม่ = ก้อนใหม่ เวลาตอนบันทึก · แก้ = ก้อนเดิม เวลาเดิม)
+  // เข้าบัญชี: รับใหม่ = บัญชีที่เลือก · แยกบัญชี/แก้ = ตามที่แยกไว้ในหน้าต่าง
+  const ac = accOn() ? cleanSplit(P.edit || paySplitOn(P) ? editSplit(P, T.r) : T.r > 0.004 && P.acc ? { [P.acc]: T.r } : {}) : {};
+  const R = { t: P.edit ? P.rid : "", a: r2(T.r), d: r2(T.d), ac, g: T.groups.map(x => ({ k: x.k.slice().sort(), a: x.a, d: x.d })), w: P.w || "", m: Object.keys(ac).length ? methodOfSplit(ac) : P.method };
   if (P.edit && P.from !== P.date) {
-    const o = withoutPay(payLineOf(P.id, P.from));
-    if (!o.loads.some(x => !x.skip && (num(x.w) || num(x.n)))) o.note = ""; // วันเดิมมีแค่รับเงิน หมายเหตุย้ายไปด้วย
+    const o = payLineOf(P.id, P.from), L = rcOf(o).filter(x => x.t !== P.rid);
+    withoutPay(o); rcApply(o, L);
+    if (!L.length && !o.loads.some(x => !x.skip && (num(x.w) || num(x.n)))) o.note = ""; // วันเดิมมีแค่รับเงิน หมายเหตุย้ายไปด้วย
+    if (R.a + R.d > 0.004) o.rcMv = { [P.rid]: P.date }; // ประวัติ: "ย้ายไป …" ไม่ใช่ "ยกเลิก"
     out[P.from] = o;
   }
-  const l = payLineOf(P.id, P.date), merge = !(P.edit && P.from === P.date);
-  const g = (merge ? allocGroups(l) : []).concat(T.groups), base = merge && accOn() ? cleanSplit(lineAcct(l)) : {};
-  l.paid = r2((merge ? num(l.paid) : 0) + T.r); l.disc = r2((merge ? num(l.disc) : 0) + T.d); l.method = P.method;
-  // เข้าบัญชี: รับใหม่ = บวกเข้าบัญชีที่เลือก (วันนั้นรับบัญชีอื่นไว้แล้วก็แยกกันอยู่) · แก้ = ตามที่แยกไว้ในหน้าต่าง
-  if (accOn()) {
-    const add = P.edit || paySplitOn(P) ? editSplit(P, T.r) : T.r > 0.004 && P.acc ? { [P.acc]: T.r } : {}, sp = { ...base };
-    for (const k in add) sp[k] = r2((sp[k] || 0) + add[k]);
-    if (Object.keys(sp).length) { l.acct = sp; l.method = methodOfSplit(sp); } else delete l.acct;
+  const l = payLineOf(P.id, P.date); let L = rcOf(l);
+  if (P.edit && P.from === P.date) L = L.map(x => x.t === P.rid ? R : x);
+  else {
+    if (!P.edit || L.some(x => x.t === R.t)) R.t = rcStamp(L);
+    if (P.edit) l.rcMv = { [R.t]: P.from };
+    L.push(R);
   }
   if (P.showNote) l.note = String(P.note || "").trim();
-  out[P.date] = setAlloc(l, g);
+  withoutPay(l);
+  out[P.date] = rcApply(l, L);
   return out;
 }
 // แยกบัญชีตอนแก้: แถวบนๆ ใส่ยอดเอง แถวสุดท้าย = ที่เหลือของยอดที่รับ · บัญชีเดียว = ทั้งหมด
@@ -3084,14 +3331,14 @@ function allocLabel(keys) {
  *  ลูกค้าอาจกลับไปจ่ายรายวันก็ได้ ต้องยืดหยุ่น)
  *  บิลที่รวมแล้ว = "บิล 3–9 พ.ย." · วันที่ยังไม่รวมบิล / ลูกค้ารายวัน = ทีละวัน "11, 19 พ.ย." (เดือนเดียวกันเขียนเดือนครั้งเดียว)
  *  วันสุดท้ายที่เงินหมดกลางวัน = "(19 พ.ย. บางส่วน)" */
-function paidForText(cut, debits, per) {
+function paidForText(cut, debits, per, partFn) {
   cut = cut || {};
   const bills = [], days = [];
   for (const x of debits || []) {
     const ds = Object.keys(x.dm).filter(d => cut[d] > 0.004); if (!ds.length) continue;
     if (x.opening) { bills.push("ยกมา"); continue; }
     if (per && realCut(x)) { bills.push(billLab(x)); continue; }
-    ds.forEach(d => days.push({ d, part: cut[d] < num(x.dm[d]) - 0.004 }));
+    ds.forEach(d => days.push({ d, part: partFn ? partFn(d) : cut[d] < num(x.dm[d]) - 0.004 }));
   }
   if (!bills.length && !days.length) return "";
   // Korn 30 พ.ย. (แทนกติกา 22 พ.ย.): วันที่ขายต่อกันเขียนเป็นช่วง "23–28, 30 พ.ย." · วันสุดท้ายเงินหมดกลางวัน "(30 ยังไม่ครบ)"
@@ -3108,7 +3355,7 @@ function paidForText(cut, debits, per) {
     if (r.a.slice(0, 7) !== mo) return dRange(r.a, r.b);
     const core = r.a === r.b ? String(+r.a.slice(8)) : `${+r.a.slice(8)}–${+r.b.slice(8)}`;
     return endMo ? `${core} ${thShort(r.b).split(" ").slice(1).join(" ")}` : core;
-  }).join(", ") + (last && last.part ? " " + nbr(`(${+last.d.slice(8)} ยังไม่ครบ)`) : "");
+  }).join(", ") + (last && last.part ? " " + nbr(`(${+last.d.slice(8)} บางส่วน)`) : ""); // Korn 12 ธ.ค.: ใช้ "บางส่วน" แทน "ยังไม่ครบ"
   if (!per) return [...bills, dayTxt].filter(Boolean).join(", ");
   return [bills.join(", "), dayTxt].filter(Boolean).join(" + ");
 }
@@ -3136,6 +3383,12 @@ function payRowHTML(P, b, i, per) {
         : `<button type="button" class="link ddlink" data-act="payDc" data-key="${esc(key)}">＋ ส่วนลด</button>`}
       <span class="ppro" id="pro${i}"></span></div>` : ""}</div>`;
 }
+// วันนั้นรับไว้แล้ว: บอกทีละก้อน (เวลา · ยอด · บัญชี) · "แก้" = แก้ก้อนนั้นก้อนเดียว (Korn 12 ธ.ค.: เงินแยกก้อน)
+function rcHintHTML(P, old, t) {
+  const L = rcOf(old), dw = P.date === t ? "วันนี้" : thShort(P.date);
+  const rows = L.map(x => `<div class="rch"><span>${x.t ? `<span class="pencil">${hmTxt(x.t)}</span> · ` : ""}${x.a ? `<b>${money(x.a)}</b>` : ""}${x.a && rcWhere(x) ? ` <span class="pencil small">${esc(rcWhere(x))}</span>` : ""}${x.d ? ` · ส่วนลด ${money(x.d)}` : ""}</span>${P.edit ? "" : `<button type="button" class="link" data-act="payEdit" data-rid="${esc(x.t)}">แก้</button>`}</div>`).join("");
+  return `<div class="hint rchint"><span><span>${dw} รับไปแล้ว${L.length > 1 ? ` ${L.length} ก้อน` : ""}</span>${rows}<span class="pencil small">${P.edit ? "ย้ายมาวันนี้ จะเป็นอีกก้อนของวันนี้" : "ช่องยอดข้างบน ใส่เฉพาะเงินก้อนใหม่"}</span></span></div>`;
+}
 function renderPay() {
   const P = S.pay, p = partyById("sale", P.id), m = $("#modal"), B = P.base, per = B.mode === "period", unit = per && B.bills.some(b => !b.day && !b.opening) ? "บิลหรือวัน" : "วัน";
   // วันที่เงินเข้ามีรับไว้แล้ว (รับใหม่ หรือแก้แล้วย้ายมาวันนี้) = รวมเป็นก้อนเดียวกัน
@@ -3146,7 +3399,7 @@ function renderPay() {
   m.classList.add("paymodal");
   m.innerHTML = `<div class="modal-card paybox" role="dialog" aria-modal="true" aria-label="${title}">
     <div class="payhead"><div class="pht"><b>${title} · ${esc(p.name)}</b>${C.count ? `<span class="pchip">ค้าง ${money(C.total)} · ${owedN(C)}</span>` : ""}
-      ${P.edit ? `<span class="pold">เดิม: ${thShort(P.from)} · รับ ${money(P.oldPaid)}${P.oldDisc ? ` · ส่วนลด ${money(P.oldDisc)}` : ""}</span>` : ""}</div>
+      ${P.edit ? `<span class="pold">เดิม: ${thShort(P.from)}${P.rid ? ` ${hmTxt(P.rid)}` : ""} · รับ ${money(P.oldPaid)}${P.oldDisc ? ` · ส่วนลด ${money(P.oldDisc)}` : ""}</span>` : ""}</div>
       ${P.edit ? "" : `<button class="btn pbill" data-act="payBills" data-id="${esc(P.id)}">บิล</button>`}
       <button class="xbtn" data-act="payCancel" aria-label="ปิด">✕</button></div>
     <div class="paybody" id="payBody">
@@ -3156,14 +3409,14 @@ function renderPay() {
         <input type="date" class="fld pdate${odd ? " on" : ""}" id="payDate" value="${P.date}" aria-label="เลือกวันที่รับเงิน"></div>
       ${P.date !== t ? `<div class="warn">รับเงินวันที่ ${thLong(P.date)} (ไม่ใช่วันนี้)</div>` : ""}
       ${accOn() ? payAccHTML(P) : `<div class="prow2"><span class="lbl">ช่องทาง</span><div class="seg sm" role="group" aria-label="ช่องทาง">${METHODS.map(x => `<button data-act="payMethod" data-m="${x}" aria-pressed="${x === P.method}">${x}</button>`).join("")}</div></div>`}
-      ${had ? `<div class="hint"><span>${P.date === t ? "วันนี้" : thShort(P.date)} รับไปแล้ว ${money(num(old.paid))}${num(old.paid) && payWhere(old) ? ` (${esc(payWhere(old))})` : ""}${num(old.disc) ? ` · ส่วนลด ${money(num(old.disc))}` : ""}<br>${P.edit ? "ย้ายมาวันนี้ จะรวมกับก้อนนี้" : "ใส่เฉพาะเงินก้อนใหม่"}</span>${P.edit ? "" : `<button class="btn" data-act="payEdit">แก้ก้อนเดิม</button>`}</div>` : ""}
+      ${had ? rcHintHTML(P, old, t) : ""}
       <div class="err" id="payConf" hidden></div>
       ${B.count ? `<div class="pph"><b>เลือก${unit}ที่ลูกค้าจ่าย</b></div>
         <div class="pplist">${B.bills.map((b, i) => payRowHTML(P, b, i, per)).join("")}</div>`
         : `<p class="pencil small">${P.edit ? "" : "ตอนนี้ไม่มียอดค้าง เงินที่รับจะเป็นยอดจ่ายเกิน"}</p>`}
       <div id="payExtra"></div>
       ${P.showNote ? `<label for="payNote"><span class="lbl">หมายเหตุ</span><input class="fld l" id="payNote" data-pf="note" value="${esc(P.note)}"></label>` : `<button class="link ddlink" data-act="payNoteShow" style="justify-self:start">＋ หมายเหตุ</button>`}
-      ${P.edit ? `<button class="link pdel" data-act="payDelete">ลบยอดรับเงินนี้</button>` : ""}
+      ${P.edit ? `<button class="link pdel" data-act="payDelete">ยกเลิกรับเงินก้อนนี้</button>` : ""}
       <div class="err" id="payErr" hidden></div>
       ${P.edit ? "" : recentPaysHTML(P.id)}
     </div>
@@ -3246,16 +3499,21 @@ async function savePay(del) {
   }
   // แก้จนเหลือ 0 = ลบ
   if (del || (P.edit && !T.r && !T.d)) {
-    if (!(await askConfirm(`ลบยอดรับเงินของ ${p.name} วันที่ ${thShort(P.from)}?\n(รับ ${money(P.oldPaid)}${P.oldDisc ? ` · ส่วนลด ${money(P.oldDisc)}` : ""})`, "ลบ"))) { renderPay(); return; }
+    if (!(await askConfirm(`ยกเลิกรับเงินก้อนนี้ของ ${p.name}?\n${thShort(P.from)}${P.rid ? ` ${hmTxt(P.rid)}` : ""} · รับ ${money(P.oldPaid)}${P.oldDisc ? ` · ส่วนลด ${money(P.oldDisc)}` : ""}`, "ยกเลิกรับเงิน"))) { renderPay(); return; }
     Object.assign(P, { picks: {}, extra: 0, exDisc: 0, date: P.from }); del = true;
   }
   const lines = payLines(P), id = P.id, date = P.date, edit = P.edit, keys = [], toAcc = accOn() && !edit && !del && T.r > 0.004 ? ` → ${payToTxt(P, T)}` : "";
+  // ก้อนนี้จ่ายของวันไหน (ตอนบันทึก) เก็บไว้กับก้อน · ประวัติใช้ข้อความนี้ (Korn 12 ธ.ค.)
+  const nl = lines[date], rt = !del && nl && nl.rc ? (P.edit && P.from === date ? P.rid : nl.rcMv ? Object.keys(nl.rcMv)[0] : nl.rc[nl.rc.length - 1].t) : null;
+  if (rt != null) try {
+    const R = nl.rc.find(x => x.t === rt); if (R) R.w = rcCutText(rcChrono(id, lines, date, rt, true), rcChrono(id, lines, date, rt, false)).replace(/\u2060/g, "").replace(/\u00a0/g, " "); // keep plain text (Sheet/log searchable)
+  } catch (err) { /* ไม่บอกวันก็ได้ */ }
   // ลงย้อนหลังก่อนวันที่เช็กยอดกับแอปธนาคารไว้ = ยอดที่เช็กไว้อาจไม่ตรงแล้ว (ถ้าปรับยอดไปแล้ว เงินจะนับ 2 รอบ)
   const chkWarn = accOn() && !del ? Object.keys(lines[date] && lines[date].acct || {}).filter(k => { const c = accLastCheck(k); return c && date <= c; }).map(k => ` · ${accName(k)} ลงก่อนวันที่เช็กยอดไว้ (${thShort(accLastCheck(k))}) เช็กยอดอีกครั้ง`).join("") : "";
   closePay();
   for (const d in lines) {
-    const day = S.days[d] || (S.days[d] = { date: d, lines: {}, buys: {} });
-    day.lines = Object.assign({}, day.lines, { [id]: lines[d] });
+    const day = S.days[d] || (S.days[d] = { date: d, lines: {}, buys: {} }), keep = clone(lines[d]); delete keep.rcMv; // rcMv ส่งไปบอกประวัติอย่างเดียว ไม่เก็บ
+    day.lines = Object.assign({}, day.lines, { [id]: keep });
     keys.push(queueLine("sale", d, id, lines[d], p.name));
     // ถ้าหน้าบันทึกเปิดคนนี้วันนั้นค้างไว้ ให้ยอดรับเงินในร่างตรงกัน (กดลงขายทีหลังจะได้ไม่ทับเงินที่รับ)
     if (S.draft && S.openId === id && S.date === d && S.entryKind === "sale") { S.draft.paid = String(lines[d].paid || ""); S.draft.disc = String(lines[d].disc || ""); S.draft.method = lines[d].method; }
@@ -3267,8 +3525,8 @@ async function savePay(del) {
   if (S.tab === "summary") render();
   await flushOutbox();
   const left = S.outbox.find(x => keys.includes(x.key));
-  const what = del ? `ลบยอดรับเงิน ${p.name} ${thShort(date)}` : edit ? `แก้ยอดรับเงิน ${p.name} ${thShort(date)}` : `รับเงิน ${p.name} ${money(T.r)}${T.d ? ` ส่วนลด ${money(T.d)}` : ""} · ${thShort(date)}${toAcc}`;
-  if (!left) toast(`${what} แล้ว${chkWarn}`, del ? null : { label: "แก้", fn: () => openPay(id, date, true) });
+  const what = del ? `ยกเลิกรับเงิน ${p.name} ${money(P.oldPaid)} · ${thShort(date)}` : edit ? `แก้ยอดรับเงิน ${p.name} ${thShort(date)}` : `รับเงิน ${p.name} ${money(T.r)}${T.d ? ` ส่วนลด ${money(T.d)}` : ""} · ${thShort(date)}${toAcc}`;
+  if (!left) toast(`${what} แล้ว${chkWarn}`, del ? null : { label: "แก้", fn: () => openPay(id, date, true, null, rt) });
   else if (left.err) toast(`${what} ไม่สำเร็จ: ${left.err}`);
   else if (!S.needPin) toast(`เน็ตไม่ดี เก็บ${what}ไว้ในเครื่องแล้ว จะส่งให้เองตอนเน็ตกลับมา`);
 }
@@ -3289,13 +3547,17 @@ function statement(k, id, from, to) {
   return { opening, rows, dr: r2(dr), cr: r2(cr), closing: r2(b) };
 }
 function stRange() { return S.stMode === "month" ? monthOf(S.stAnchor) : weekOf(S.stAnchor); }
-function openDetail(k, id) { S.detail = { k, id }; S.stMode = k === "sale" ? "month" : "week"; S.stAnchor = todayISO(); S.billOpen = false; $("#drawer").hidden = false; renderDetail(); $("#drawer").scrollTop = 0; }
+function openDetail(k, id) { S.detail = { k, id }; S.stMode = k === "buy" ? "week" : "month"; S.stAnchor = todayISO(); S.billOpen = false; $("#drawer").hidden = false; renderDetail(); $("#drawer").scrollTop = 0; }
 function closeDetail() { S.detail = null; S.billOpen = false; S.log = null; S.accView = null; $("#drawer").hidden = true; $("#drawer").innerHTML = ""; }
 /* ---------- ประวัติการแก้ไข: เปิดจากหน้าตั้งค่า · ใหม่สุดก่อน · ดูได้ว่าแก้อะไร เมื่อไหร่ จากเครื่องไหน ---------- */
 // ข้อความจากหลังบ้าน เช่น "1,798 กก. · ยอด 147,294 · รับ 255,915 (โอน · KTB) · ตัดยอดที่เลือก 1 ธ.ค. 103,485, 2 ธ.ค. 152,430" → แยกเป็นช่อง
 function logParse(s) {
   s = String(s || ""); const o = {}; let m;
-  if ((m = s.match(/ ?·? ?ตัดยอดที่เลือก (.*)$/))) { o.cuts = m[1].split(", ").map(x => x.replace(/\+/g, " + ")); s = s.slice(0, m.index); }
+  if ((m = s.match(/ \[(รอบ .*)\]$/))) { o.rounds = m[1].split(" | "); s = s.slice(0, m.index); } // รายละเอียดรอบ (Code.gs v3.39)
+  if ((m = s.match(/(?:^| · )ของวันที่ (.*)$/))) { o.of = m[1]; s = s.slice(0, m.index); } // เงินก้อนนี้จ่ายของวันไหน (v3.39)
+  // แบบเก่า "ตัดยอดที่เลือก 26 พ.ย.+27 พ.ย.+…+2 ธ.ค. 300,000" → Korn 12 ธ.ค.: บอกแค่ "26 พ.ย. – 2 ธ.ค."
+  if ((m = s.match(/ ?·? ?ตัดยอดที่เลือก (.*)$/))) { const G = m[1].split(", ").map(x => { const g = x.match(/^(.*) ([\d,.-]+)$/), ds = (g ? g[1] : x).split("+"); return { t: ds.length > 2 ? `${ds[0]} – ${ds[ds.length - 1]}` : ds.join(", "), a: g ? g[2] : "" }; });
+    o.cuts = G.map(g => G.length > 1 && g.a ? `${g.t} (${g.a})` : g.t); s = s.slice(0, m.index); }
   if ((m = s.match(/([\d,.-]+) กก\./))) o.kg = m[1];
   if ((m = s.match(/(?:^|· )ยอด ([\d,.-]+)/))) o.amt = m[1];
   if ((m = s.match(/(?:^|· )(รับ|จ่าย) ([\d,.-]+)(?: \((.*?)\))?(?= · |$)/))) { o.payW = m[1]; o.paid = m[2]; o.how = m[3] || ""; }
@@ -3304,20 +3566,76 @@ function logParse(s) {
   return o;
 }
 /* Korn 3 ธ.ค. (อ่านแล้วงง): บอกเป็นบรรทัดสั้นๆ · แก้ไข = บอกเฉพาะที่เปลี่ยน "เดิม → ใหม่" · รับเงินบอกเข้าบัญชีไหน · วันที่ที่จ่ายหนี้อยู่บรรทัดล่าง */
+/* รายจ่าย (Korn 11 ธ.ค.): ยอดเงินก่อน → จากบัญชีไหน → รายละเอียด (กก./ตัว ตัวเล็กสีจาง)
+   หลังบ้านเขียน "แก้ไข: <รายละเอียด> <ยอด> (<ช่องทาง · บัญชี>) · เดิม X · จ่าย Y (บัญชี) · ยกเลิกจ่าย Y · ค้าง Z" (ส่วนต่อท้ายมีตั้งแต่ Code.gs 11 ธ.ค.) */
+function expLogParse(s) {
+  s = String(s || "").replace(/^(เพิ่ม|แก้ไข|ลบ): /, ""); let m;
+  if ((m = s.match(/^(.*?) ([\d,.-]+) \(([^()]*)\)(.*)$/))) {
+    const o = { desc: m[1], amt: m[2], how: m[3] }, x = m[4];
+    if ((m = x.match(/· เดิม ([\d,.-]+)/))) o.was = m[1];
+    if ((m = x.match(/· จ่าย ([\d,.-]+)(?: \(([^()]*)\))?/))) { o.pay = m[1]; o.payAcc = m[2] || ""; }
+    if ((m = x.match(/· ยกเลิกจ่าย ([\d,.-]+)/))) o.unpay = m[1];
+    if ((m = x.match(/· ค้าง ([\d,.-]+)/))) o.left = m[1];
+    return o;
+  }
+  if ((m = s.match(/^(.*) ([\d,.-]+)$/))) return { desc: m[1], amt: m[2], how: "" };
+  return { desc: s, amt: "", how: "" };
+}
+const expLogPay = it => it.type === "รายจ่าย" && /· (จ่าย|ยกเลิกจ่าย) [\d,]/.test(String(it.detail || ""));
+const lq = s => s ? `<span class="lq">${s}</span>` : "";
 function logLines(it, kd, hv) {
   const d = String(it.detail || ""), out = [], add = (h, sub) => { if (h) out.push({ h, sub }); };
+  if (it.type === "รายจ่าย") {
+    const o = expLogParse(d), [mth, ...ac] = String(o.how || "").split(" · "), acc = ac.join(" · ");
+    const howT = mth === UNPAID ? (acc ? `จ่ายบางส่วน · ${esc(acc)}` : "ค้างจ่าย") : [mth, acc].filter(Boolean).map(esc).join(" · ");
+    if (o.pay) { add(`จ่าย <b>${o.pay}</b>${o.payAcc ? ` · จาก ${esc(o.payAcc)}` : ""}`); add(o.left ? `ยังค้าง ${o.left}` : "จ่ายครบแล้ว"); }
+    else if (o.unpay) { add(`ยกเลิกจ่าย <b>${o.unpay}</b>`); add(o.left ? `ยังค้าง ${o.left}` : `รอจ่าย ${o.amt}`); }
+    if (!o.pay && !o.unpay || o.was) add(`${o.was ? `ยอด ${o.was} → ` : ""}<b>${o.amt || 0}</b>${howT && !o.pay && !o.unpay ? ` · ${howT}` : ""}`);
+    add(lq(esc(o.desc)), true);
+    return out;
+  }
+  // รับเงินแยกก้อน (Code.gs v3.39): 1 แถว = เงิน 1 ก้อน · เพิ่ม / แก้ไข / ยกเลิก / ย้ายวัน
+  if (it.type === "รับเงิน") {
+    const n = v => num(String(v || "0").replace(/,/g, ""));
+    const howT = o => { if (!o.how) return ""; const [mth, ...a] = o.how.split(" · "); return a.length ? `เข้า ${esc(a.join(" · "))}` : esc(mth); };
+    const one = (o, w) => [o.paid ? `${w} <b>${o.paid}</b>${howT(o) ? ` · ${howT(o)}` : ""}` : "", o.disc ? `ส่วนลด ${o.disc}` : ""].filter(Boolean).join(" · ");
+    const ofT = o => o.of ? `ของวันที่ ${esc(o.of)}` : "";
+    const mv = d.match(/^ย้าย(มาจาก|ไป) ([^:]+): (.*)$/);
+    if (mv) { const o = logParse(mv[3]); add(one(o, "รับ")); add(`ย้าย${mv[1]}วันที่ ${esc(mv[2])}`); add(ofT(o), true); return out; }
+    if (kd === "del") { const o = logParse(d.replace(/^ยกเลิก: /, "")); add(one(o, "ยกเลิกรับ")); add(ofT(o), true); return out; }
+    if (!hv) { const o = logParse(d.replace(/^เพิ่ม: /, "")); add(one(o, "รับ")); add(ofT(o), true); if (!out.length) add(esc(d)); return out; }
+    const a = logParse(hv[0]), b = logParse(hv[1]);
+    if (n(a.paid) !== n(b.paid)) add(`รับ ${a.paid || 0} → <b>${b.paid || 0}</b>${howT(b) ? ` · ${howT(b)}` : ""}`);
+    else if (a.how !== b.how) add(`รับ <b>${b.paid || 0}</b> · ${howT(a) || "–"} → ${howT(b) || "–"}`);
+    if (n(a.disc) !== n(b.disc)) add(`ส่วนลด ${a.disc || 0} → ${b.disc || 0}`);
+    if (!out.length) add(one(b, "รับ"));
+    add(b.of ? `ของวันที่ ${a.of && a.of !== b.of ? `${esc(a.of)} → ` : ""}${esc(b.of)}` : "", true);
+    return out;
+  }
   if (it.type !== "ขาย" && it.type !== "ซื้อ") { add(esc(d.replace(/^(เพิ่ม|แก้ไข): /, ""))); return out; }
   const n = v => num(String(v || "0").replace(/,/g, "")), W = it.type;
+  // รอบ (Korn 12 ธ.ค.: log ต้องบอกว่าของรอบไหน) ตัวเล็กสีจาง "รอบ 2 · 433 กก. 6 ตัว × 82"
+  const rdT = r => esc(r.replace(/^(รอบ \d+) /, "$1 · ").replace(/ ×/, " × "));
+  const rKey = r => (r.match(/^รอบ \d+/) || [r])[0];
+  const roundsAdd = o => (o.rounds || []).forEach(r => add(lq(rdT(r)), true));
+  const roundsDiff = (a, b) => {
+    if (!a.rounds || !b.rounds) return;
+    const A = new Map(a.rounds.map(r => [rKey(r), r])), B = new Map(b.rounds.map(r => [rKey(r), r]));
+    for (const [k, r] of B) { if (!A.has(k)) add(lq(`เพิ่ม ${rdT(r)}`)); else if (A.get(k) !== r) add(lq(`${rdT(A.get(k))} → ${rdT(r.slice(k.length + 1))}`)); }
+    for (const [k, r] of A) if (!B.has(k)) add(lq(`ลบ ${rdT(r)}`));
+  };
   const howT = o => { if (!o.how) return ""; const [mth, ...a] = o.how.split(" · "); return a.length ? `${o.payW === "จ่าย" ? "จาก" : "เข้า"} ${esc(a.join(" · "))}` : esc(mth); };
-  const payT = o => o.paid ? `${o.payW} ${o.paid}${howT(o) ? ` · ${howT(o)}` : ""}` : "";
-  const saleT = o => o.amt != null && (n(o.amt) || n(o.kg)) ? `${W} ${o.kg || 0} กก. · ยอด ${o.amt}` : "";
+  // Korn 11 ธ.ค.: เงินเด่นสุด น้ำหนักตัวเล็กสีจาง
+  const payT = o => o.paid ? `${o.payW} <b>${o.paid}</b>${howT(o) ? ` · ${howT(o)}` : ""}` : "";
+  const saleT = o => o.amt != null && (n(o.amt) || n(o.kg)) ? `${W} <b>${o.amt}</b> ${lq(`${o.kg || 0} กก.`)}` : "";
   const cutsT = o => o.cuts && o.cuts.length && !(o.cuts.length === 1 && it.date && o.cuts[0].startsWith(thShort(it.date) + " ")) ? `ของวันที่ ${o.cuts.map(esc).join(" · ")}` : "";
   const extra = o => { add(o.disc ? `ส่วนลด ${o.disc}` : ""); add(o.oth ? `อื่นๆ ${o.oth}` : ""); };
   if (kd === "del") { const o = logParse((d.match(/^ลบรายการ \(เดิม (.*)\)$/) || ["", ""])[1]); add("ลบทั้งรายการ"); add(`เดิม ${[saleT(o), payT(o)].filter(Boolean).join(" · ") || "ว่าง"}`, true); return out; }
-  if (!hv) { const o = logParse(d.replace(/^(เพิ่ม|แก้ไข): /, "")); add(saleT(o)); add(payT(o)); extra(o); add(cutsT(o), true); if (!out.length) add(esc(d)); return out; }
+  if (!hv) { const o = logParse(d.replace(/^(เพิ่ม|แก้ไข): /, "")); add(saleT(o)); roundsAdd(o); add(payT(o)); extra(o); add(cutsT(o), true); if (!out.length) add(esc(d)); return out; }
   const a = logParse(hv[0]), b = logParse(hv[1]), pw = b.payW || a.payW || (W === "ขาย" ? "รับ" : "จ่าย");
-  if (n(a.kg) !== n(b.kg)) add(`น้ำหนัก ${a.kg || 0} → ${b.kg || 0} กก.`);
-  if (n(a.amt) !== n(b.amt)) add(`ยอด${W} ${a.amt || 0} → ${b.amt || 0}`);
+  if (n(a.amt) !== n(b.amt)) add(`ยอด${W} ${a.amt || 0} → <b>${b.amt || 0}</b>`);
+  if (n(a.kg) !== n(b.kg)) add(lq(`น้ำหนัก ${a.kg || 0} → ${b.kg || 0} กก.`));
+  roundsDiff(a, b);
   if (n(a.paid) !== n(b.paid)) add(!n(a.paid) ? payT(b) : `${pw} ${a.paid} → ${b.paid || 0}${howT(b) ? ` · ${howT(b)}` : ""}`);
   else if (n(b.paid) && a.how !== b.how) add(`${pw} ${b.paid} · ${howT(a) || "–"} → ${howT(b) || "–"}`);
   if (n(a.disc) !== n(b.disc)) add(`ส่วนลด ${a.disc || 0} → ${b.disc || 0}`);
@@ -3336,31 +3654,34 @@ function renderLog() {
   const L = S.log; if (!L) return;
   // หลังบ้านจดรับเงินไว้ใต้ประเภท "ขาย" (แถวเดียวกับยอดขายของวันนั้น) · ส่วนขาย (กก. · ยอด) ก่อนกับหลังเหมือนกัน = เปลี่ยนแค่รับเงิน ให้ขึ้นว่า "รับเงิน"
   const salePart = s => (String(s).match(/[\d,.]+ กก\. · ยอด [\d,.]+/) || [""])[0];
-  const isPay = it => it.type === "ขาย" && /รับ |ส่วนลด|ตัดยอด/.test(it.detail);
+  const isPay = it => it.type === "รับเงิน" || it.type === "ขาย" && /รับ |ส่วนลด|ตัดยอด/.test(it.detail) || expLogPay(it);
   const halves = it => { const m = String(it.detail).match(/^แก้ไข: เดิม (.*) → (.*)$/); return m ? [m[1], m[2]] : null; };
-  const typeOf = it => { if (!isPay(it)) return it.type; const h = halves(it); if (h ? salePart(h[0]) === salePart(h[1]) : !/กก\./.test(it.detail)) return "รับเงิน"; return "ขาย + รับเงิน"; };
+  const typeOf = it => { if (it.type === "รับเงิน") return /^ยกเลิก/.test(it.detail) ? "ยกเลิกรับเงิน" : "รับเงิน"; if (expLogPay(it)) return /· ยกเลิกจ่าย/.test(it.detail) ? "ยกเลิกจ่าย" : "จ่ายเงิน"; if (!isPay(it)) return it.type; const h = halves(it); if (h ? salePart(h[0]) === salePart(h[1]) : !/กก\./.test(it.detail)) return "รับเงิน"; return "ขาย + รับเงิน"; };
   // รับเงินครั้งแรกในวันที่มียอดขายอยู่แล้ว หลังบ้านเขียนว่า "แก้ไข" แต่จริงๆ คือรับเงินใหม่ ไม่นับเป็นการแก้
-  const kindOf = it => { if (/^ลบ/.test(it.detail)) return "del"; if (!/^แก้ไข|ยกเลิก/.test(it.detail)) return "add"; const h = halves(it); return h && typeOf(it) === "รับเงิน" && !/รับ |ส่วนลด/.test(h[0]) ? "add" : "edit"; };
+  const kindOf = it => { if (it.type === "รับเงิน") return /^ยกเลิก/.test(it.detail) ? "del" : /^แก้ไข/.test(it.detail) ? "edit" : /^ย้าย/.test(it.detail) ? "move" : "add";
+    if (/^ลบ/.test(it.detail)) return "del"; if (!/^แก้ไข|ยกเลิก/.test(it.detail)) return "add";
+    if (expLogPay(it)) return /· เดิม /.test(it.detail) ? "edit" : "add"; /* จ่ายเงิน = รายการใหม่ ไม่ใช่การแก้ */
+    const h = halves(it); return h && typeOf(it) === "รับเงิน" && !/รับ |ส่วนลด/.test(h[0]) ? "add" : "edit"; };
   const items = (L.items || []).filter(it => L.only === 2 ? isPay(it) : !L.only || kindOf(it) !== "add");
   let html = "", day = "";
   for (const it of items) {
     const d = String(it.at).slice(0, 10), tm = String(it.at).slice(11, 16);
     if (d !== day) { day = d; html += `<div class="logday">${/^\d{4}-\d{2}-\d{2}$/.test(d) ? `${dowS(parseISO(d).getDay())} ${thLong(d)}` : esc(d)}</div>`; }
-    const c = it.type === "ขาย" ? S.customers.find(x => x.name === it.name) : null, kd = kindOf(it), ty = kd === "del" ? it.type : typeOf(it);
+    const c = it.type === "ขาย" || it.type === "รับเงิน" ? S.customers.find(x => x.name === it.name) : null, kd = kindOf(it), ty = kd === "del" && it.type !== "รับเงิน" ? it.type : typeOf(it), rcAmt = it.type === "รับเงิน" ? (logParse((halves(it) || [])[1] || String(it.detail).replace(/^[^:]*: /, "")).paid || "").replace(/,/g, "") : "";
     // แตะรายการรับเงิน = เปิดแก้ยอดรับเงินวันนั้น · รายการขาย = เปิดหน้าบันทึกวันนั้น
-    const go = !c || !it.date ? "" : ty === "รับเงิน" ? `data-act="payOpen" data-edit="1" data-id="${esc(c.id)}" data-date="${esc(it.date)}"` : `data-act="gotoEntry" data-kind="sale" data-id="${esc(c.id)}" data-date="${esc(it.date)}"`;
+    const go = it.type === "รายจ่าย" && /^\d{4}-\d{2}-\d{2}$/.test(it.date || "") ? `data-act="gotoExp" data-date="${esc(it.date)}"` : !c || !it.date ? "" : ty === "รับเงิน" || ty === "ยกเลิกรับเงิน" ? `data-act="payOpen" data-edit="${ty === "รับเงิน" ? 1 : 0}" data-id="${esc(c.id)}" data-date="${esc(it.date)}" data-amt="${esc(rcAmt)}"` : `data-act="gotoEntry" data-kind="sale" data-id="${esc(c.id)}" data-date="${esc(it.date)}"`;
     // วันที่ของรายการ บอกเฉพาะตอนไม่ใช่วันเดียวกับที่แก้ (วันเดียวกันดูจากหัววันอยู่แล้ว)
     const idt = it.date && it.date !== d ? ` <span class="pencil small">รายการวันที่ ${/^\d{4}-\d{2}-\d{2}$/.test(it.date) ? thShort(it.date) : esc(it.date)}</span>` : "";
     const lines = logLines(it, kd, halves(it));
     html += `<div class="logrow ${kd} ${go ? "tap" : ""}" ${go}>
-      <div class="lt"><span class="pencil">${esc(tm)}</span><b>${esc(ty)}</b>${it.name ? `<span>· ${esc(it.name)}</span>` : ""}${kd === "edit" ? `<span class="ltag">แก้ไข</span>` : kd === "del" ? `<span class="ltag">ลบ</span>` : ""}${idt}${it.dev ? `<span class="ldev">${esc(it.dev)}</span>` : ""}</div>
+      <div class="lt"><span class="pencil">${esc(tm)}</span><b>${esc(ty)}</b>${it.name ? `<span>· ${esc(it.name)}</span>` : ""}${kd === "edit" ? `<span class="ltag">แก้ไข</span>` : kd === "move" ? `<span class="ltag">ย้ายวัน</span>` : kd === "del" && it.type !== "รับเงิน" ? `<span class="ltag">ลบ</span>` : ""}${idt}${it.dev ? `<span class="ldev">${esc(it.dev)}</span>` : ""}</div>
       ${lines.map((x, i) => `<div class="ld${x.sub ? " sub" : ""}">${x.h}</div>`).join("")}</div>`;
   }
   $("#drawer").innerHTML = `<div class="book">
     <header class="cover"><div class="k">Kai Account</div><h2>ประวัติการแก้ไข</h2><button class="x" data-act="closeDetail" aria-label="ปิด">✕</button></header>
     <div class="page">
-      <div class="toolbar" style="margin:4px 0 8px"><div class="seg sm" role="group" aria-label="แสดง"><button data-act="logOnly" data-v="0" aria-pressed="${!L.only}">ทั้งหมด</button><button data-act="logOnly" data-v="2" aria-pressed="${L.only === 2}">รับเงิน</button><button data-act="logOnly" data-v="1" aria-pressed="${L.only === 1}">ที่แก้/ลบ</button></div></div>
-      ${L.err ? `<div class="warn">${esc(L.err)}</div>` : !L.items ? `<p class="note">กำลังโหลด…</p>` : items.length ? html : `<p class="note">${L.only === 2 ? "ยังไม่มีรายการรับเงินในช่วงที่โหลดมา" : L.only ? "ยังไม่มีการแก้หรือลบรายการ" : "ยังไม่มีประวัติ"}</p>`}
+      <div class="toolbar" style="margin:4px 0 8px"><div class="seg sm" role="group" aria-label="แสดง"><button data-act="logOnly" data-v="0" aria-pressed="${!L.only}">ทั้งหมด</button><button data-act="logOnly" data-v="2" aria-pressed="${L.only === 2}">รับ/จ่ายเงิน</button><button data-act="logOnly" data-v="1" aria-pressed="${L.only === 1}">ที่แก้/ลบ</button></div></div>
+      ${L.err ? `<div class="warn">${esc(L.err)}</div>` : !L.items ? `<p class="note">กำลังโหลด…</p>` : items.length ? html : `<p class="note">${L.only === 2 ? "ยังไม่มีรายการรับ/จ่ายเงินในช่วงที่โหลดมา" : L.only ? "ยังไม่มีการแก้หรือลบรายการ" : "ยังไม่มีประวัติ"}</p>`}
       ${L.items && L.items.length >= L.limit && L.limit < 1000 ? `<div class="actions" style="margin-top:12px"><button class="btn" data-act="logMore">โหลดเก่ากว่านี้</button></div>` : ""}
       <p class="note">เรียงจากล่าสุด · แตะรายการเพื่อแก้</p>
     </div></div>`;
@@ -3643,19 +3964,19 @@ function calcLines(id, b) {
   const parts = [`${live ? "หมูเป็น " : ""}${n ? `${fmtN(n, 0)} ตัว` : ""}`.trim(), kg ? `${kg1(kg)} กก.` : "", b.left < b.amt - 0.004 ? `ยอด ${money(b.amt)} · จ่ายแล้ว ${money(b.amt - b.left)}` : ""]; // ยังไม่จ่าย = ยอดอยู่ขวาแล้ว ไม่ซ้ำ
   return [parts.filter(Boolean).join(" · ")];
 }
-// รับเงินล่าสุด 5 ครั้ง (ใหม่สุดก่อน) แตะเพื่อแก้ยอด วันที่ หรือวันที่เลือกไว้
+// รับเงินล่าสุด 5 ก้อน (ใหม่สุดก่อน) แตะเพื่อแก้ก้อนนั้น · วันเดียวโอนหลายรอบ = หลายแถว (Korn 12 ธ.ค.)
 function recentPaysHTML(id) {
   const list = [];
   for (let i = S.dates.length - 1; i >= 0 && list.length < 5; i--) {
     const d = S.dates[i]; if (!inBooks(d)) break;
-    const l = lineOf("sale", d, id); if (l && (num(l.paid) || num(l.disc))) list.push({ d, l });
+    const l = lineOf("sale", d, id); if (l && (num(l.paid) || num(l.disc))) rcOf(l).reverse().forEach(x => { if (list.length < 5) list.push({ d, x }); });
   }
   if (!list.length) return "";
-  const ob = openBills("sale", id, "9999-12-31"), tr = ob.trace || { debits: [], pays: [] }; // จ่ายของวันไหนจริง (ตัวเดียวกับสมุดลูกหนี้)
+  const ob = openBills("sale", id, "9999-12-31"), tr = ob.trace || { debits: [], pays: [] }; // ก้อนเดิมที่ไม่ได้จดไว้ = ดูจากการตัดยอดของทั้งวัน (ตัวเดียวกับสมุดลูกหนี้)
   return `<div class="sec">Recent payments <span class="pencil small">· แตะเพื่อแก้</span></div>
-    <div class="rplist">${list.map(({ d, l }) => { const pf = paidForText(cutOfDay(tr.pays, d), tr.debits, ob.mode === "period");
-      return `<button type="button" class="rprow" data-act="payOpen" data-edit="1" data-id="${esc(id)}" data-date="${d}"><span class="rpd">${thShort(d)}</span>
-        <span class="rpm"><span>${num(l.paid) ? `<b>${money(num(l.paid))}</b> ` : ""}<span class="pencil small">${esc(num(l.paid) ? payWhere(l) : "")}${num(l.disc) ? `${num(l.paid) ? " · " : ""}ส่วนลด ${money(num(l.disc))}` : ""}</span></span>
+    <div class="rplist">${list.map(({ d, x }) => { const pf = x.w || paidForText(cutOfDay(tr.pays, d), tr.debits, ob.mode === "period");
+      return `<button type="button" class="rprow" data-act="payOpen" data-edit="1" data-id="${esc(id)}" data-date="${d}" data-rid="${esc(x.t)}"><span class="rpd">${thShort(d)}${x.t ? `<span class="small pencil" style="display:block;font-weight:400">${hmTxt(x.t)}</span>` : ""}</span>
+        <span class="rpm"><span>${x.a ? `<b>${money(x.a)}</b> ` : ""}<span class="pencil small">${esc(x.a ? rcWhere(x) : "")}${x.d ? `${x.a ? " · " : ""}ส่วนลด ${money(x.d)}` : ""}</span></span>
         <span class="small pencil">${esc(pf || "เก็บไว้หักยอดถัดไป")}</span></span><span class="rpe">แก้</span></button>`; }).join("")}</div>`;
 }
 // สมุดเจ้าหนี้ (ฟาร์ม): ยอดที่ยังค้างแบบอ่านอย่างเดียว · ฝั่งลูกค้าย้ายไปหน้ารับเงิน (รับเงิน/รวมบิล) กับสรุป > ลูกค้า (สมุดลูกหนี้)
@@ -3937,6 +4258,7 @@ function ledgerTsv(id) {
 }
 function renderDetail() {
   if (S.detail.k === "sale") return renderLedger();
+  if (S.detail.k === "farm") return renderFarmLed();
   const { k, id } = S.detail, p = partyById(k, id); if (!p) return closeDetail();
   const ob = openBills(k, id, "9999-12-31"), [from, to] = stRange(), st = statement(k, id, from, to);
   const through = throughText(ob);
@@ -4101,13 +4423,56 @@ function sumLabel(from, to) {
   if (m === "year") return `ปี ${D.getFullYear() + 543}`;
   return rangeLabel(from, to);
 }
+// ซื้อหมูแยกฟาร์ม (Korn 11 ธ.ค.): ฟาร์มไหน ซื้อหมูอะไร เท่าไร · รายการที่ยังไม่มีฟาร์ม (ก่อน 11 ธ.ค. + หน้าซื้อหมูเดิม) = ไม่ระบุฟาร์ม
+function farmBuys(from, to) {
+  const pc = pigCatSet(), F = {}, days = new Set();
+  const add = (d, src, ty, kg, n, amt) => { const f = F[src] || (F[src] = { src, kg: 0, n: 0, amt: 0, days: new Set(), tys: new Set() }); f.kg += kg; f.n += n; f.amt += amt; f.days.add(d); if (ty) f.tys.add(ty); };
+  for (const e of S.expenses) { if (e.date < from || e.date > to || !pc.has(e.cat)) continue; days.add(e.date); const p = pigParse(e.desc); if (!p || !num(e.amount)) continue; add(e.date, p.src || NOSRC, p.farm, num(p.kg), num(p.n), num(e.amount)); }
+  for (const d of S.dates) { if (d < from) continue; if (d > to) break; if (days.has(d)) continue; for (const r of legacyPigs(d)) add(d, NOSRC, r.farm, num(r.kg), num(r.n), r.amt); }
+  const fo = farmSrc(), ord = s => s === NOSRC ? 9999 : fo.includes(s) ? fo.indexOf(s) : 999;
+  return Object.values(F).sort((a, b) => ord(a.src) - ord(b.src) || b.amt - a.amt);
+}
 function farmHTML(from, to) {
-  const I = pigIn(from, to); if (!I.farms.length) return "";
-  return `<div class="sec">Pig cost by type</div>
-  <table class="lined"><colgroup><col style="width:28%"><col style="width:12%"><col style="width:21%"><col style="width:15%"><col style="width:24%"></colgroup>
-    <thead><tr><th>ประเภท</th><th class="n">ตัว</th><th class="n">กก.</th><th class="n">฿/กก.</th><th class="n">บาท</th></tr></thead>
-    <tbody>${I.farms.map(f => `<tr><td>${esc(f.farm)}<span class="xsm">${f.days.size} วัน</span></td><td class="n">${fmtN(f.n, 0)}</td><td class="n">${kg1(f.kg)}</td><td class="n pencil">${f.kg ? fmtN(f.amt / f.kg) : "–"}</td><td class="n ink">${wb(f.amt)}</td></tr>`).join("")}
-    <tr class="tot"><td>รวม</td><td class="n">${fmtN(I.n, 0)}</td><td class="n">${kg1(I.kg)}</td><td class="n pencil">${I.kg ? fmtN(I.amt / I.kg) : "–"}</td><td class="n"><span class="dbl">${wb(I.amt)}</span></td></tr></tbody></table>`;
+  const L = farmBuys(from, to); if (!L.length) return "";
+  const T = L.reduce((t, f) => ({ n: t.n + f.n, kg: t.kg + f.kg, amt: t.amt + f.amt }), { n: 0, kg: 0, amt: 0 });
+  return `<div class="sec">Pig cost by farm</div>
+  <table class="lined"><colgroup><col style="width:30%"><col style="width:11%"><col style="width:20%"><col style="width:15%"><col style="width:24%"></colgroup>
+    <thead><tr><th>ฟาร์ม</th><th class="n">ตัว</th><th class="n">กก.</th><th class="n">฿/กก.</th><th class="n">บาท</th></tr></thead>
+    <tbody>${L.map(f => `<tr class="tap" data-act="farmLed" data-f="${esc(f.src)}"><td>${esc(f.src)} <span class="pencil">›</span><span class="xsm">${esc([...f.tys].join(" · "))} · ${f.days.size} วัน</span></td><td class="n">${fmtN(f.n, 0)}</td><td class="n">${kg1(f.kg)}</td><td class="n pencil">${f.kg ? fmtN(f.amt / f.kg) : "–"}</td><td class="n ink">${wb(f.amt)}</td></tr>`).join("")}
+    <tr class="tot"><td>รวม</td><td class="n">${fmtN(T.n, 0)}</td><td class="n">${kg1(T.kg)}</td><td class="n pencil">${T.kg ? fmtN(T.amt / T.kg) : "–"}</td><td class="n"><span class="dbl">${wb(T.amt)}</span></td></tr></tbody></table>`;
+}
+// สมุดเจ้าหนี้ของฟาร์ม (Korn 11 ธ.ค.: log แยกรายคนที่จ่าย): ซื้ออะไร วันไหน เท่าไร ค้างเท่าไร + เงินที่จ่ายไปจากบัญชีไหน · ดูอย่างเดียว
+function renderFarmLed() {
+  const name = S.detail.id, [from, to] = stRange(), pc = pigCatSet();
+  const mine = S.expenses.filter(e => { if (!pc.has(e.cat) || num(e.amount) <= 0.004) return false; const p = pigParse(e.desc); return !!p && (p.src || NOSRC) === name; });
+  const owe = r2(mine.reduce((s, e) => s + expLeft(e), 0));
+  const inR = mine.filter(e => e.date >= from && e.date <= to).sort((a, b) => a.date < b.date ? -1 : a.date > b.date ? 1 : 0);
+  const many = new Set(inR.map(e => pigParse(e.desc).farm)).size > 1, T = { n: 0, kg: 0, amt: 0, left: 0 };
+  const rows = inR.map(e => { const p = pigParse(e.desc), left = expLeft(e), amt = num(e.amount); T.n += num(p.n); T.kg += num(p.kg); T.amt += amt; T.left += left;
+    const st = left <= 0.004 ? `<span class="pst ok">✓ ครบ</span>` : left < amt - 0.004 ? `<span class="pst part">${wb(left)}</span>` : `<span class="ink">${wb(left)}</span>`;
+    return `<tr><td>${thShort(e.date)}${many ? `<span class="xsm">${esc(p.farm)}</span>` : ""}</td><td class="n">${num(p.n) ? fmtN(num(p.n), 0) : ""}</td><td class="n">${num(p.kg) ? kg1(num(p.kg)) : ""}</td><td class="n pencil">${num(p.p) ? fmtN(num(p.p)) : ""}</td><td class="n">${wb(amt)}</td><td class="n">${st}</td></tr>`; });
+  const ids = new Set(mine.map(e => e.id)), pays = accFlows().filter(x => x.kind === "exp" && ids.has(x.eid) && x.d >= from && x.d <= to).sort((a, b) => a.d < b.d ? 1 : a.d > b.d ? -1 : 0);
+  const paid = r2(pays.reduce((s, x) => s + Math.abs(x.amt), 0)), g = owe > 0.004 ? oweGroups(todayISO()).find(x => x.cat === "ค่าหมู" && x.name === name) : null;
+  let ph = "", lastD = "";
+  for (const x of pays) { if (x.d !== lastD) { ph += `<div class="ahd">${dowS(parseISO(x.d).getDay())} ${thShort(x.d)}</div>`; lastD = x.d; }
+    ph += `<div class="atx"><span class="atn">${esc(accName(x.acc))}<span class="small pencil">${esc(x.sub)}</span></span><span class="atv"><b class="c-out">${money(Math.abs(x.amt))}</b></span></div>`; }
+  $("#drawer").innerHTML = `<div class="book">
+    <header class="cover"><div class="k">สมุดเจ้าหนี้</div><h2>${esc(name)}</h2><button class="x" data-act="closeDetail" aria-label="ปิด">✕</button></header>
+    <div class="page">
+      <div class="headline"><div><span class="lbl">ค้างจ่ายทั้งหมด</span><div class="big">${money(owe)}</div></div>${g ? `<button type="button" class="btn" data-act="xpOpen" data-k="${esc(g.key)}" data-u="${todayISO()}">จ่าย ›</button>` : ""}</div>
+      <div class="periodbar"><div class="seg sm" role="group" aria-label="ช่วง"><button data-act="stMode" data-m="week" aria-pressed="${S.stMode === "week"}">วีค</button><button data-act="stMode" data-m="month" aria-pressed="${S.stMode === "month"}">เดือน</button></div>
+        <div class="rangenav"><button class="icon" data-act="stPrev" aria-label="ก่อนหน้า">‹</button><span class="lbl2">${S.stMode === "month" ? thMonth(from) : rangeLabel(from, to)}</span><button class="icon" data-act="stNext" aria-label="ถัดไป">›</button></div></div>
+      <div class="sumbox"><div><span>ซื้อ</span><b class="c-sale">${money(T.amt)}</b></div><div><span>จ่ายในช่วงนี้</span><b class="c-in">${money(paid)}</b></div></div>
+      <div class="sec">Purchases</div>
+      ${rows.length ? `<table class="lined daily ledger"><colgroup><col style="width:17%"><col style="width:8%"><col style="width:19%"><col style="width:10%"><col style="width:25%"><col style="width:21%"></colgroup>
+        <thead><tr><th>วันที่</th><th class="n">ตัว</th><th class="n">กก.</th><th class="n">฿/กก.</th><th class="n">ยอด</th><th class="n">ค้าง</th></tr></thead>
+        <tbody>${rows.join("")}
+        <tr class="tot"><td>รวม</td><td class="n">${fmtN(T.n, 0)}</td><td class="n">${fmtN(T.kg, 0)}</td><td class="n"></td><td class="n">${wb(T.amt)}</td><td class="n">${T.left > 0.004 ? wb(T.left) : "✓"}</td></tr></tbody></table>`
+        : `<p class="note">ช่วงนี้ไม่ได้ซื้อ</p>`}
+      <div class="sec">Payments</div>
+      ${ph ? `<div class="atxl">${ph}</div>` : `<p class="note">ช่วงนี้ไม่มีจ่ายเงิน</p>`}
+      <p class="note">ดูอย่างเดียว${name === NOSRC ? " · รายการที่บันทึกก่อนมีชื่อฟาร์ม" : ""}</p>
+    </div></div>`;
 }
 /* ---------- FlowAccount: เลือกลูกค้าบริษัท แล้วเอาข้อมูลไปกรอก/นำเข้า FlowAccount ----------
    FlowAccount นำเข้า Excel ได้เฉพาะ "ขายเงินสด" (แพ็กเกจ Standard ขึ้นไป) ใบแจ้งหนี้/ใบเสร็จต้องกรอกเอง ใช้ตารางนี้ดู
@@ -4492,13 +4857,14 @@ function daysTxt(ds) {
 function oweGroups(upTo) {
   const its = expItems(), pigCats = new Set(its.filter(x => x.kind === "หมู").flatMap(x => [x.name, ...x.alias])), G = new Map();
   const ord = c => { const i = its.findIndex(x => catIs(x, c)); return i < 0 ? 999 : i; }, ford = n => { const i = S.farms.findIndex(f => f.name === n); return i < 0 ? 999 : i; };
+  const fo = farmSrc(), sord = n => { const i = fo.indexOf(n); return i < 0 ? 400 : i; }; // แยกฟาร์ม: เรียงตาม Settings › Farm · รายการเก่า (ตามประเภท) อยู่ท้าย
   for (const e of S.expenses) {
     const left = expLeft(e); if (e.date > upTo || left <= 0.004) continue;
     const c = catName(e.cat || "อื่นๆ"), p = pigCats.has(e.cat) ? pigParse(e.desc) : null, it0 = its.find(x => catIs(x, e.cat));
-    const key = p && p.farm ? `${c} · ${p.farm}` : c;
+    const py = pigPayee(p), key = py ? `${c} · ${py}` : c;
     if (!G.has(key)) { const it = it0;
-      G.set(key, { key, ids: [], days: [], rows: [], total: 0, o: ord(e.cat), f: p ? ford(p.farm) : 0,
-        cat: !it ? "Other" : it.kind === "เดือน" ? "Monthly" : xCatOf(it), name: p && p.farm ? p.farm : it ? xShort(it) : c }); }
+      G.set(key, { key, ids: [], days: [], rows: [], total: 0, o: ord(e.cat), f: p ? (p.src ? sord(p.src) : 500 + ford(p.farm)) : 0,
+        cat: !it ? "Other" : it.kind === "เดือน" ? "Monthly" : xCatOf(it), name: py ? py : it ? xShort(it) : c }); }
     const g = G.get(key); g.ids.push(e.id); g.days.push(e.date); g.rows.push({ id: e.id, d: e.date, left, amt: r2(num(e.amount)) }); g.total = r2(g.total + left);
   }
   const co = c => { const i = OWE_CATS.indexOf(c); return i < 0 ? 9 : i; };
@@ -4528,13 +4894,28 @@ const accLabel = a => isSplit(a) ? splitList(a).map(x => accName(x.id)).join(" +
    จ่ายเต็มรายการในครั้งเดียว = เก็บแบบเดิม (ช่องทาง + บัญชี + จ่ายวันที่)
    จ่ายไม่เต็ม = เก็บประวัติจ่ายในรายการ (pays, ชีตคอลัมน์ J) "2026-12-03:kbank-1=500|bbl-1=300;2026-12-05:cash=200" ยอดที่เหลือยังค้าง */
 const OWE_CATS = ["ค่าหมู", "ค่าทำ", "ค่ารถ", "Other", "Monthly"];
+// Korn 11 ธ.ค.: เก็บเวลาที่กดจ่ายต่อท้าย "@1903" (เครื่องรุ่นเก่าอ่านยอดได้เหมือนเดิม เพราะ num ตัดตัวหนังสือท้ายทิ้ง)
 const paysOf = e => String((e && e.pays) || "").split(";").map(s => {
   const i = s.indexOf(":"); if (i < 0) return null;
-  const d = s.slice(0, i).trim(), o = {};
-  s.slice(i + 1).split("|").forEach(x => { const [k, v] = x.split("="); const id = String(k || "").trim(); if (id && num(v) > 0.004) o[id] = r2((o[id] || 0) + num(v)); });
-  return /^\d{4}-\d{2}-\d{2}$/.test(d) && Object.keys(o).length ? { d, o } : null;
+  const d = s.slice(0, i).trim(), o = {}; let body = s.slice(i + 1), t = "";
+  const tm = body.match(/@(\d{4}(?:\d{2})?)\s*$/); if (tm) { t = tm[1]; body = body.slice(0, tm.index); }
+  body.split("|").forEach(x => { const [k, v] = x.split("="); const id = String(k || "").trim(); if (id && num(v) > 0.004) o[id] = r2((o[id] || 0) + num(v)); });
+  return /^\d{4}-\d{2}-\d{2}$/.test(d) && Object.keys(o).length ? { d, o, t } : null;
 }).filter(Boolean);
-const paysStr = L => L.map(p => `${p.d}:${splitStr(p.o)}`).join(";");
+const paysStr = L => L.map(p => `${p.d}:${splitStr(p.o)}${p.t ? "@" + p.t : ""}`).join(";");
+const nowHM = () => { const n = new Date(); return [n.getHours(), n.getMinutes(), n.getSeconds()].map(x => String(x).padStart(2, "0")).join(""); }; // HHMMSS: จ่าย 2 ครั้งในนาทีเดียวกันยังแยกกันได้
+const hmTxt = t => t ? `${t.slice(0, 2)}:${t.slice(2, 4)}` : "";
+// ยอดใหม่น้อยกว่าที่จ่ายไปแล้ว: ตัดส่วนที่เกินออกจากการจ่ายครั้งหลังสุดก่อน (บัญชีท้ายก่อน)
+function paysTrim(L, amount) {
+  let over = r2(L.reduce((s, p) => s + paySum(p.o), 0) - amount); if (over <= 0.004) return L;
+  const R = L.map(p => ({ ...p, o: { ...p.o } }));
+  for (let i = R.length - 1; i >= 0 && over > 0.004; i--) for (const k of Object.keys(R[i].o).reverse()) {
+    if (over <= 0.004) break; const q = r2(Math.min(over, R[i].o[k])); R[i].o[k] = r2(R[i].o[k] - q); over = r2(over - q); if (R[i].o[k] <= 0.004) delete R[i].o[k];
+  }
+  return R.filter(p => Object.keys(p.o).length);
+}
+// ยกเลิกการจ่ายทั้งหมดของรายการ = กลับไปค้างจ่าย
+const expUnpaidOf = e => { const r = { ...e, method: UNPAID }; delete r.pays; delete r.paid; delete r.acct; return r; };
 const paySum = o => r2(Object.values(o || {}).reduce((s, v) => s + num(v), 0));
 const expPaidPart = e => r2(paysOf(e).reduce((s, p) => s + paySum(p.o), 0));
 // ยังค้างเท่าไร: รายการค้างจ่าย ลบส่วนที่จ่ายไปแล้ว
@@ -4543,6 +4924,7 @@ const methodOfO = o => { const ks = Object.keys(o); return ks.length === 1 ? met
 // ใส่ประวัติจ่ายแล้วจัดสถานะ: ครบแล้ว = ช่องทาง/บัญชีรวม/จ่ายวันที่ล่าสุด · ยังไม่ครบ = ค้างจ่าย
 function expApplyPays(e, L) {
   const r = { ...e }; if (!L.length) { delete r.pays; return r; }
+  L = paysTrim(L, num(r.amount)); if (!L.length) return expUnpaidOf(r);
   const all = {}; L.forEach(p => { for (const k in p.o) all[k] = r2((all[k] || 0) + p.o[k]); });
   const ks = Object.keys(all); r.pays = paysStr(L); r.acct = ks.length === 1 ? ks[0] : splitStr(all);
   if (num(r.amount) - paySum(all) > 0.004) { r.method = UNPAID; delete r.paid; }
@@ -4584,7 +4966,7 @@ function xpOpen(key, upTo, accId) {
 // รายละเอียดสั้นของรายจ่าย 1 แถว: หมู = ตัว · กก. × ราคา · อื่นๆ = รายละเอียดที่บันทึก
 function expDetail(e) {
   if (!e) return ""; const p = pigParse(e.desc);
-  if (p) return [num(p.n) ? `${fmtN(num(p.n), 0)} ตัว` : "", num(p.kg) ? `${fmtN(num(p.kg), 1)} กก. × ${fmtN(num(p.p))}` : "", num(p.disc) ? `ลด ${money(num(p.disc))}` : ""].filter(Boolean).join(" · ");
+  if (p) return [[p.src ? p.farm : "", num(p.n) ? `${fmtN(num(p.n), 0)} ตัว` : ""].filter(Boolean).join(" "), num(p.kg) ? `${fmtN(num(p.kg), 1)} กก. × ${fmtN(num(p.p))}` : "", num(p.disc) ? `ลด ${money(num(p.disc))}` : ""].filter(Boolean).join(" · ");
   return String(e.desc || "").replace(/ บาท/g, "");
 }
 function xpAccOn(P) { const ord = accActive().map(a => a.id); return P.acc.filter(x => ord.includes(x.id)).sort((a, b) => ord.indexOf(a.id) - ord.indexOf(b.id)); }
@@ -4709,8 +5091,8 @@ async function saveXPay() {
     for (const p of pool) { if (n <= 0.004) break; const q = r2(Math.min(n, p.v)); if (q > 0.004) { o[p.k] = r2((o[p.k] || 0) + q); p.v = r2(p.v - q); n = r2(n - q); } }
     const L = paysOf(e), ks = Object.keys(o), full = !L.length && Math.abs(need - num(e.amount)) < 0.005;
     if (!full && !partReady()) { bad = true; return; }
-    if (full) { const r = { ...e, acct: ks.length === 1 ? ks[0] : splitStr(o), method: methodOfO(o), paid: P.date }; delete r.pays; ops.push(r); }
-    else ops.push(expApplyPays(e, [...L, { d: P.date, o }]));
+    if (full && !partReady()) { const r = { ...e, acct: ks.length === 1 ? ks[0] : splitStr(o), method: methodOfO(o), paid: P.date }; delete r.pays; ops.push(r); }
+    else ops.push(expApplyPays(e, [...L, { d: P.date, o, t: nowHM() }])); // Korn 11 ธ.ค.: ทุกครั้งที่จ่ายเก็บวันที่ + เวลา ไว้ยกเลิก/ดูย้อนหลังได้
   };
   const leg = new Map();
   for (const x of days) {
@@ -4737,7 +5119,8 @@ async function saveXPay() {
   if (!ops.length) return fail("ไม่มีอะไรเปลี่ยน");
   const name = P.g.name, msg = T > 0.004 ? `จ่าย ${name} ${money(T)} แล้ว${D > 0.004 ? ` · ลด ${money(D)}` : ""}` : `ลด ${name} ${money(D)} แล้ว`;
   for (const e of ops) { const i = S.expenses.findIndex(y => y.id === e.id); if (i >= 0) S.expenses[i] = e; else S.expenses.push(e); }
-  closeXPay(); render(); // เปิดได้จากหน้า Expense แท็บรับ/จ่าย หรือหน้าบัญชี
+  closeXPay(); render(); // เปิดได้จากหน้า Expense แท็บรับ/จ่าย หน้าบัญชี หรือสมุดฟาร์ม
+  if (S.detail && S.detail.k === "farm" && !$("#drawer").hidden) renderDetail();
   await sendExpenses(ops, msg);
 }
 
@@ -4767,15 +5150,16 @@ function accFlows() {
   const out = [], cn = id => { const c = partyById("sale", id); return c ? c.name : id; };
   for (const d of S.dates) {
     const ls = (S.days[d] && S.days[d].lines) || {};
-    for (const id in ls) { const sp = lineAcct(ls[id]); for (const k in sp) out.push({ d, acc: k, amt: sp[k], kind: "sale", label: `รับเงิน ${cn(id)}`, cid: id }); }
+    // เงินรับแยกก้อน (Korn 12 ธ.ค.): 1 ก้อน = 1 รายการในบัญชี พร้อมเวลา เทียบกับแอปธนาคารได้ทีละรายการ
+    for (const id in ls) { if (!num(ls[id].paid)) continue; for (const x of rcOf(ls[id])) { const sp = rcAcct(x); for (const k in sp) out.push({ d, t: x.t, acc: k, amt: sp[k], kind: "sale", label: `รับเงิน ${cn(id)}`, cid: id, rid: x.t, w: x.w }); } }
   }
   for (const e of S.expenses) { const a = r2(num(e.amount)); if (a <= 0.004) continue;
     const L = paysOf(e);
     if (L.length) { const part = L.length > 1 || paySum(L[0].o) < a - 0.004;
-      for (const p of L) for (const k in p.o) out.push({ d: p.d, acc: k, amt: -p.o[k], kind: "exp", ed: e.date, label: (pigParse(e.desc) || {}).farm || catName(e.cat || "อื่นๆ"), sub: expTxSub(e, p.o, k, part ? `จ่ายบางส่วน ${money(paySum(p.o))} จาก ${money(a)}` : ""), eid: e.id });
+      for (const p of L) for (const k in p.o) out.push({ d: p.d, t: p.t, acc: k, amt: -p.o[k], kind: "exp", ed: e.date, label: pigPayee(pigParse(e.desc)) || catName(e.cat || "อื่นๆ"), sub: expTxSub(e, p.o, k, part ? `จ่ายบางส่วน ${money(paySum(p.o))} จาก ${money(a)}` : ""), eid: e.id });
       continue; }
     if (expUnpaid(e)) continue; const M = expAccMap(e), many = Object.keys(M).length > 1;
-    for (const k in M) out.push({ d: expPayDate(e), acc: k, amt: -M[k], kind: "exp", ed: e.date, label: (pigParse(e.desc) || {}).farm || catName(e.cat || "อื่นๆ"), sub: expTxSub(e, M, k, many ? `รวม ${money(a)}` : ""), eid: e.id }); }
+    for (const k in M) out.push({ d: expPayDate(e), acc: k, amt: -M[k], kind: "exp", ed: e.date, label: pigPayee(pigParse(e.desc)) || catName(e.cat || "อื่นๆ"), sub: expTxSub(e, M, k, many ? `รวม ${money(a)}` : ""), eid: e.id }); }
   for (const m of S.moves) {
     const a = r2(num(m.amount)), base = { d: m.date, sub: m.desc || "", mid: m.id, kind: m.type };
     if (m.type === "pin") out.push({ ...base, acc: m.to || "", amt: Math.abs(a), label: `${m.cat || "เงินเข้า"} (ส่วนตัว)` });
@@ -5055,11 +5439,11 @@ const cardDueTxt = c => !c ? "" : c.settled ? "บิลล่าสุดจ่
    แตะบัญชี = ฝั่งขวาเป็นของบัญชีนั้น (ตัวเลข กราฟ รายการของช่วงที่เลือก) · มือถือ = ยอดรวม → กราฟ → รายชื่อ แตะบัญชีแล้วเปิดในที่เดียวกัน มี "‹ ทุกบัญชี"
    ยอดคงเหลือ = ณ วันสุดท้ายของช่วง (ช่วงนี้ = วันนี้) เหมือน statement */
 // แตะรายการในบัญชี = ไปแก้ที่ต้นทาง (ใช้ทั้งหน้านี้และหน้าบัญชีแบบเดิม)
-const accTxGo = x => x.kind === "sale" ? `data-act="payOpen" data-edit="1" data-id="${esc(x.cid)}" data-date="${x.d}"` : x.kind === "exp" ? `data-act="accTxInfo" data-eid="${esc(x.eid)}" data-d="${x.d}"`
+const accTxGo = x => x.kind === "sale" ? `data-act="payOpen" data-edit="1" data-id="${esc(x.cid)}" data-date="${x.d}" data-rid="${esc(x.rid || "")}"` : x.kind === "exp" ? `data-act="accTxInfo" data-eid="${esc(x.eid)}" data-d="${x.d}" data-t="${esc(x.t || "")}"`
   : x.kind === "pin" || x.kind === "pout" ? `data-act="pvGo" data-mid="${esc(x.mid)}"` : `data-act="mvEdit" data-mid="${esc(x.mid)}"`;
 // รายการของบัญชีในช่วง [f, t] ใหม่สุดก่อน พร้อมยอดคงเหลือหลังแต่ละรายการ
 function accTxRows(a, st, f, t) {
-  const mine = st.flows.filter(x => x.acc === a.id && x.d >= a.od && x.d <= t).sort((x, y) => x.d < y.d ? -1 : x.d > y.d ? 1 : 0);
+  const mine = st.flows.filter(x => x.acc === a.id && x.d >= a.od && x.d <= t).sort((x, y) => x.d < y.d ? -1 : x.d > y.d ? 1 : (x.t || "") < (y.t || "") ? -1 : (x.t || "") > (y.t || "") ? 1 : 0);
   let bal = a.open; const out = [];
   for (const x of mine) { bal = r2(bal + x.amt); if (x.d >= f) out.push({ ...x, bal }); }
   return out.reverse();
@@ -5094,30 +5478,40 @@ function acctHTML(from, to) {
     ${sa && (T.ti || T.to) ? `<p class="small pencil" style="margin:6px 0 0">Transfers (not counted above): ${[T.ti ? `in ${money(r2(T.ti))}` : "", T.to ? `out ${money(r2(T.to))}` : ""].filter(Boolean).join(" · ")}</p>` : ""}`;
   const chart = `<div class="cflow"><div class="cfg" style="grid-template-columns:repeat(${B.length},minmax(0,1fr))">${cols}</div></div>
     <div class="cfsel"><b>${monthly ? thMonth(sb.f) : `${dowS(parseISO(sb.f).getDay())} ${thShort(sb.f)}`}</b>${sb.i || sb.o ? `${sb.i ? `<span><i class="kin"></i>In ${money(r2(sb.i))}</span>` : ""}${sb.o ? `<span><i class="kout"></i>Out ${money(r2(sb.o))}</span>` : ""}<span class="pencil">Net <b class="${snet < 0 ? "c-out" : "c-in"}">${money(Math.abs(snet))}</b></span>` : `<span class="pencil">No money in/out</span>`}</div>`;
+  // รายการเงินเข้า/ออก (ใหม่สุดก่อน) แยกวัน · Korn 12 ธ.ค.: ไม่ใช่แค่ของวันนี้ ดูย้อนหลังได้หลายวัน · เอากราฟของแต่ละบัญชีออก (กราฟเหลือแค่หน้ารวม)
+  const cache = {};
+  const txList = (L, many) => { let html = "", lastD = "";
+    for (const x of L) {
+      if (x.d !== lastD) { html += `<div class="ahd">${dowS(parseISO(x.d).getDay())} ${thShort(x.d)}</div>`; lastD = x.d; }
+      const sub = [many ? accName(x.acc) : "", x.kind === "sale" ? [x.t ? hmTxt(x.t) : "", x.w ? `ตัด ${x.w}` : accCutTxt(x.cid, x.d, cache)].filter(Boolean).join(" · ") : x.kind === "xfer" ? "Transfer" : x.kind === "adj" ? "Adjust" : x.kind === "exp" ? [x.t ? hmTxt(x.t) : "", x.ed ? `ของ ${thShort(x.ed)}` : x.sub].filter(Boolean).join(" · ") : x.sub].filter(Boolean).join(" · ");
+      html += `<button type="button" class="atx" ${accTxGo(x)}><span class="atn">${esc(x.label)}${sub ? `<span class="small pencil">${esc(sub)}</span>` : ""}</span>
+        <span class="atv"><b class="${x.amt > 0 ? "c-in" : "c-out"}">${money(Math.abs(x.amt))}</b>${x.bal != null ? `<span class="small pencil">${money(x.bal)}</span>` : ""}</span></button>`;
+    }
+    return html; };
   let main;
   if (sa) {
-    // บัญชีที่เลือก: ยอด · เลขบัญชี · ปุ่ม → ตัวเลขช่วงนี้ → กราฟ → รายการของช่วงนี้ (ใหม่สุดก่อน)
-    const cash = sa.id === "cash", c = accLastCheck(sa.id), txs = accTxRows(sa, st, from, end), shown = txs.slice(0, S.accN || 30), cache = {};
-    let html = "", lastD = "";
-    for (const x of shown) {
-      if (x.d !== lastD) { html += `<div class="ahd">${dowS(parseISO(x.d).getDay())} ${thShort(x.d)}</div>`; lastD = x.d; }
-      const sub = x.kind === "sale" ? accCutTxt(x.cid, x.d, cache) : x.kind === "xfer" ? "Transfer" : x.kind === "adj" ? "Adjust" : x.kind === "exp" && x.ed ? `ของ ${thShort(x.ed)}` : x.sub;
-      html += `<button type="button" class="atx" ${accTxGo(x)}><span class="atn">${esc(x.label)}${sub ? `<span class="small pencil">${esc(sub)}</span>` : ""}</span>
-        <span class="atv"><b class="${x.amt > 0 ? "c-in" : "c-out"}">${money(Math.abs(x.amt))}</b><span class="small pencil">${money(x.bal)}</span></span></button>`;
-    }
+    // บัญชีที่เลือก: ยอด · เลขบัญชี · ปุ่ม → ตัวเลขช่วงนี้ → รายการล่าสุด (ทุกวัน ไม่ใช่แค่ช่วงที่เลือก)
+    const txs = accTxRows(sa, st, sa.od, t), shown = txs.slice(0, S.accN || 30), html = txList(shown, false);
     main = `<button type="button" class="link a2back" data-act="accPick" data-id="">‹ All accounts</button>
       <div class="a2acc"><div><span class="lbl">${esc(sa.name)}</span><div class="big${bal(sa.id) < 0 ? " neg" : ""}">${money(bal(sa.id))}</div></div></div>
       ${sa.no ? `<div class="accno"><span>${esc(sa.bank)} <b>${esc(sa.no)}</b>${sa.owner ? `<span class="small pencil">${esc(sa.owner)}</span>` : ""}</span><button class="btn sm" data-act="accCopyNo" data-no="${esc(sa.no)}">Copy</button></div>` : ""}
       <div class="aact">${accPayBtn(sa)}<button class="link small aadj" data-act="accAdj" data-id="${esc(sa.id)}">Adjust balance</button></div>
-      ${stat}${chart}
-      <div class="asec"><span>Transactions</span><span class="small pencil" style="font-weight:400;letter-spacing:0">${txs.length}</span></div>
+      ${stat}
+      <div class="asec"><span>Recent transactions</span><span class="small pencil" style="font-weight:400;letter-spacing:0">${txs.length}</span></div>
       <div class="atxl">${html || `<p class="note">No transactions</p>`}</div>
       ${txs.length > shown.length ? `<button type="button" class="btn amore" data-act="accMore2">Show more (${txs.length - shown.length})</button>` : ""}
       ${html ? `<p class="note">Small number = balance after</p>` : ""}`;
   } else {
+    // ทุกบัญชี: รายการล่าสุดของทุกบัญชีรวมกัน (ไม่นับปรับยอด 0 ที่กดว่าเช็กแล้ว)
+    const all = st.flows.filter(x => { const a = accById(x.acc); return a && !isCard(a) && x.d >= a.od && x.d <= t && !(x.kind === "adj" && Math.abs(x.amt) < 0.005); })
+      .sort((x, y) => x.d < y.d ? 1 : x.d > y.d ? -1 : (x.t || "") < (y.t || "") ? 1 : (x.t || "") > (y.t || "") ? -1 : 0);
+    const shown = all.slice(0, S.accN || 30), html = txList(shown, true);
     main = `${stat}${chart}
       <div class="a2pills">${payMode() && owedTotal() ? `<button type="button" class="btn sm aowed2" data-act="goPayOut">Unpaid ${money(owedTotal())} ›</button>` : ""}<button type="button" class="btn sm" data-act="accXfer" data-id="">⇄ Transfer</button></div>
-      <p class="note">Excludes transfers and adjustments</p>`;
+      <p class="note">Excludes transfers and adjustments</p>
+      <div class="asec"><span>Recent transactions</span></div>
+      <div class="atxl">${html || `<p class="note">No transactions</p>`}</div>
+      ${all.length > shown.length ? `<button type="button" class="btn amore" data-act="accMore2">Show more (${all.length - shown.length})</button>` : ""}`;
   }
   return `<div class="ac2 ${sa ? "haspg" : "nopg"}">
     <div class="a2tot"><button type="button" class="a2totb${sa ? "" : " on"}" data-act="accPick" data-id=""><span class="lbl">Total balance</span><span class="big${total < 0 ? " neg" : ""}">${money(total)}</span></button>
@@ -5159,7 +5553,7 @@ function renderAccView() {
   let html = "", lastD = "";
   for (const x of shown) {
     if (x.d !== lastD) { html += `<div class="ahd">${dowS(parseISO(x.d).getDay())} ${thShort(x.d)}</div>`; lastD = x.d; }
-    const sub = x.kind === "sale" ? accCutTxt(x.cid, x.d, cache) : x.kind === "xfer" ? "โอนระหว่างบัญชี" : x.kind === "adj" ? "ปรับยอด" : x.kind === "exp" && x.ed ? `ของ ${thShort(x.ed)}` : x.sub;
+    const sub = x.kind === "sale" ? [x.t ? hmTxt(x.t) : "", x.w ? `ตัด ${x.w}` : accCutTxt(x.cid, x.d, cache)].filter(Boolean).join(" · ") : x.kind === "xfer" ? "โอนระหว่างบัญชี" : x.kind === "adj" ? "ปรับยอด" : x.kind === "exp" && x.ed ? `ของ ${thShort(x.ed)}` : x.sub;
     // แบบแอปธนาคาร: +เงินเข้า (เขียว) / −เงินออก
     html += `<button type="button" class="atx" ${go(x)}><span class="atn">${esc(x.label)}${sub ? `<span class="small pencil">${esc(sub)}</span>` : ""}${unk ? `<span class="small warnp">ยังไม่ได้เลือกบัญชี</span>` : ""}</span>
       <span class="atv"><b class="${x.amt > 0 ? "c-in" : "c-out"}">${money(Math.abs(x.amt))}</b>${unk ? "" : `<span class="small pencil">${money(x.bal)}</span>`}</span></button>`;
@@ -5410,7 +5804,17 @@ async function leavePvOk() {
 /* ---------- Settings (v3.35, Korn 3 ธ.ค.): หน้าแรกเป็นรายการหัวข้อ แตะแล้วเข้าไปแก้ทีละเรื่อง ----------
    มือถือ: แตะหัวข้อ = เข้าไปหน้านั้น มี "‹ Settings" กลับ · iPad (กว้าง ≥ 760): รายการซ้าย หน้าที่เลือกขวา แบบ Settings ของ iPad
    ตั้งค่าเริ่มต้น (วีคเริ่มวัน ฯลฯ) แก้ในรายการได้เลย ไม่ต้องเข้าไปอีกหน้า */
-const SET_PG = { cust: "Customer", pig: "Pig type", acct: "Account", audit: "Data check" };
+const SET_PG = { cust: "Customer", pig: "Pig type", farm: "Farm", acct: "Account", audit: "Data check" };
+// Settings › Farm (Korn 11 ธ.ค.): ชื่อฟาร์มที่ซื้อหมู เพิ่ม/ลบ/แก้ชื่อ · ลบ = ไม่ขึ้นให้เลือกอีก รายการเก่ายังอยู่
+function farmSetHTML() {
+  if (!expItems().some(x => x.kind === "หมู")) return `<p class="note">ยังไม่มีหัวข้อค่าหมู (Expense › จัดหัวข้อ)</p>`;
+  const L = farmSrc();
+  return `${L.length ? `<table class="lined settbl"><colgroup><col style="width:78%"><col style="width:22%"></colgroup>
+      <thead><tr><th>ฟาร์ม</th><th class="n"></th></tr></thead><tbody>${L.map((n, i) => `<tr><td><input class="fld l" data-fsn="${i}" value="${esc(n)}" aria-label="ชื่อฟาร์ม ${esc(n)}"></td>
+      <td class="n"><button type="button" class="link small" data-act="farmSrcDel" data-i="${i}" aria-label="ลบ ${esc(n)}">ลบ</button></td></tr>`).join("")}</tbody></table>` : `<p class="note">ยังไม่มีฟาร์ม</p>`}
+    <div class="toolbar" style="margin-top:8px"><input class="fld l" id="newFarmSrc" placeholder="ชื่อฟาร์มใหม่" aria-label="ชื่อฟาร์มใหม่" style="max-width:260px"><button class="btn" data-act="farmSrcAdd">เพิ่มฟาร์ม</button></div>
+    <p class="note">ลบชื่อ = ไม่ขึ้นให้เลือกอีก รายการเก่ายังอยู่ · เปลี่ยนชื่อ = ใช้กับรายการใหม่</p>`;
+}
 function renderSettings() {
   // ไม่ได้เลือกหัวข้อ = โชว์แค่รายการหัวข้อ (iPad ด้วย) · Korn 3 ธ.ค.: ไม่อยากให้เปิดมาแล้วตารางลูกค้าทั้งหมดโผล่เลย
   const pg = SET_PG[S.setPg] ? S.setPg : "", key = pg;
@@ -5435,6 +5839,7 @@ function renderSettings() {
     <div class="sec">Lists</div>
     ${go("cust", "Customer", `${cnt} ราย`)}
     ${go("pig", "Pig type", esc(pigs.map(f => f.name).join(" · ")))}
+    ${go("farm", "Farm", esc(farmSrc().join(" · ")))}
     ${go("acct", "Account", accOn() ? `${accActive().length} บัญชี` : "")}
     <div class="sec">Defaults</div>
     <label class="it" for="sWeek"><span class="itl">Week starts</span><select class="fld" id="sWeek" data-sf="weekStart">${DOW_EN.map((d, i) => `<option value="${i}" ${i === S.set.weekStart ? "selected" : ""}>${d}</option>`).join("")}</select></label>
@@ -5457,6 +5862,7 @@ function renderSettings() {
     pig: () => `${S.farms.length ? table("buy") : `<p class="note">ยังไม่มีประเภทหมู</p>`}
       <div class="toolbar" style="margin-top:8px"><input class="fld l" id="newFarm" placeholder="ประเภทหมูใหม่" aria-label="ประเภทหมูใหม่" style="max-width:260px"><button class="btn" data-act="addParty" data-pk="buy">เพิ่มประเภท</button>${S.farms.length > 1 ? `<button class="btn" data-act="reorderOpen" data-pk="buy">จัดลำดับ</button>` : ""}</div>
       <p class="note">เว้นว่าง = ใช้ราคาครั้งล่าสุด</p>`,
+    farm: () => farmSetHTML(),
     acct: () => accSettingsHTML(),
     audit: () => auditHTML(),
   };
@@ -5662,6 +6068,49 @@ function askConfirm(msg, ok = "ยืนยัน", no = "ยกเลิก") {
     $("#mYes").onclick = () => done(true); $("#mNo").onclick = () => done(false);
   });
 }
+// เหมือน askConfirm แต่มีปุ่มเพิ่ม (ปุ่มลิงก์สีแดงซ้ายมือ = danger) · คืนค่า v ของปุ่มที่กด · ปุ่มปิด = null
+function askChoice(msg, main, close = "ปิด", danger) {
+  return new Promise(res => {
+    const m = $("#modal"), [h, ...rest] = String(msg).split("\n"), det = rest.join("\n").replace(/^\n+/, "");
+    m.innerHTML = `<div class="modal-card alert" role="alertdialog" aria-modal="true" aria-labelledby="alT"><p class="lvt" id="alT">${esc(h)}</p>${det ? `<p class="lvd">${esc(det)}</p>` : ""}
+      ${danger ? `<button type="button" class="link chdanger" id="mDanger">${esc(danger.label)}</button>` : ""}
+      <div class="row"><button class="btn" id="mNo">${esc(close)}</button>${main ? `<button class="btn solid" id="mYes">${esc(main.label)}</button>` : ""}</div></div>`;
+    m.classList.remove("paymodal"); m.classList.add("ask", "alertm"); m.hidden = false; $("#mNo").focus();
+    const done = v => { m.hidden = true; m.innerHTML = ""; m.classList.remove("ask", "alertm"); res(v); };
+    $("#mNo").onclick = () => done(null);
+    if (main) $("#mYes").onclick = () => done(main.v);
+    if (danger) $("#mDanger").onclick = () => done(danger.v);
+  });
+}
+/* ยกเลิกการจ่าย (Korn 11 ธ.ค.: จ่ายผิดแล้วแก้อะไรไม่ได้เลย) · แตะรายการใน Payment history หรือหน้าบัญชี
+   จ่ายครั้งเดียวกัน (วันที่ + เวลาเดียวกัน) หลายรายการ = ยกเลิกทั้งครั้ง · รายการกลับไปรอจ่าย แล้วกด "จ่าย ›" ใหม่ได้ */
+function payEvent(eid, d, t) {
+  const e0 = S.expenses.find(y => y.id === eid); if (!e0) return null;
+  const L0 = paysOf(e0), mine = L0.filter(p => p.d === d && (!t || p.t === t));
+  const same = t ? S.expenses.filter(e => paysOf(e).some(p => p.d === d && p.t === t)) : [e0];
+  const items = same.map(e => { const L = paysOf(e), hit = L.filter(p => p.d === d && (!L0.length || !t || p.t === t)); const o = {}; (hit.length ? hit : [{ o: expAccMap(e) }]).forEach(p => { for (const k in p.o) o[k] = r2((o[k] || 0) + p.o[k]); }); return { e, o, sum: paySum(o) }; });
+  return { e0, mine, items, total: r2(items.reduce((s, x) => s + x.sum, 0)) };
+}
+async function payInfo(eid, d, t, fromAcc) {
+  const P = payEvent(eid, d, t); if (!P) return;
+  const e = P.e0, nm = pigPayee(pigParse(e.desc)) || catName(e.cat || "อื่นๆ"), me = P.items.find(x => x.e.id === eid) || P.items[0], ks = Object.keys(me.o), left = expLeft(e);
+  const body = [[expDetail(e), `ยอดทั้งหมด ${money(num(e.amount))}`].filter(Boolean).join("\n"),
+    [`จ่าย ${thShort(d)}${t ? " " + hmTxt(t) : ""}${ks.length > 1 ? ` รวม ${money(me.sum)}` : ""}`, ...ks.map(k => `${accName(k)} ${money(me.o[k])}`)].join("\n"),
+    left > 0.004 ? `ยังค้าง ${money(left)}` : "จ่ายครบแล้ว",
+    P.items.length > 1 ? `จ่ายครั้งนี้รวม ${P.items.length} รายการ ${money(P.total)}` : ""].filter(Boolean).join("\n\n");
+  const a = await askChoice(`${nm} · ของ ${thShort(e.date)}\n${body}`, fromAcc ? { v: "go", label: "ไปหน้า Expense" } : null, "ปิด", { v: "undo", label: P.items.length > 1 ? `ยกเลิกการจ่ายครั้งนี้ (${P.items.length} รายการ)` : "ยกเลิกการจ่ายนี้" });
+  if (a === "go") return "go";
+  if (a !== "undo") return;
+  if (!(await askConfirm(`ยกเลิกการจ่าย ${money(P.total)}?\n${P.items.map(x => `${pigPayee(pigParse(x.e.desc)) || catName(x.e.cat || "อื่นๆ")} ของ ${thShort(x.e.date)} ${money(x.sum)}`).join("\n")}\n\nเงินจะกลับเข้าบัญชีในแอป รายการกลับไปรอจ่าย แล้วกด "จ่าย ›" ใหม่ได้`, "ยกเลิกการจ่าย", "ไม่ยกเลิก"))) return;
+  const ops = P.items.map(({ e }) => {
+    const L = paysOf(e); if (!L.length) return expUnpaidOf(e);
+    const rest = L.filter(p => !(p.d === d && (!t || p.t === t)));
+    return rest.length ? expApplyPays(e, rest) : expUnpaidOf(e);
+  });
+  for (const r of ops) { const i = S.expenses.findIndex(y => y.id === r.id); if (i >= 0) S.expenses[i] = r; }
+  render(); if (S.accView && !$("#drawer").hidden) renderAccView(); if (S.detail && S.detail.k === "farm" && !$("#drawer").hidden) renderDetail();
+  await sendExpenses(ops, `ยกเลิกการจ่าย ${money(P.total)} แล้ว · กลับไปรอจ่าย`);
+}
 async function copyFrom(ta, okMsg) {
   ta.focus(); ta.select();
   try { await navigator.clipboard.writeText(ta.value); toast(okMsg); }
@@ -5817,15 +6266,18 @@ document.addEventListener("click", async e => {
       if (act === "xRadd") x.rounds = [...(x.rounds.length ? x.rounds : [""]), ""]; else x.rounds.splice(j, 1);
       S.dx.dirty = true; renderExpenses(); if (act === "xRadd") { const f = $$(`[data-xr="${i}"][data-f="r"]`); if (f.length) f[f.length - 1].focus(); } } break;
     case "dxCancel": if (!(await askConfirm("ล้างตัวเลขที่กรอกไว้ กลับเป็นที่บันทึกไว้?", "ล้าง"))) return; S.dx = null; S.expDraft = null; S.payDraft = null; renderExpenses(); toast("ยกเลิกแล้ว"); break;
-    case "xPadd": if (S.dx) { const it = dayItems()[+b.dataset.i], rows = it && S.dx.pigs[it.name]; if (rows) { rows.push({ id: null, farm: "", kg: "", n: "", p: "", m: rows[0] ? rows[0].m : "โอน", a: rows[0] ? rows[0].a : expDefaultAcc(it.name) }); S.dx.dirty = true; renderExpenses(); const f = $$(`[data-xp^="${b.dataset.i}."][data-f="farm"]`); if (f.length) f[f.length - 1].focus(); } } break;
+    case "xPadd": if (S.dx) { const it = dayItems()[+b.dataset.i], rows = it && S.dx.pigs[it.name]; if (rows) { rows.push({ id: null, farm: "", src: "", kg: "", n: "", p: "", m: rows[0] ? rows[0].m : "โอน", a: rows[0] ? rows[0].a : expDefaultAcc(it.name) }); S.dx.dirty = true; renderExpenses(); const f = $$(`[data-xp^="${b.dataset.i}."][data-f="farm"]`); if (f.length) f[f.length - 1].focus(); } } break;
     case "xPdel": case "xPrice": case "xPm": case "xDiscDel": if (S.dx) {
       const [i, j] = b.dataset.k.split(".").map(Number), it = dayItems()[i], rows = it && S.dx.pigs[it.name], p = rows && rows[j]; if (!p) break;
       if (act === "xPdel") { rows.splice(j, 1); if (p.id) S.dx.removed.push(p.id); dxAutoLab(S.dx); }
-      else if (act === "xPrice") p.p = pigLastPrice(it.name, p.farm);
+      else if (act === "xPrice") p.p = pigLastPrice(it.name, p.farm, p.src);
       else if (act === "xDiscDel") p.disc = "";
       // มีบัญชีแล้ว: แตะ = เลือกบัญชีที่จ่าย (เห็นยอดคงเหลือแต่ละบัญชี) · ยังไม่มีบัญชี = สลับ โอน/เงินสด แบบเดิม
       else if (accOn()) { pickAccMulti(`${it.name}${p.farm ? " · " + p.farm : ""} จ่ายจากบัญชีไหน`, p.a, pigAmt(p), id => { p.a = id; p.aSet = true; p.m = isSplit(id) ? "โอน" : methodOfAcc(id); S.dx.dirty = true; renderExpenses(); }); break; }
       else p.m = p.m === "โอน" ? "เงินสด" : "โอน";
+      S.dx.dirty = true; renderExpenses(); } break;
+    case "xUse": if (S.dx) { const it = dayItems()[+b.dataset.i], x = it && S.dx.rows[it.name], rj = b.dataset.j != null ? +b.dataset.j : -1, v = memOf(it, Math.max(0, rj)); if (!x || !v) break;
+      if (rj >= 0) { while (x.rounds.length <= rj) x.rounds.push(""); x.rounds[rj] = v; } else x.rate = v;
       S.dx.dirty = true; renderExpenses(); } break;
     case "xM": case "xMm": if (S.dx) { const it = (act === "xM" ? dayItems() : monthItems())[+b.dataset.k], o = it && (act === "xM" ? S.dx.rows : S.dx.mon)[it.name]; if (o) {
       if (accOn()) { pickAccMulti(`${it.name} จ่ายจากบัญชีไหน`, o.a, act === "xM" ? rowAmt(it, o) : num(o.amt), id => { o.a = id; o.m = isSplit(id) ? "โอน" : methodOfAcc(id); S.dx.dirty = true; renderExpenses(); }); break; }
@@ -5836,7 +6288,7 @@ document.addEventListener("click", async e => {
     case "itemAdd": S.itemsEdit.push({ name: "", kind: "ยอด", alias: [] }); S.itemsDirty = true; renderExpenses(); { const f = $$("[data-ie]"); if (f.length) f[f.length - 1].focus(); } break;
     case "itemDel": S.itemsEdit.splice(+b.dataset.i, 1); S.itemsDirty = true; renderExpenses(); break;
     case "itemRadd": { const x = S.itemsEdit[+b.dataset.i]; if (!x) break; x.rn = [...(x.rn || []), ""]; S.itemsDirty = true; renderExpenses(); const f = $$(`[data-ier^="${b.dataset.i}."]`); if (f.length) f[f.length - 1].focus(); } break;
-    case "itemRdel": { const [i, j] = String(b.dataset.k).split(".").map(Number), x = S.itemsEdit[i]; if (!x || (x.rn || []).length < 2) break; x.rn = x.rn.filter((_, k) => k !== j); S.itemsDirty = true; renderExpenses(); } break;
+    case "itemRdel": { const [i, j] = String(b.dataset.k).split(".").map(Number), x = S.itemsEdit[i]; if (!x || (x.rn || []).length < 2) break; x.rn = x.rn.filter((_, k) => k !== j); x.rv = (x.rv || []).filter((_, k) => k !== j); S.itemsDirty = true; renderExpenses(); } break;
     case "itemUp": { const i = +b.dataset.i, L = S.itemsEdit; if (i > 0) [L[i - 1], L[i]] = [L[i], L[i - 1]]; S.itemsDirty = true; renderExpenses(); break; }
     case "itemsSave": itemsSave(); break;
     case "goDate": changeDate(b.dataset.d); break;
@@ -5853,13 +6305,13 @@ document.addEventListener("click", async e => {
     }
     case "dfilter": S.debtFilter = b.dataset.f; renderDebts(); break;
     // เปิดจาก "รับเงินล่าสุด" ในหน้าต่างรับเงิน: ที่เลือกไว้ยังไม่บันทึก ถามก่อน
-    case "payOpen": if (S.pay && !(await leavePayOk())) return; openPay(b.dataset.id, b.dataset.date, b.dataset.edit === "1", b.dataset.pick ? [b.dataset.pick] : null); break;
+    case "payOpen": if (S.pay && !(await leavePayOk())) return; openPay(b.dataset.id, b.dataset.date, b.dataset.edit === "1", b.dataset.pick ? [b.dataset.pick] : null, b.dataset.rid, b.dataset.amt); break;
     case "payPick": togglePick(S.pay, b.dataset.key); renderPay(); break;
     // ช่องลดให้ของวันนั้น ซ่อนไว้จนกว่าจะกด (ไม่ต้องเห็น 0 ทุกวัน)
     case "payDc": { const pk = S.pay.picks[b.dataset.key]; if (!pk) break; pk.showDc = true; renderPay(); const f = document.getElementById("pdc-" + b.dataset.key); if (f) f.focus(); break; }
     case "payDay": S.pay.date = b.dataset.d; renderPay(); break;
     case "payMethod": S.pay.method = b.dataset.m; renderPay(); break;
-    case "payEdit": { const { id, date } = S.pay; if (!(await leavePayOk())) return; openPay(id, date, true); break; }
+    case "payEdit": { const { id, date } = S.pay; if (!(await leavePayOk())) return; openPay(id, date, true, null, b.dataset.rid); break; }
     case "payCancel": await leavePayOk(); break;
     case "paySave": savePay(false); break;
     case "payDelete": savePay(true); break;
@@ -5981,10 +6433,16 @@ document.addEventListener("click", async e => {
     case "accTog": { const M = S.accPickM; if (!M) break; const i = M.sel.findIndex(x => x.id === b.dataset.id); if (i >= 0) M.sel.splice(i, 1); else M.sel.push({ id: b.dataset.id, v: "" }); M.err = ""; renderPickM(); break; }
     case "accMOk": accMOk(); break;
     case "xpOpen": xpOpen(b.dataset.k, b.dataset.u, b.dataset.a); break;
+    case "farmSrcAdd": { const inp = $("#newFarmSrc"), nm = cleanFarm(inp && inp.value); if (!nm) { if (inp) inp.focus(); break; }
+      if (farmSrc().includes(nm)) { toast(`มี ${nm} อยู่แล้ว`); break; } await addFarmSrc(nm); render(); break; }
+    case "farmSrcDel": { const L = farmSrc(), i = +b.dataset.i, nm = L[i]; if (nm == null) break;
+      if (!(await askConfirm(`ลบ ${nm} ออกจากรายชื่อฟาร์ม?\nรายการเก่าของ ${nm} ยังอยู่ครบ`, "ลบ"))) break; L.splice(i, 1); await setFarmSrc(L, `ลบ ${nm} แล้ว`); render(); break; }
+    case "farmLed": openDetail("farm", b.dataset.f); break;
     case "accPay": accPayPick(b.dataset.id); break;
     case "accPayClose": closeXPay(); break;
     case "poHist": S.poHist = !S.poHist; S.poHistN = 40; render(); break;
-    case "poHistMore": S.poHistN = (S.poHistN || 40) + 40; render(); break;
+    case "payInfo": await payInfo(b.dataset.eid, b.dataset.d, b.dataset.t || ""); break;
+    case "poHistMore": S.poHistN = (S.poHistN || 15) + 30; render(); break;
     case "accPayXfer": closeXPay(); openMoveForm("xfer", b.dataset.id); break;
     case "ioView": S.ioView = b.dataset.v; render(); window.scrollTo(0, 0); break;
     case "goPayOut": if (!(await leaveExpOk())) return; S.tab = "debts"; S.ioView = "out"; render(); window.scrollTo(0, 0); break;
@@ -6020,11 +6478,7 @@ document.addEventListener("click", async e => {
     case "accDay": S.accDay = +b.dataset.i; render(); break;
     case "accTxInfo": { // รายละเอียดรายจ่ายจากหน้าบัญชี: ของอะไร · ครั้งนี้จ่ายจากบัญชีไหนเท่าไร · ยังค้างไหม
       const e = S.expenses.find(y => y.id === b.dataset.eid); if (!e) break;
-      const d = b.dataset.d, pp = paysOf(e).filter(p => p.d === d), o = {};
-      if (pp.length) pp.forEach(p => { for (const k in p.o) o[k] = r2((o[k] || 0) + p.o[k]); }); else Object.assign(o, expAccMap(e));
-      const nm = (pigParse(e.desc) || {}).farm || catName(e.cat || "อื่นๆ"), det = expDetail(e), left = expLeft(e), ks = Object.keys(o);
-      const body = [[det, `ยอดทั้งหมด ${money(num(e.amount))}`].filter(Boolean).join("\n"), [`จ่าย ${thShort(d)}${ks.length > 1 ? ` รวม ${money(paySum(o))}` : ""}`, ...ks.map(k => `${accName(k)} ${money(o[k])}`)].join("\n"), left > 0.004 ? `ยังค้าง ${money(left)}` : "จ่ายครบแล้ว"].join("\n\n");
-      if (!(await askConfirm(`${nm} · ของ ${thShort(e.date)}\n${body}`, "ไปหน้า Expense", "ปิด"))) break;
+      if ((await payInfo(e.id, b.dataset.d, b.dataset.t || "", true)) !== "go") break;
       if (!(await leaveEntryOk())) return;
       closeDetail(); S.tab = "entry"; S.entryKind = "expense"; S.date = e.date; S.openId = null; S.dirty = false; S.dx = null; S.expDraft = null; S.payDraft = null; render(); window.scrollTo(0, 0); break;
     }
@@ -6149,6 +6603,7 @@ document.addEventListener("input", e => {
   } else if (t.dataset.xp || t.dataset.xr || t.dataset.xmo) dxInput(t);
   else if (t.dataset.ie != null && S.itemsEdit) { S.itemsEdit[+t.dataset.ie].name = t.value; S.itemsDirty = true; }
   else if (t.dataset.ier != null && S.itemsEdit) { const [i, j] = t.dataset.ier.split(".").map(Number), x = S.itemsEdit[i]; if (x) { x.rn = [...(x.rn || [])]; x.rn[j] = t.value; S.itemsDirty = true; } }
+  else if (t.dataset.iev != null && S.itemsEdit) { const [i, j] = t.dataset.iev.split(".").map(Number), x = S.itemsEdit[i]; if (x) { x.rv = [...(x.rv || [])]; x.rv[j] = t.value; S.itemsDirty = true; } }
 });
 document.addEventListener("change", e => {
   const t = e.target;
@@ -6193,6 +6648,18 @@ document.addEventListener("change", e => {
   else if (t.id === "sumFrom" || t.id === "sumTo") { if (t.value) { S[t.id] = t.value; render(); } }
   else if (t.dataset.ef === "cat" && S.expDraft) S.expDraft.cat = t.value;
   else if (t.dataset.iek != null && S.itemsEdit) { const x = S.itemsEdit[+t.dataset.iek]; x.kind = t.value; if (x.kind === "รอบ" && !(x.rn || []).length) x.rn = [""]; S.itemsDirty = true; renderExpenses(); }
+  else if (t.dataset.xp && t.dataset.f === "src" && S.dx) { // ฟาร์มที่ซื้อ · "＋ ฟาร์มใหม่" = พิมพ์ชื่อ แล้วเพิ่มเข้า Settings › Farm ให้
+    const [i, j] = t.dataset.xp.split(".").map(Number), it = dayItems()[i], p = S.dx.pigs[it.name][j], after = () => {
+      if (p.pAuto) { const lp = pigLastPrice(it.name, p.farm, p.src); p.p = lp || ""; p.pAuto = !!lp; } // ราคาที่แอปใส่ให้ = ตามฟาร์มใหม่ · ราคาที่พ่อพิมพ์เองไม่แตะ
+      S.dx.dirty = true; renderExpenses(); };
+    if (t.value === "__new") { p.src = ""; askText("ฟาร์มใหม่", "", "ชื่อฟาร์ม").then(v => { const nm = cleanFarm(v); if (!nm) return after(); p.src = nm; (farmSrc().includes(nm) ? Promise.resolve() : addFarmSrc(nm)).then(after); }); }
+    else { p.src = t.value; after(); }
+  }
+  else if (t.dataset.fsn != null) { // Settings › Farm: แก้ชื่อ (รายการเก่ายังเป็นชื่อเดิม)
+    const L = farmSrc(), i = +t.dataset.fsn, nm = cleanFarm(t.value);
+    if (!nm || L.some((x, k) => k !== i && x === nm)) { t.value = L[i] || ""; if (nm) toast(`มี ${nm} อยู่แล้ว`); return; }
+    if (nm !== L[i]) { const old = L[i]; L[i] = nm; setFarmSrc(L, `เปลี่ยน ${old} เป็น ${nm} แล้ว`).then(() => render()); }
+  }
   else if (t.dataset.xp && t.dataset.f === "farm" && S.dx) { // เปลี่ยนฟาร์ม = โชว์ "ราคาเดิม" ของฟาร์มนั้น · "＋ ฟาร์มใหม่" = ช่องพิมพ์ชื่อ
     const [i, j] = t.dataset.xp.split(".").map(Number), p = S.dx.pigs[dayItems()[i].name][j];
     if (t.value === "__new") { p.farm = ""; p.newFarm = true; S.dx.dirty = true; renderExpenses(); const f = $(`[data-xp="${i}.${j}"][data-f="farm"]`); if (f) f.focus(); }
